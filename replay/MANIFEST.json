@@ -5,8 +5,8 @@
       "sha256": "b36718450aaac17255487a39b1e65d293232fcfc40fa68a6fed6b9f63b9ad444"
     },
     "README.md": {
-      "bytes": 1942,
-      "sha256": "7e889e44aa305bae2dfa03150856cb32ce7ad94fa40af874e3c2ef1dade91111"
+      "bytes": 2442,
+      "sha256": "4b7ee1aa08a80698b1959e9c7d9b4c077284dd03e25f4acc0bc8422b1e0fc916"
     },
     "requirements.txt": {
       "bytes": 109,
@@ -51,6 +51,14 @@
     "strict/hotspot-satcom/fig10_independent.py": {
       "bytes": 10717,
       "sha256": "bf2ab94583d5aa9b25465ace724317164160485e2e73711a3776452542d4ebf9"
+    },
+    "strict/hotspot-satcom/fig10_native_start.m": {
+      "bytes": 7752,
+      "sha256": "6672d56481acb8a3a7941c29dcc721d94e1d963a3fa4d5494b01ff47917a0915"
+    },
+    "strict/hotspot-satcom/fig10_shared_inputs.m": {
+      "bytes": 1989,
+      "sha256": "8234253438fa8dbb9f993236a5a1b2f75caf8fafa83ccf570a21c07e87227c3c"
     },
     "strict/hotspot-satcom/final_ieee_exclusive_receipt.py": {
       "bytes": 2137,
@@ -384,9 +392,149 @@
       "bytes": 25128,
       "sha256": "a300b0bb914dec2f797a05f0cb2c0915e1dbf0e9689796aba4982ac2c03d79d7"
     },
+    "strict/validation/hotspot-fig10-grid-20261229/METHODS.md": {
+      "bytes": 8281,
+      "sha256": "ed3339e10444fde790315f5fc394b4bf507c1179b94e3201596a335ef7abf2dd"
+    },
     "strict/validation/hotspot-fig10-grid-20261229/README.md": {
-      "bytes": 3068,
-      "sha256": "91f3d65179f16751ca82f371d1f1af20ad3f4b155d261f4d65cb5cccbd9bd50b"
+      "bytes": 4920,
+      "sha256": "988d601e605435cb92e4389a2ad143248452e49940e07cc226e984d24919e993"
+    },
+    "strict/validation/hotspot-fig10-grid-20261229/case-14/inputs.json": {
+      "bytes": 58632,
+      "sha256": "081e0ead7128deafb79da811107448ffe7bfb3a6860a1f93bbedafbccbf5f5d9"
+    },
+    "strict/validation/hotspot-fig10-grid-20261229/case-14/matlab-samples.json": {
+      "bytes": 54352,
+      "sha256": "1828dcec25ae838495aaee534493caef225a602e80e15f216716b3661718a003"
+    },
+    "strict/validation/hotspot-fig10-grid-20261229/case-14/matlab.json": {
+      "bytes": 123711,
+      "sha256": "ee7c2bac3003ed77e052902cd6b95d4598c7171e7f0bdf61cb1c1df2e38647ae"
+    },
+    "strict/validation/hotspot-fig10-grid-20261229/case-14/python-samples.json": {
+      "bytes": 54315,
+      "sha256": "1fcf4aa269d7e9f308b48fca1285b74a130e1ed1497579a7d314ea41772e914a"
+    },
+    "strict/validation/hotspot-fig10-grid-20261229/case-14/python.json": {
+      "bytes": 121297,
+      "sha256": "3daddb5387d41439e9eedeef006f75e37808a1ed599a49954280a3785ae7fdc3"
+    },
+    "strict/validation/hotspot-fig10-grid-20261229/case-14/summary.json": {
+      "bytes": 5572,
+      "sha256": "c1d764bf207a20c7abfbfa9bb521cbd8c4957e7a64319078f4417d29e82b22bf"
+    },
+    "strict/validation/hotspot-fig10-grid-20261229/case-15/inputs.json": {
+      "bytes": 61308,
+      "sha256": "50deda4be0807c9542a2d5db0637010d819a7d40e779a3b796642468aa2a3d28"
+    },
+    "strict/validation/hotspot-fig10-grid-20261229/case-15/matlab-samples.json": {
+      "bytes": 55055,
+      "sha256": "e97d52c4818157be9aee132832da3e35c2567e2defeef77df975f76ccbf563a3"
+    },
+    "strict/validation/hotspot-fig10-grid-20261229/case-15/matlab.json": {
+      "bytes": 164338,
+      "sha256": "b1989d2f0eb945cc34dc36d4884760a53c498693766f1f63da83e1f9e089dec3"
+    },
+    "strict/validation/hotspot-fig10-grid-20261229/case-15/python-samples.json": {
+      "bytes": 55026,
+      "sha256": "e723c61e50f8b3e126dbf4c94cb1ba99b0c2e6c8febf192a7ef629b14f76f538"
+    },
+    "strict/validation/hotspot-fig10-grid-20261229/case-15/python.json": {
+      "bytes": 155433,
+      "sha256": "fd105e10b8ab077b1f0d46655a6d4b149078f720eecfe1c685fb1787d0582522"
+    },
+    "strict/validation/hotspot-fig10-grid-20261229/case-15/summary.json": {
+      "bytes": 5986,
+      "sha256": "94581b13f8ce1ae217dbbda65b4aa0233dd12ab824ef6ec6c3333653302746de"
+    },
+    "strict/validation/hotspot-fig10-grid-20261229/case-16/inputs.json": {
+      "bytes": 64020,
+      "sha256": "7f0fbbe3b54a71d3e2b5dc2cecf9f18e01ac9d3cfd10708ebd7137d9e172f2ca"
+    },
+    "strict/validation/hotspot-fig10-grid-20261229/case-16/matlab-samples.json": {
+      "bytes": 55103,
+      "sha256": "5bb7c1a567846a1af68cfed9259a28ab8e293d6556d3fde128f695185ae102a8"
+    },
+    "strict/validation/hotspot-fig10-grid-20261229/case-16/matlab.json": {
+      "bytes": 203884,
+      "sha256": "47a21dfbbd5e98769954965ec961dbebc50d0cc4c2963c8fec7a24f9d124ff5e"
+    },
+    "strict/validation/hotspot-fig10-grid-20261229/case-16/python-samples.json": {
+      "bytes": 55104,
+      "sha256": "136039bce07c5d306805f51a326db480a882bc76191bdd67b7d4dd11163fcdef"
+    },
+    "strict/validation/hotspot-fig10-grid-20261229/case-16/python.json": {
+      "bytes": 184233,
+      "sha256": "a4efa3ff4453f154d3f50bda4da91e5bbe2c3ee23041f80a275ae69bb41994dc"
+    },
+    "strict/validation/hotspot-fig10-grid-20261229/case-16/summary.json": {
+      "bytes": 6429,
+      "sha256": "bb92001274563b9c01c0aad5069adbbb8dd68903b0fb5f3699f18cb728f257fd"
+    },
+    "strict/validation/hotspot-fig10-grid-20261229/case-17/inputs.json": {
+      "bytes": 66628,
+      "sha256": "fa60e4c86e60e8c3deaad2661bda88b7143f491e0a537192d78dc9743ec7d8fa"
+    },
+    "strict/validation/hotspot-fig10-grid-20261229/case-17/matlab-samples.json": {
+      "bytes": 55313,
+      "sha256": "b0fd5649fead2714297c7ac89d00cc7645515762f49f0573f47199e391c2c9df"
+    },
+    "strict/validation/hotspot-fig10-grid-20261229/case-17/matlab.json": {
+      "bytes": 245565,
+      "sha256": "c186099efccebcc96c670c935c8e1d58a4818d0e952b3e06598992995223f021"
+    },
+    "strict/validation/hotspot-fig10-grid-20261229/case-17/python-samples.json": {
+      "bytes": 55285,
+      "sha256": "06fb199039bddc9a358f3abff810362372b5ae91dc16fdf30dd89896981673c0"
+    },
+    "strict/validation/hotspot-fig10-grid-20261229/case-17/python.json": {
+      "bytes": 212226,
+      "sha256": "5bb104f6ad5b1ec97cb3511bdee301ab62828946848facecce705741b9cfb09d"
+    },
+    "strict/validation/hotspot-fig10-grid-20261229/case-17/summary.json": {
+      "bytes": 6850,
+      "sha256": "a2c9f1fa641d2e2bf0e3a223bef3b9bcadedb14379f6b176ad3c193820a62771"
+    },
+    "strict/validation/hotspot-fig10-grid-20261229/case-18/inputs.json": {
+      "bytes": 69456,
+      "sha256": "2bb389dfa8634676162d0117dd41979da5292e93090c0f344f030830f6f4eb0a"
+    },
+    "strict/validation/hotspot-fig10-grid-20261229/case-18/matlab-samples.json": {
+      "bytes": 55257,
+      "sha256": "76bc98404a48e6def3bdd56ac47cfbc316b8326a1f9d7b84fb6599e24a1e49b2"
+    },
+    "strict/validation/hotspot-fig10-grid-20261229/case-18/matlab.json": {
+      "bytes": 285179,
+      "sha256": "806c4d719bb94d293cf2ecb064e260d00dd3ef4fe6dff9333036cf5e620bc5bd"
+    },
+    "strict/validation/hotspot-fig10-grid-20261229/case-18/python-samples.json": {
+      "bytes": 55258,
+      "sha256": "d7c361115d2af8ac4c9026222de8744f4fa4466bb0ea7d2f33d0c2298f07e553"
+    },
+    "strict/validation/hotspot-fig10-grid-20261229/case-18/python.json": {
+      "bytes": 233832,
+      "sha256": "9a054d1d7fe8f6e4918e03ddb93d401f0f5a2b96e7574da543a96ff9bf1512b9"
+    },
+    "strict/validation/hotspot-fig10-grid-20261229/case-18/summary.json": {
+      "bytes": 7225,
+      "sha256": "b66da9fc1fe311ae640a149c0f38ca3b066af6b0c4eff62c3fd8220e55c74715"
+    },
+    "strict/validation/hotspot-fig10-grid-20261229/check_samples.m": {
+      "bytes": 1279,
+      "sha256": "30c04d65aa7c3ed7dbb2a51ca6626e7d3bde9eb4357dd45acef858c7084de4b3"
+    },
+    "strict/validation/hotspot-fig10-grid-20261229/comparison-20dB.svg": {
+      "bytes": 23619,
+      "sha256": "46c5844a0e9ca5ec4d14c802748500d8458e9ee1cc86ceb742f78adff1717e6a"
+    },
+    "strict/validation/hotspot-fig10-grid-20261229/comparison.py": {
+      "bytes": 7364,
+      "sha256": "db8f8e4f2473afbfa7c92fa977a3a37192f73a50e9a7f0e3f6c0b557cdbe2219"
+    },
+    "strict/validation/hotspot-fig10-grid-20261229/curves-20dB.csv": {
+      "bytes": 7383,
+      "sha256": "3c902018b8ddcd638b3133215b80b155f10a487c5f1991eca24d23e01389cdc3"
     },
     "strict/validation/hotspot-fig10-grid-20261229/digitize.py": {
       "bytes": 6356,
@@ -396,9 +544,161 @@
       "bytes": 8760,
       "sha256": "146bf15e9cfa616b3e6e82817c31d8fac0d69067e24bec5cd6a32129e8bfc5e9"
     },
+    "strict/validation/hotspot-fig10-grid-20261229/export_closed.py": {
+      "bytes": 8894,
+      "sha256": "1210512557425606dce19f43ace38c5edf90e0ca7453da2147fa77fee1014c11"
+    },
+    "strict/validation/hotspot-fig10-grid-20261229/grid_math.py": {
+      "bytes": 19365,
+      "sha256": "9649606f11ce8cedcb1b03c3c2771587f92de63c2a0ef292bce08b8ca87c15b1"
+    },
     "strict/validation/hotspot-fig10-grid-20261229/ieee-fig10-readings.json": {
       "bytes": 23454,
       "sha256": "78898168be9cd82410cb78acdae0d9626fb833ff832e2407d6ae562c910b1f30"
+    },
+    "strict/validation/hotspot-fig10-grid-20261229/plot_comparison.py": {
+      "bytes": 4932,
+      "sha256": "ed82c8465c111f30215d16a4e7b9671a7bcc3ef0f52a47b1be980a56b14755fe"
+    },
+    "strict/validation/hotspot-fig10-grid-20261229/replay_grid_matlab.m": {
+      "bytes": 4873,
+      "sha256": "0dcc66b53928a29aa031d7f028fc2dc752f58f817d449b696870f0a7de8bf70f"
+    },
+    "strict/validation/hotspot-fig10-grid-20261229/replay_grid_mc.m": {
+      "bytes": 3275,
+      "sha256": "d4ef98ff8bb39e09aeb90c28e59801877c7ebb1991e408015de231366f5ab449"
+    },
+    "strict/validation/hotspot-fig10-grid-20261229/report-20dB.json": {
+      "bytes": 1751,
+      "sha256": "2c86f7d81339cce9ace8fc07cdd1ff8230df12b32dc72c7f06691340ceb54cfd"
+    },
+    "strict/validation/hotspot-fig10-grid-20261229/shared_normals.py": {
+      "bytes": 2318,
+      "sha256": "bbfbe98a86be138b924970e3d3566745ae9706c55f31e7974b26863de539e372"
+    },
+    "strict/validation/hotspot-fig10-grid-20261229/test_grid.py": {
+      "bytes": 3378,
+      "sha256": "a0dc2cc5386c4ac0073c43f1e1d50b4a744f30c00e2cac667946575332c64479"
+    },
+    "strict/validation/hotspot-fig10-grid-20261229/verify_grid.py": {
+      "bytes": 6962,
+      "sha256": "fe68f109b311bfed00ebe7321f62701638ffe55460b01bea4080889a16f8d495"
+    },
+    "strict/validation/mis-sensing-fig3-20261229/README.md": {
+      "bytes": 7980,
+      "sha256": "017e5d838d0ebf2857498d4b0519c13da68f4c900183ae3b411454fe658367aa"
+    },
+    "strict/validation/mis-sensing-fig3-20261229/averages.json": {
+      "bytes": 3145,
+      "sha256": "c9869cdab90ca7e117dac5c08d45544bce8656b5d2351b100163fb5e9b6a8aa4"
+    },
+    "strict/validation/mis-sensing-fig3-20261229/census.py": {
+      "bytes": 6869,
+      "sha256": "a06d2ab692d786836840df2c2f6cabf732082cdcc049669ffa707d70b408a8b3"
+    },
+    "strict/validation/mis-sensing-fig3-20261229/classes.json": {
+      "bytes": 1037,
+      "sha256": "f2343d154575e8a151a2a743ec3e3646b86303122574d42b350c58a2eb267a04"
+    },
+    "strict/validation/mis-sensing-fig3-20261229/curves.svg": {
+      "bytes": 26268,
+      "sha256": "ed6cc6c8e9a2053d1734e5fb866823785571765576a686626913b4c1f298d55f"
+    },
+    "strict/validation/mis-sensing-fig3-20261229/cuts.svg": {
+      "bytes": 107764,
+      "sha256": "1fbde094d888aca8d4078e787a402dbcb8e18fdcde1309df84259701163175eb"
+    },
+    "strict/validation/mis-sensing-fig3-20261229/fields.json": {
+      "bytes": 3691,
+      "sha256": "23ce087c7eda304ee5de4679d554acec0e168f887027d6469e3d26377b3cb193"
+    },
+    "strict/validation/mis-sensing-fig3-20261229/matlab-0001-1000.csv": {
+      "bytes": 188138,
+      "sha256": "f8826dbddfd6bc08e0a00036936885118d6a61056e57236231bf5ea8e23240a2"
+    },
+    "strict/validation/mis-sensing-fig3-20261229/matlab-1001-2000.csv": {
+      "bytes": 190278,
+      "sha256": "88de6007c85594f42670648184c26d68a50bcf39027d83dd21815c41cb7da569"
+    },
+    "strict/validation/mis-sensing-fig3-20261229/matlab-2001-3000.csv": {
+      "bytes": 189514,
+      "sha256": "3e06b69468b0abff1a854fa0fdc9fee155b9d361639803d58f2669c25352ab12"
+    },
+    "strict/validation/mis-sensing-fig3-20261229/matlab-3001-4000.csv": {
+      "bytes": 188994,
+      "sha256": "717310b7b62dc162a7801fb093bc446efcfcf4b36bc4670642830d425837f105"
+    },
+    "strict/validation/mis-sensing-fig3-20261229/matlab-4001-5000.csv": {
+      "bytes": 189962,
+      "sha256": "81d8b1cd3c6bfdaeb0ea61edf2e3159ea29bee8cf2b38559f0b4ef0961ba86e2"
+    },
+    "strict/validation/mis-sensing-fig3-20261229/matlab-5001-6000.csv": {
+      "bytes": 189518,
+      "sha256": "68703c7c36fcf10eab3024b0244b3a6e03067d3a2ec2546d6c3303ca59fc1862"
+    },
+    "strict/validation/mis-sensing-fig3-20261229/matlab.json": {
+      "bytes": 990,
+      "sha256": "7d9ae503bc7a669a54ed6587c8fd8d06bcfbdfd55e6b0ddbb7e379a3446a8625"
+    },
+    "strict/validation/mis-sensing-fig3-20261229/measure.py": {
+      "bytes": 8181,
+      "sha256": "23e6e500c9d561a642eb8e20f8185eadeb1a20b47438159b155aef12f77364c2"
+    },
+    "strict/validation/mis-sensing-fig3-20261229/mis_sensing_fields.m": {
+      "bytes": 4757,
+      "sha256": "009d0ffe974aa2a8856b5951f0a513344284e84663e463e92d70f2ad9192af90"
+    },
+    "strict/validation/mis-sensing-fig3-20261229/profiles.py": {
+      "bytes": 8632,
+      "sha256": "8840d402a41896b59f4ae50601180654a8b19a70dd447a2b9b3494dd39cc5113"
+    },
+    "strict/validation/mis-sensing-fig3-20261229/python-0001-1000.csv": {
+      "bytes": 188525,
+      "sha256": "430e7598ae024cf50310c7efa318c34327eb596d64d199ba6416dee2441ba950"
+    },
+    "strict/validation/mis-sensing-fig3-20261229/python-1001-2000.csv": {
+      "bytes": 189508,
+      "sha256": "418c3b254742079a90da00aca87485c25a406461c69277d36f57c37e376abfb6"
+    },
+    "strict/validation/mis-sensing-fig3-20261229/python-2001-3000.csv": {
+      "bytes": 189221,
+      "sha256": "25beeef8ae80a3f81ee85e0ea396e93236e4ab90884040cfe5dca6c5ccbccd90"
+    },
+    "strict/validation/mis-sensing-fig3-20261229/python-3001-4000.csv": {
+      "bytes": 189124,
+      "sha256": "37bd5e930c238c610de92d655eee944b13524de77dc614a7edb0d43e79e4149d"
+    },
+    "strict/validation/mis-sensing-fig3-20261229/python-4001-5000.csv": {
+      "bytes": 189994,
+      "sha256": "9737668ee6470ff93417272d78bac814f375a497febbc0286b3c63f60f7fa245"
+    },
+    "strict/validation/mis-sensing-fig3-20261229/python-5001-6000.csv": {
+      "bytes": 189345,
+      "sha256": "b64543fe23aadf46b5af479e2ef64ab588746affa39f41d207f878b8c17cfd89"
+    },
+    "strict/validation/mis-sensing-fig3-20261229/selections.json": {
+      "bytes": 115900,
+      "sha256": "faf90b99d56813ef4a32c0774eebd8035163bdca579fc86d411ad2d1edc6f33a"
+    },
+    "strict/validation/mis-sensing-fig3-20261229/source-counts.json": {
+      "bytes": 4184,
+      "sha256": "161155e7005aeeed14fa8469e7deee3a67465059ebd67a6b1d9fc7bc082cd9c9"
+    },
+    "strict/validation/mis-sensing-fig3-20261229/subgates.json": {
+      "bytes": 137445,
+      "sha256": "17aaeb7eb0857d99267636100be03090fd88daea3299f5ea5c799baf28c19d03"
+    },
+    "strict/validation/mis-sensing-fig3-20261229/subgates.py": {
+      "bytes": 3407,
+      "sha256": "69aba062c5accccd410683aacac0ce9ea1f34173713f2c333c0cc1bd7ec1f1fd"
+    },
+    "strict/validation/mis-sensing-fig3-20261229/summary.json": {
+      "bytes": 5316,
+      "sha256": "6385118b3907dc3270a9546a65276736a5163df71019b9fe305d37cb10de7a7c"
+    },
+    "strict/validation/mis-sensing-fig3-20261229/test_sensing.py": {
+      "bytes": 5266,
+      "sha256": "d5b2d482e1c754b342db47b355916bf6c9b340c190f8db704d3c7835392fbe95"
     },
     "tools/hotspot-case13-fig10-comparison-v1/recorded-comparison.json": {
       "bytes": 1697,
@@ -409,8 +709,8 @@
       "sha256": "faab7b1554d8195ce629df60a7f76aeb2ec229e74d3aaabd526d3c7218e1a9c9"
     },
     "verify.py": {
-      "bytes": 1397,
-      "sha256": "a426bc831cc80449d97cf602741913b03d7d4dcc92677d30643a604cb359cac1"
+      "bytes": 1777,
+      "sha256": "785fa7bcf38548a4c34f437abcd55f9a046935b52bda0054aab9d3cb14eef6ea"
     }
   },
   "schema": "wireless-replay-files-v1"

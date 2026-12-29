@@ -1,5 +1,26 @@
 # Figure 10 · final-default grid and graphic readings
 
+## Verified block at 20 dB
+
+**20 dB 全部 6 个用户数已独立求解。** 两种语言各 81 个起点，按原定停止与数值容差都通过。各自的 18 个蒙特卡洛均值均超出期刊图读数范围。两种实现的均值最大差为 0.000111 bit/s/Hz，与图中读数的最大差为 7.569 bit/s/Hz，发生在 U＝6 的两阶段方案。地面 0 dB、非热点用户门限 ＋3 dB，全 16 条流参与干扰计算。几何参数仍为重建值。
+
+![Direct numerical comparison at 20 dB](comparison-20dB.svg)
+
+[Full precision table](curves-20dB.csv) · [Aggregate errors](report-20dB.json) · [How to repeat the calculations](METHODS.md)
+
+| 20 dB block | Python | MATLAB |
+|---|---:|---:|
+| Starts passing the configured tests | 81 / 81 | 81 / 81 |
+| Accepted active-beam updates | 282 | 281 |
+| Updates marked inaccurate by the solver | 81 | 34 |
+| Recorded phase endpoints | 136 | 135 |
+| Fixed-design sample rates | 18,000 | 18,000 |
+| Mean absolute error of sample means against the plot, bit/s/Hz | 3.62175 | 3.62175 |
+
+The numerical checks allow small feasibility residuals. Across the two implementations the largest transmit power was 100.00000102 W and the smallest non-hotspot SINR margin was −2.20 × 10⁻¹⁰ in linear units. The four recorded checks do not establish a globally optimal joint solution. No warning or failed process was converted into a solver certificate.
+
+At U = 6, TwoStage, the displayed value is approximately 13.136. Python gives a moment-based rate of about 6.211 and a draw-by-draw average of 5.567. Replacing one rate definition by the other cannot account for this gap. Historical channel coordinates, intervening design decisions and the plotted averaging population remain unresolved. Three selected start IDs differ across the two implementations. Every non-winning start is retained.
+
 [Case 13](../hotspot-fig10-case13-20261229/README.md) is the first fully checked point under the journal's reported global defaults. The setting uses +3 dB NHU QoS and a 0 dB terrestrial Rician factor. It retains full-J interference, reconstructed geometry and the corrected vector QT. The [earlier chapter 3 curves](https://github.com/zhengziyuan/wireless-paper-reproductions/tree/3c90ac18549e82651c3ee5ac411a60a0ae71056c/strict/validation/hotspot-native18-replay-20261017) have different parameters and different reference artwork.
 
 ## Eligibility of previous outputs

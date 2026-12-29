@@ -1,10 +1,12 @@
 # Wireless paper reproductions
 
-**Numerical replay · 2026-12-29** &nbsp; [Run the checks](replay/README.md) · [Hotspot Figure 10](replay/strict/validation/hotspot-fig10-case13-20261229/README.md) · [54 journal figure readings](replay/strict/validation/hotspot-fig10-grid-20261229/README.md)
+**Numerical replay · 2026-12-29** &nbsp; [Run the checks](replay/README.md) · [Hotspot Figure 10](replay/strict/validation/hotspot-fig10-grid-20261229/README.md) · [MIS sensing Figures 3, 5 and 6](replay/strict/validation/mis-sensing-fig3-20261229/README.md)
 
-The new Hotspot release checks the U = 1, 20 dB point with the journal's 0 dB ground factor and +3 dB NHU target. Python and MATLAB independently optimized six starts each. The replay verifies 60 QT steps, 24 phase endpoints and 6,000 fixed-design rate values. All three schemes differ from the published plot. Seven Python solver warnings are retained. These checks cover the stated reconstruction and leave full-paper agreement open.
+**Hotspot.** The new 20 dB satellite block covers all six hotspot user counts at 0 dB terrestrial factor and +3 dB non-hotspot target. Python and MATLAB each optimized 81 starts. The replay covers 36,000 sample rates. All 18 means in each language differ from the journal readings beyond the graphical allowances. All 115 inaccurate solver statuses and the case 16 exit failure are documented.
 
-**中文**　[快速复核](replay/README.md)提供独立复算入口、参数、逐起点终态和原图差异。新版热点卫星图 10 使用期刊所列默认值，保留两种语言全部起点和每个入选设计 1,000 次配对样本。六篇论文尚未全部通过严格复现。旧参数和历史失败另存，`papers/` 中的缩减预览不计入严格结果。
+**MIS sensing.** Recheck 12,000 saved residual sets and account for all 749 Python and 720 MATLAB nonpasses. Reconstruct the selected states and their 30 outer steps, including the first inner cap of the MATLAB selection. The native and Python field calculations were compared on 1,182,636 entries.
+
+**中文**　[快速复核](replay/README.md)提供离线运行方法、参数、逐起点结果和差异。热点卫星图 10 已独立求解卫星因子 20 dB 的全部六个场景。MIS 感知已核对两组各 6,000 个起点的保存记录，重算九目标方向图并逐项分类未通过记录。各项判据与数据来源见对应目录。六篇论文尚未全部通过严格复现。旧参数和历史失败另存，`papers/` 中的缩减预览不计入严格结果。
 
 Independent MATLAB and Python implementations associated with selected technical papers by Ziyuan Zheng and collaborators.
 
