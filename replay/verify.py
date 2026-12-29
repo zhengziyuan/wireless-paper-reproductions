@@ -37,6 +37,7 @@ CHECKS = {
     'two-timescale-ma': [
         MA / 'test_ma.py', MA / 'charts.py', MA / 'test_regimes.py', MA / 'regime_charts.py',
         MA / 'test_area.py', MA / 'area_charts.py', MA / 'models' / 'test_reference.py',
+        MA / 'models' / 'gap_example.py',
         MA / 'lattice' / 'test_lattice.py', MA / 'lattice' / 'chart.py',
     ],
     'mis-communications': [COMM / 'test_communications.py', COMM / 'charts.py'],

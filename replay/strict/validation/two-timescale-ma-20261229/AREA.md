@@ -88,3 +88,46 @@ The MATLAB process for ordinals 100–199 timed out on exit after writing all 10
 
 Run `python -B area_case.py 10 100` to review the first recovered pair or `python -B area_case.py 10 899` to check the largest region at κ = 6.
 
+
+## Figure 12
+
+[Means](fig12/area-means.json) · [Source readings](fig12/area-source.json) · [Checks](fig12/area-checks.json) · [Mobile process failure](fig12/recovery.json) · [Fixed process failure](fig12/fixed-recovery.json)
+
+**图 12**　两种实现各完成 1,200 组，每组含 1,000 个样本和 5 种方案。与原图的 48 个可读均值相比，两种实现的最大差异都在 N = 8、M = 7 的 MA-ZF。论文图示约 39.700583，复算为 34.818639，低了 4.881944 bit/s/Hz。两次 MATLAB 异常退出单独保留，只有经独立复验的完整文件才计入结果。
+
+![User-count sweep for six and eight antennas](fig12/area.svg)
+
+This scan fixes the linear Rician factor at 6, A = 2 and transmit power at 1 W. The first five slots are N = 6 with M = 1 through 5. The next seven are N = 8 with M = 1 through 7. Each ordinate averages 100 independent geometry indices. The article has four curves per antenna count. FPA-OPT remains in the stored data as a fifth comparator. Its values do not enter the plot error. Across the 48 readings the mean absolute discrepancy is 0.834832 bit/s/Hz in each implementation.
+
+| Check | Result |
+|---|---:|
+| Mobile rates across both implementations | 4,800,000 |
+| Fixed rates across both implementations | 7,200,000 |
+| Mobile coordinate updates checked | 4,289,928 |
+| Longest mobile trajectory | 2,796 sweeps |
+| Largest mobile-rate error against the independent receiver at the same position | 6.11 × 10⁻¹² |
+| Largest fixed-rate discrepancy | 6.33 × 10⁻¹¹ |
+| Longest fixed-array iteration | 655 of 1,500 |
+| First-stop, surrogate or saved-certificate misses | 0 |
+
+The earlier Python packets supplied 2,080 mobile designs. The other 320 Python designs and 2,200 MATLAB designs needed fresh solutions. The 200 MATLAB designs at M = 5, N = 6 passed the same full-trajectory transfer test used above. The fixed samples for this setting use the same keys as Figure 9. Ordinals 1,040–1,199 use the independent batched Python fixed-array evaluator against MATLAB, with a separate water-filling check. Earlier stored Python records also have a fresh calculation.
+
+Two MATLAB processes exited with heap corruption (`0xc0000374`). One left 28 complete mobile files at ordinals 930–957. The other left 59 complete fixed files at 900–958. Neither process counts as a successful run. Independent readers checked the frozen identities, all 92,616 mobile coordinate updates and 56,000 mobile rates, then all 354,000 fixed rates and diagnostics covering 7,220,388 steps. The two sets concern distinct methods. Each rechecked record is used once.
+
+
+### Largest paired sample difference
+
+The final 98 Python geometries (1,102–1,199) use [batched coordinate solves](models/block_moves.py). Antennas are updated sequentially inside each geometry. A batch shares linear algebra across independent geometries. A candidate needs the original feasibility and objective bounds. A failed candidate goes to the scalar solver. The [four control trajectories](models/vector-12.json) at ordinals 1,100 and 1,101 stop on the same sweep in scalar and batched arithmetic. Their maximum position difference is below 3.65 × 10⁻¹¹ wavelengths.
+
+The [largest sample difference](models/gap-1147.json) occurred at ordinal 1,147 (N = 8, M = 7, geometry 47), with ZF. An extra scalar Python solve and both production paths stop after 601 sweeps. All three satisfy the coordinate checks. Across 1,000 draws, 687 paired samples differ by more than 10⁻⁶ bit/s/Hz between the batched and native solutions. Draw 773 gives 37.578807 versus 37.578786. At the same draw the scalar Python and MATLAB solutions differ by 1.82 × 10⁻⁷. The primary Python and MATLAB positions differ by at most 2.48 × 10⁻⁷ wavelengths at the last sweep. Their signed mean difference in this geometry is +1.3233 × 10⁻⁶ bit/s/Hz. All three sets of terminal coordinates remain available. The scalar control is excluded from the paper comparison.
+
+From this directory, run the first three commands using the replay package. The last two require a full checkout including the original scalar optimizer.
+
+```sh
+python -B area_case.py 12 930
+python -B area_case.py 12 1147
+python -B models/gap_example.py
+python -B models/vector_example.py 12 11 0 1 --scalar
+python -B models/vector_example.py 12 11 47 --scalar
+```
+

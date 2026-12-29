@@ -48,6 +48,68 @@ class Area(unittest.TestCase):
         self.assertEqual(count,q['total_coordinates'])
         self.assertEqual(count,51936)
 
+    def test_heap_failure(self):
+        if 12 not in RELEASED:
+            self.skipTest('No user sweep')
+        d=directory(12)
+        segments=read(d/'recovery.json')
+        self.assertEqual(len(segments),1)
+        for z in segments:
+            self.assertFalse(z['producer_success'])
+            t=z['producer']
+            self.assertTrue(t['job_closed'] and t['all_job_processes_stopped'])
+            self.assertIsNone(t['stop_reason'])
+            self.assertEqual(t['exception'],'0xc0000374')
+            self.assertEqual(t['returncode'],4294967295)
+            q=z['independent_verification']
+            self.assertTrue(q['failed_exit_preserved'])
+            self.assertEqual(q['misses'],[])
+            self.assertEqual((q['begin'],q['end'],q['samples']),(930,958,56000))
+            data=read(d/'area-0900.json')[30:]+read(d/'area-0950.json')[:8]
+            digests=z['original_complete_packets_sha256']
+            self.assertEqual(len(set(digests)),28)
+            count=0
+            for r,row,digest in zip(q['records'],data,digests,strict=True):
+                self.assertRegex(digest,r'^[a-f0-9]{64}$')
+                self.assertEqual((r['ordinal'],r['input_fingerprint']),(row[0],row[1]))
+                for j,m in enumerate(('MRT','ZF')):
+                    v=r['mode'][m]
+                    self.assertTrue(v['numerical_pass'] and v['first_stop'])
+                    self.assertLess(v['last_increase'],5e-5)
+                    self.assertEqual(v['terminal'],row[6][1][j])
+                    self.assertAlmostEqual(v['mean'],row[3][1][j],places=10)
+                    self.assertLess(v['sample_error'],5.12e-13)
+                    self.assertEqual(v['count'],8*row[7][FIELDS.index('sweeps')][2+j])
+                    count+=v['count']
+            self.assertEqual(count,q['total_coordinates'])
+            self.assertEqual(count,92616)
+
+    def test_fixed_recovery(self):
+        if 12 not in RELEASED:
+            self.skipTest('No user sweep')
+        d=directory(12)
+        z,=read(d/'fixed-recovery.json')
+        self.assertEqual((z['begin'],z['end']),(900,959))
+        self.assertFalse(z['producer_success'])
+        self.assertEqual(z['exception'],'0xc0000374')
+        t=z['producer']
+        self.assertTrue(t['job_closed'] and t['all_job_processes_stopped'])
+        self.assertEqual(t['returncode'],4294967295)
+        self.assertEqual(z['misses'],[])
+        self.assertEqual((z['matlab_samples'],z['paired_samples']),(177000,354000))
+        rows=read(d/'fixed-0900.json')+read(d/'fixed-0950.json')[:9]
+        for entry,r in zip(z['evidence'],rows,strict=True):
+            index,digest,draws,steps=entry
+            self.assertRegex(digest,r'^[0-9a-f]{64}$')
+            self.assertEqual(index,r['ordinal'])
+            self.assertEqual(draws,r['draw_sha256'][1])
+            self.assertEqual(steps,[r['native_stats'][m]['steps']for m in ('FPA-MRT','FPA-OPT')])
+            self.assertTrue(r['numerical_pass'])
+            self.assertEqual(r['scheme'],'recomputed_both')
+            verify_fixed((12,index),r)
+        self.assertEqual(sum(t['summary']['steps'] for t in rows),z['independent_steps'])
+        self.assertLessEqual(z['maxima']['sample_error'],1e-8)
+
     def test_wrong_anchor(self):
         b=read(directory(9)/'fixed-0900.json')[0]
         self.assertEqual(anchor(12,400),(9,0))

@@ -79,7 +79,7 @@ def zf(t, row, delta, sc, power):
 
 
 
-def certificate(t, rows, delta, tangent, extent):
+def certificate(t, rows, delta, tangent, extent, bounds=None):
     """Normalized polygon for a displacement. Reject empty polygons."""
     count, n = t.shape[:2]
     x = t[np.arange(count), rows]
@@ -89,7 +89,8 @@ def certificate(t, rows, delta, tangent, extent):
     assert np.all(norms >= 0.5-1e-6)
     box = np.broadcast_to(np.vstack([-np.eye(2), np.eye(2)]), (count, 4, 2))
     mat = np.concatenate([box, diff/norms[:, :, None]], axis=1)
-    rhs = np.column_stack([extent+x, extent-x, (norms**2-0.25)/(2*norms)])
+    low, high = (-extent, extent) if bounds is None else map(np.asarray, bounds)
+    rhs = np.column_stack([x-low, high-x, (norms**2-0.25)/(2*norms)])
     tol = 2e-12*np.maximum(1, abs(rhs).max(axis=1))
     violation = np.max((mat @ delta[:, :, None])[:, :, 0]-rhs, axis=1)
     i, j = np.triu_indices(3+n, 1)
@@ -117,13 +118,17 @@ def objective(t, sc, power, mode):
 
 
 
-def audit(x, sc, power, mode, A=2., saved=None):
+def audit(x, sc, power, mode, A=2., saved=None, bounds=None):
     """Check a sequence with the initial position first. Keep residuals separately."""
     x = np.asarray(x, float)
     n = x.shape[1]
     assert x.shape[2] == 2 and 2 <= len(x) <= 10001
     assert np.max(abs(x[0]-fixed_positions(n))) < 1e-12 and np.isfinite(x).all()
     extent = np.array([2, n//2])*A/2
+    if bounds is not None:
+        low, high = map(np.asarray, bounds)
+        assert low.shape == high.shape == (2,) and (low < high).all()
+        assert np.min(x-low) >= -1e-6 and np.min(high-x) >= -1e-6
     count = n*(len(x)-1)
     obj = objective(x, sc, power, mode)
     steps = np.diff(obj)/abs(obj[:-1])
@@ -149,7 +154,7 @@ def audit(x, sc, power, mode, A=2., saved=None):
         value, increment, gradient = func(t, row, delta, sc, power)
         before[start:end] = value
         changes[start:end] = increment
-        violation, tol, gap = certificate(t, row, delta, gradient, extent)
+        violation, tol, gap = certificate(t, row, delta, gradient, extent, bounds)
         limits = 1e-10*np.maximum(1, abs(value))
         for key, vector in [('max_gap', gap), ('max_gap_ratio', gap/limits),
                             ('max_normalized_violation', violation), ('max_primal_ratio', violation/tol)]:

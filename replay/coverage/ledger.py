@@ -276,7 +276,28 @@ class Evidence:
                      and len(recovery['records']) == 100 and not recovery['misses'], 'independent recovery')
                 files.append(('ma', prefix+'recovery.json'))
                 detail += ' The process for 100–199 timed out after output. All 100 rows passed a separate audit.'
-            return ('matched designs', 'geometries', observed, count, 'CKKKKD',
+            if n == 12 and l == 'matlab':
+                z, = self.read('ma',prefix+'recovery')
+                rec = z['independent_verification']
+                need(not z['producer_success'] and z['producer']['exception'] == '0xc0000374'
+                     and (rec['begin'],rec['end']) == (930,958) and len(rec['records']) == 28
+                     and not rec['misses'] and rec['total_coordinates'] == 92616, 'preserved MATLAB failure')
+                files.append(('ma', prefix+'recovery.json'))
+                fpa, = self.read('ma',prefix+'fixed-recovery')
+                need(not fpa['producer_success'] and not fpa['misses'] and fpa['matlab_samples'] == 177000
+                     and (fpa['begin'],fpa['end']) == (900,959),'fixed-array recovery')
+                files.append(('ma',prefix+'fixed-recovery.json'))
+                detail += (' Two MATLAB exits failed. Independent checks cover 28 mobile rows (930–957)'
+                           ' and 59 fixed-array rows (900–958).')
+            if n == 12:
+                outlier = self.read('ma', 'models/gap-1147')
+                row = outlier['pairs']['python/matlab']
+                need(row['worst'] > 2.e-5 and row['index'] == 773 and row['above_1e_6'] == 687
+                     and outlier['stats']['sweeps'] == 601, 'largest ZF sample difference')
+                files.append(('ma','models/gap-1147.json'))
+                detail += (' At geometry 47, eight antennas and seven users, 687 ZF samples differ'
+                           ' by more than 1e-6 bit/s/Hz. A third scalar run is reported separately.')
+            return ('matched designs', 'geometries', observed, count, 'CKKKDD' if n == 12 else 'CKKKKD',
                     detail, todo, files)
         return self.later_antenna(n, l)
 
