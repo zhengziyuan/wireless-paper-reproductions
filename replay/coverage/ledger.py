@@ -285,6 +285,19 @@ class Evidence:
         files = [('coverage','sources.json')]
         if (self.root/location('ma', 'models/vectors.json')).is_file():
             files.insert(0,('ma','models/vectors.json'))
+        if n == 19:
+            grid = self.read('ma','lattice/summary')
+            stats = grid[l]
+            need(grid['full_target_per_language'] == count and not grid['paper_pass'], 'N4 statistical ranking')
+            need(grid['paired']['MRT']['different_sets'] == grid['paired']['ZF']['different_sets'] == 41,
+                 'N4 model choices')
+            need(stats['geometries'] == (700 if l == 'python' else 208) and stats['maximum_sample_error'] < 1e-8,
+                 'grid controls')
+            return ('statistical ranking','geometries',stats['geometries'],count,'CPPPDD',
+                    f"{stats['full_settings']} complete D settings. On 208 shared geometries each method selects "
+                    "different sets 41 times. Ordered sample control only at D = 3, geometry 0 in Python.",
+                    'Complete the missing grids. The original selection target is unknown. Separate statistical and fixed-sample optima.',
+                    [('ma','lattice/summary.json'),('ma','lattice/README.md'),('ma','lattice/ordered.json')]+files)
         if n <= 16:
             item = 'Evaluate both channel models on every accepted position.'
         elif n <= 18:

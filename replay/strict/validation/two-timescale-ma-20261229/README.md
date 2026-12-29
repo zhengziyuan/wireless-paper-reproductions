@@ -2,7 +2,9 @@
 
 **图 5 两种实现各 900 组均有物理核验依据。** 本次补齐后 392 组的复核，逐一核算 3,920,000 个已存速率和 2,424,168 个阵元更新。[图 7、8、11](#rician-factor-and-number-of-users) 的 3,400 组也完成了核对。[图 9、10](AREA.md) 各核对了 1,800 组，覆盖两档 Rician 因子和九种移动范围。原图偏差依然存在。图 5 最多相差 4.477，图 6 最多相差 2.476 bit/s/Hz。图 3、4 的平均轨迹已经复核到各自最后一个已接受位置，图 10 的第一个场景另附双语言原始长度示例。
 
-[Paper](https://arxiv.org/abs/2410.05912) · [Convergence data](trajectories.json) · [Power comparisons](power-rows.json) · [New checks on Figure 5](fig05/checks.json) · [Figures 7, 8 and 11](#rician-factor-and-number-of-users) · [Motion region](AREA.md) · [Figures 13–20 reference coordinates](models/README.md) · [Run the original-size example](#one-geometry)
+[图 19](lattice/README.md) 已逐项核验 Python 700 组、MATLAB 208 组的统计目标排序和最终 1,000 个样本。在共同的 208 组中，MRT 与 ZF 各有 41 组选择了不同阵列。另附一组全 3,024 个有序排列的固定样本对照。
+
+[Paper](https://arxiv.org/abs/2410.05912) · [Convergence data](trajectories.json) · [Power comparisons](power-rows.json) · [New checks on Figure 5](fig05/checks.json) · [Figures 7, 8 and 11](#rician-factor-and-number-of-users) · [Motion region](AREA.md) · [Figures 13–20 reference coordinates](models/README.md) · [Figure 19 grid search](lattice/README.md) · [Run the original-size example](#one-geometry)
 
 [Figures 13–20 in the preprint](models/README.md) have separate numerical readings. The error sweeps contain 51 abscissas per line. The two grid-search plots end at 18 and 12, respectively.
 
