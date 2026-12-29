@@ -1,8 +1,8 @@
 # Two-timescale movable antennas
 
-**图 5 两种实现各 900 组均有物理核验依据。** 本次补齐后 392 组的复核，逐一核算 3,920,000 个已存速率和 2,424,168 个阵元更新。[图 7、8、11](#rician-factor-and-number-of-users) 的 3,400 组也完成了核对。原图偏差依然存在。图 5 最多相差 4.477，图 6 最多相差 2.476 bit/s/Hz。图 3、4 的平均轨迹已经复核到各自最后一个已接受位置，图 10 的第一个场景另附双语言原始长度示例。
+**图 5 两种实现各 900 组均有物理核验依据。** 本次补齐后 392 组的复核，逐一核算 3,920,000 个已存速率和 2,424,168 个阵元更新。[图 7、8、11](#rician-factor-and-number-of-users) 的 3,400 组也完成了核对。[图 9](AREA.md) 核对了两档 Rician 因子和九种移动范围的全部 1,800 组。原图偏差依然存在。图 5 最多相差 4.477，图 6 最多相差 2.476 bit/s/Hz。图 3、4 的平均轨迹已经复核到各自最后一个已接受位置，图 10 的第一个场景另附双语言原始长度示例。
 
-[Paper](https://arxiv.org/abs/2410.05912) · [Convergence data](trajectories.json) · [Power comparisons](power-rows.json) · [New checks on Figure 5](fig05/checks.json) · [Figures 7, 8 and 11](#rician-factor-and-number-of-users) · [Run the original-size example](#one-geometry)
+[Paper](https://arxiv.org/abs/2410.05912) · [Convergence data](trajectories.json) · [Power comparisons](power-rows.json) · [New checks on Figure 5](fig05/checks.json) · [Figures 7, 8 and 11](#rician-factor-and-number-of-users) · [Motion region](AREA.md) · [Run the original-size example](#one-geometry)
 
 ## How to verify
 

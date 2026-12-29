@@ -7,6 +7,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
+INSTANT = ROOT / 'strict/validation/hotspot-fig9-20261229'
 CASE13 = ROOT / 'strict/validation/hotspot-fig10-case13-20261229'
 GRID = ROOT / 'strict/validation/hotspot-fig10-grid-20261229'
 SENSING = ROOT / 'strict/validation/mis-sensing-fig3-20261229'
@@ -15,6 +16,30 @@ COOPERATIVE = ROOT / 'strict/validation/cooperative-figures-20261229'
 ISAC = ROOT / 'strict/validation/rotatable-isac-20261229'
 MA = ROOT / 'strict/validation/two-timescale-ma-20261229'
 COMM = ROOT / 'strict/validation/mis-communications-20261229'
+
+
+CHECKS = {
+    'hotspot-satcom': [
+        ROOT / 'tables' / 'satellite.py', INSTANT / 'test_instant.py', INSTANT / 'completed.py',
+        CASE13 / 'verify_case13.py', CASE13 / 'test_case13.py',
+        GRID / 'verify_grid.py', GRID / 'grid_totals.py', GRID / 'test_grid.py',
+    ],
+    'mis-sensing': [
+        SENSING / 'census.py', SENSING / 'subgates.py', SENSING / 'measure.py',
+        SENSING / 'profiles.py', SENSING / 'test_sensing.py',
+        CLOSED / 'test_closed.py', CLOSED / 'panels.py',
+    ],
+    'cooperative-satcom': [
+        ROOT / 'tables' / 'satellite.py', COOPERATIVE / 'identities.py', COOPERATIVE / 'compare.py',
+        COOPERATIVE / 'links.py', COOPERATIVE / 'test_cooperative.py',
+    ],
+    'rotatable-isac': [ISAC / 'fields.py', ISAC / 'stops.py', ISAC / 'test_isac.py'],
+    'two-timescale-ma': [
+        MA / 'test_ma.py', MA / 'charts.py', MA / 'test_regimes.py', MA / 'regime_charts.py',
+        MA / 'test_area.py', MA / 'area_charts.py',
+    ],
+    'mis-communications': [COMM / 'test_communications.py', COMM / 'charts.py'],
+}
 
 
 def inspect_files():
@@ -33,23 +58,18 @@ def inspect_files():
 def main():
     arg = argparse.ArgumentParser(description=__doc__)
     arg.add_argument('--files-only', action='store_true', help='check bytes only, no third-party dependencies')
+    arg.add_argument('--paper', choices=sorted(CHECKS), help='limit the numerical checks to one paper')
     args = arg.parse_args()
     inspect_files()
     if args.files_only:
         return
     if not __debug__:
         raise RuntimeError('Use standard Python so that scientific assertions remain enabled.')
-    for script in [ROOT / 'tables' / 'satellite.py', CASE13 / 'verify_case13.py', CASE13 / 'test_case13.py',
-                   GRID / 'verify_grid.py', GRID / 'grid_totals.py', GRID / 'test_grid.py',
-                   SENSING / 'census.py', SENSING / 'subgates.py',
-                   SENSING / 'measure.py', SENSING / 'profiles.py', SENSING / 'test_sensing.py',
-                   CLOSED / 'test_closed.py', CLOSED / 'panels.py',
-                   COOPERATIVE / 'identities.py', COOPERATIVE / 'compare.py',
-                   COOPERATIVE / 'links.py', COOPERATIVE / 'test_cooperative.py',
-                   ISAC / 'fields.py', ISAC / 'stops.py', ISAC / 'test_isac.py',
-                   MA / 'test_ma.py', MA / 'charts.py', MA / 'test_regimes.py', MA / 'regime_charts.py',
-                   COMM / 'test_communications.py', COMM / 'charts.py']:
+    groups = [CHECKS[args.paper]] if args.paper else CHECKS.values()
+    scripts = dict.fromkeys(script for group in groups for script in group)
+    for script in scripts:
         subprocess.run([sys.executable, '-B', str(script)], cwd=ROOT, check=True)
+    print(f'Completed {len(scripts)} checks for {args.paper or "all six papers"}.', flush=True)
 
 
 if __name__ == '__main__':
