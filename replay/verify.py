@@ -10,6 +10,8 @@ ROOT = Path(__file__).resolve().parent
 CASE13 = ROOT / 'strict/validation/hotspot-fig10-case13-20261229'
 GRID = ROOT / 'strict/validation/hotspot-fig10-grid-20261229'
 SENSING = ROOT / 'strict/validation/mis-sensing-fig3-20261229'
+COOPERATIVE = ROOT / 'strict/validation/cooperative-figures-20261229'
+ISAC = ROOT / 'strict/validation/rotatable-isac-20261229'
 
 
 def inspect_files():
@@ -35,7 +37,10 @@ def main():
     for script in [CASE13 / 'verify_case13.py', CASE13 / 'test_case13.py',
                    GRID / 'verify_grid.py', GRID / 'comparison.py', GRID / 'test_grid.py',
                    SENSING / 'census.py', SENSING / 'subgates.py',
-                   SENSING / 'measure.py', SENSING / 'profiles.py', SENSING / 'test_sensing.py']:
+                   SENSING / 'measure.py', SENSING / 'profiles.py', SENSING / 'test_sensing.py',
+                   COOPERATIVE / 'identities.py', COOPERATIVE / 'compare.py',
+                   COOPERATIVE / 'links.py', COOPERATIVE / 'test_cooperative.py',
+                   ISAC / 'fields.py', ISAC / 'stops.py', ISAC / 'test_isac.py']:
         subprocess.run([sys.executable, '-B', str(script)], cwd=ROOT, check=True)
 
 

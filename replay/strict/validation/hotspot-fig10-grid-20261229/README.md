@@ -1,5 +1,24 @@
 # Figure 10 · final-default grid and graphic readings
 
+## Verified block at 10 dB
+
+**10 dB 全部 6 个用户数已独立求解。** 两种语言各 81 个起点，全部通过配置的四项检查。各自的 18 个蒙特卡洛均值中，只有 U＝2 的无 RIS 方案落在读图容差内。两阶段设计在 U＝3 的差距最大，图示约 8.709，重建均值约 4.125 bit/s/Hz。
+
+![Direct numerical comparison at 10 dB](comparison-10dB.svg)
+
+[Full precision table](curves-10dB.csv) · [Aggregate errors](report-10dB.json) · [How to repeat the calculations](METHODS.md)
+
+| 10 dB block | Python | MATLAB |
+|---|---:|---:|
+| Starts passing the configured tests | 81 / 81 | 81 / 81 |
+| Accepted active-beam updates | 318 | 318 |
+| Updates marked inaccurate by the solver | 117 | 13 |
+| Recorded phase endpoints | 143 | 143 |
+| Fixed-design sample rates | 18,000 | 18,000 |
+| Mean absolute error against the plot, bit/s/Hz | 1.48832 | 1.48842 |
+
+The selected indices differ for two NoRIS designs, at U = 1 and U = 4. The maximum cross-language difference in a selected sample mean is 0.001814 bit/s/Hz. At the same fixed design, the sample recheck differs by at most 1.311 × 10⁻¹². Re-evaluated transmit power is at most 100.00000048 W. The minimum non-hotspot margin is positive at about 3.19 × 10⁻¹². At U = 3 and 5 the two-stage design gives a lower sample mean than NoRIS. Start selection used the statistical objective, with no post-selection by the sampled rates.
+
 ## Verified block at 20 dB
 
 **20 dB 全部 6 个用户数已独立求解。** 两种语言各 81 个起点，按原定停止与数值容差都通过。各自的 18 个蒙特卡洛均值均超出期刊图读数范围。两种实现的均值最大差为 0.000111 bit/s/Hz，与图中读数的最大差为 7.569 bit/s/Hz，发生在 U＝6 的两阶段方案。地面 0 dB、非热点用户门限 ＋3 dB，全 16 条流参与干扰计算。几何参数仍为重建值。

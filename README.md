@@ -1,12 +1,16 @@
 # Wireless paper reproductions
 
-**Numerical replay · 2026-12-29** &nbsp; [Run the checks](replay/README.md) · [Hotspot Figure 10](replay/strict/validation/hotspot-fig10-grid-20261229/README.md) · [MIS sensing Figures 3, 5 and 6](replay/strict/validation/mis-sensing-fig3-20261229/README.md)
+**Numerical replay · 2026-12-29** &nbsp; [Run the checks](replay/README.md) · [Hotspot Figure 10](replay/strict/validation/hotspot-fig10-grid-20261229/README.md) · [MIS sensing](replay/strict/validation/mis-sensing-fig3-20261229/README.md) · [Cooperative satellites](replay/strict/validation/cooperative-figures-20261229/README.md) · [Rotatable ISAC](replay/strict/validation/rotatable-isac-20261229/README.md)
 
-**Hotspot.** The new 20 dB satellite block covers all six hotspot user counts at 0 dB terrestrial factor and +3 dB non-hotspot target. Python and MATLAB each optimized 81 starts. The replay covers 36,000 sample rates. All 18 means in each language differ from the journal readings beyond the graphical allowances. All 115 inaccurate solver statuses and the case 16 exit failure are documented.
+**Hotspot.** For the 10 and 20 dB satellite blocks, both languages independently optimized 162 starts at a terrestrial factor of 0 dB and a +3 dB non-hotspot target. Check 72,000 sample rates, 245 precision warnings and the case 16 exit failure. One of 36 means per language is within the reading allowance of the journal figure.
 
-**MIS sensing.** Recheck 12,000 saved residual sets and account for all 749 Python and 720 MATLAB nonpasses. Reconstruct the selected states and their 30 outer steps, including the first inner cap of the MATLAB selection. The native and Python field calculations were compared on 1,182,636 entries.
+**MIS sensing.** Recheck 12,000 saved residual sets and account for all 749 Python and 720 MATLAB nonpasses. Inspect the selected trajectories over 30 outer steps, including the inner cap of the MATLAB selection. The field comparisons cover 1,182,636 entries.
 
-**中文**　[快速复核](replay/README.md)提供离线运行方法、参数、逐起点结果和差异。热点卫星图 10 已独立求解卫星因子 20 dB 的全部六个场景。MIS 感知已核对两组各 6,000 个起点的保存记录，重算九目标方向图并逐项分类未通过记录。各项判据与数据来源见对应目录。六篇论文尚未全部通过严格复现。旧参数和历史失败另存，`papers/` 中的缩减预览不计入严格结果。
+**Cooperative satellites.** Recompute 1,128 positions per language from per-user data and compare with the journal plots. Six users are confirmed for Figures 4 and 5. The extra comparison on Figures 11 and 12 tests this assumption separately. Figure 13 lists the published timing data.
+
+**Rotatable ISAC.** Inspect 27 available endpoints, the 2,005 cold-start outer steps in case 045 and 95 high-precision line-search checks. Failures and missing states remain visible.
+
+**中文**　[离线复核](replay/README.md)提供运行方法、数据和误差。热点卫星图 10 已独立计算卫星因子 10、20 dB 的全部十二个场景。MIS 感知已逐起点核算，多星协作已比对期刊图 2–12，ISAC 已重算关键失败点。六篇论文尚未全部通过严格复现。旧参数、失败和推测分开记录，`papers/` 中的缩减预览不计入严格结果。
 
 Independent MATLAB and Python implementations associated with selected technical papers by Ziyuan Zheng and collaborators.
 

@@ -141,6 +141,6 @@ def verify(db):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--db',type=int,choices=[0,10,20],nargs='+',default=[20])
+    parser.add_argument('--db',type=int,choices=[0,10,20],nargs='+',default=[20,10])
     for factor in parser.parse_args().db:
         verify(factor)
