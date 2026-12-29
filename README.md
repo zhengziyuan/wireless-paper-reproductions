@@ -4,7 +4,7 @@
 
 **Hotspot.** All 18 journal Figure 10 cases have independent Python and MATLAB solutions at 0 dB terrestrial Rician factor and +3 dB protected-user SINR. The checks cover 486 starts, 108,000 rates and 383 solver precision warnings. One of 54 sample means per language falls within the journal reading allowance. The largest mean discrepancy between languages is 0.001814 bit/s/Hz.
 
-**Movable antennas.** Review the two 900-geometry power experiments, the new checks on 3,920,000 stored rates, convergence traces for Figures 3 and 4, and the first complete full-budget Figure 10 input in both languages.
+**Movable antennas.** Figures 7, 8 and 11 now cover 3,400 pairs of geometries. Of the 34 million stored rates, 21.47 million have new independent numerical checks. The largest plot difference is 7.041817 bit/s/Hz at eight antennas and seven users. Figures 3–6 and a full Figure 10 example are also available.
 
 **MIS communications.** Check 75,452 start summaries, all 758 configurations and 16,606 same-state field values. Figures 7 and 8 have complete optimization records in both languages. At the Figure 8 extended cap the projected criterion passes, while all four MIS patterns miss the source curves. The 4,000-step failures and the partial Figure 11 index are separate.
 
@@ -14,13 +14,22 @@
 
 **Rotatable ISAC.** Inspect 27 available endpoints, the 2,005 cold-start outer steps in case 045 and 95 high-precision line-search checks. Failures and missing states remain visible.
 
-**中文**　[离线复核](replay/README.md)提供运行方法、数据和误差。热点卫星图 10 的十八个场景均已独立计算。可移动天线图 5、6 各 900 组已有核验依据。MIS 通信图 7、8 两种语言的起点记录已核齐，图 8 的四条 MIS 曲线均有偏差。MIS 感知已逐起点核算，多星协作已比对期刊图 2–12，ISAC 已重算关键失败点。六篇论文尚未全部通过严格复现。旧参数、失败和推测分开记录，`papers/` 中的缩减预览不计入严格结果。
+**中文**　[离线复核](replay/README.md)提供运行方法、数据和误差。热点卫星图 10 的十八个场景均已独立计算。可移动天线图 5、6 各 900 组，图 7、8、11 合计 3,400 组均已核对，图 11 与论文最大相差 7.042 bit/s/Hz。MIS 通信图 7、8 两种语言的起点记录已核齐，图 8 的四条 MIS 曲线均有偏差。MIS 感知已逐起点核算，多星协作已比对期刊图 2–12，ISAC 已重算关键失败点。六篇论文尚未全部通过严格复现。旧参数、失败和推测分开记录，`papers/` 中的缩减预览不计入严格结果。
 
-Independent MATLAB and Python implementations associated with selected technical papers by Ziyuan Zheng and collaborators.
+## What this repository contains
 
-This is not the original private simulation source. Each paper has an explicit implementation scope, equation/source map, shared inputs, executable examples, and validation results. A successful reduced-size run is not evidence that every published figure, Monte Carlo campaign, or hardware experiment has been reproduced.
+Independent MATLAB and Python implementations for six papers by Ziyuan Zheng and collaborators. The authors’ private simulation files and original hardware measurements are unavailable here. Some experiments use reconstructed geometry, seeds or solver settings. Each package documents the assumptions and records negative findings.
 
-中文说明：这里公开的是按论文理论重新编写的 MATLAB/Python 双实现，不是原作者私有仿真代码。核心检查、完整尺寸的调试实验与全部图表复现分开记录；通过核心检查不代表完整复现。所有尚未实现的公式、未收敛的运行和调试数值设置均明确列出，不用替代方法补位。
+To verify all six compact releases locally, run these commands from a checkout with Python 3.12.
+
+```sh
+python -m pip install -r replay/requirements.txt
+python -B replay/verify.py
+```
+
+A successful replay checks the released data, constants and calculations. Full optimizer runs require the package-specific inputs and dependencies. Use [the numerical replay guide](replay/README.md) for the latest evidence. The legacy previews are opt-in only.
+
+## Earlier audits and scope
 
 The current correction/execution ledger is [all-paper issues](strict/ALL_PAPERS_ISSUES.md).
 The [MIS communications source-theory audit](strict/validation/mis-communications-line-search-theory-v1/README.md)
@@ -30,32 +39,24 @@ theory limits as the cause of current full-scene failures.
 The [MA source-theory audit](strict/validation/two-timescale-ma-source-semantic-v1/README.md)
 adds exact, runnable counterexamples to two supplied-source claims, without
 changing the algorithms or presenting them as the cause of a curve discrepancy.
-The [complete MATLAB/Python command inventory](tools/full-controller/README.md)
-now retains all73 numerical figures and both parameter tables (150 language
-tasks), including four explicitly blocked interfaces. Its default is a
-read-only plan. [Sixteen actual host/metadata controls](strict/validation/all-paper-full-controller-v1/README.md)
-pass; this is not all150 scientific execution, convergence or original-curve
-agreement. Full reproduction is still incomplete.
-It distinguishes proven source errors, reconstruction bugs, numerical repairs,
-full-sized cases and unfinished full banks. Neither aggregate dual agreement
-nor a completed single case certifies all published figures.
+The [earlier command inventory](tools/full-controller/README.md) lists 73 numerical figures and two parameter tables, or 150 language tasks. The final cooperative paper adds Figures 12 and 13 beyond that chapter inventory, for 75 numerical figures and two tables across six papers. Figure 13 is a timing comparison. The [controller tests](strict/validation/all-paper-full-controller-v1/README.md) check 16 controls for planning and metadata. They do not establish numerical reproduction.
 
 The [full-scene investigation checkpoint](strict/validation/full-scene-audit-checkpoint12-v1/README.md)
 adds an actual full-size ISAC raw-PR non-ascent failure, a same-model numerical
-cancellation repair checked at all91 cooperative endpoints, and qualifications
+cancellation repair checked at all 91 cooperative endpoints, and qualifications
 to MA stopping/historical-input and saved-benchmark evidence. These actual
 findings do not change the incomplete full-reproduction status.
 
 The newer [checkpoint 13](strict/validation/full-scene-audit-checkpoint13-v1/README.md)
-adds actual all68 native analytical comparisons, an independent scalar audit of
-all7000 saved states in one complete MA instance, retained all183 cooperative
-failures, all24 high-precision ISAC terminal checks (including failed additional
-stationarity gates), and an unfitted plot from the complete stored900 MA bank.
+adds actual all 68 native analytical comparisons, an independent scalar audit of
+all 7000 saved states in one complete MA instance, retained all 183 cooperative
+failures, all 24 high-precision ISAC terminal checks (including failed additional
+stationarity gates), and an unfitted plot from the complete stored 900-case MA bank.
 Each result has an explicit scope; none certifies all papers or all original
 figures. Unexpectedly interrupted campaigns retain their data and failure flags.
 
 The [complete MA Figure 3 verification bundle](strict/validation/ma3-complete200-release-v1/README.md)
-now has an actually completed fresh one-command test: all200 saved dual-language
+now has an actually completed fresh one-command test: all 200 saved dual-language
 cases passed independent physical, original-stop and coordinate-certificate
 checks, followed by both Python/MATLAB plots. All1044 archived files are kept in
 eight complete parts. This is a runnable saved-result verification package, not
@@ -67,15 +68,15 @@ The whole six-paper reproduction remains incomplete.
 | Package | Implemented original method | Outstanding full-reproduction work |
 | --- | --- | --- |
 | [MIS communications](strict/mis-communications) | Product-manifold RCG and smoothing; relaxed scheduling and final hardening | Full sweeps and original-figure agreement |
-| [MIS sensing](strict/mis-sensing) | Original RALM/RCG, echo SINR, PSLR and separate closed-form design | Full 6000-start campaigns, convergence and figure agreement |
+| [MIS sensing](strict/mis-sensing) | Original RALM/RCG, echo SINR, PSLR and separate closed-form design | Remaining multi-start scans, convergence and figure agreement |
 | [Rotatable-array ISAC](strict/rotatable-isac) | QT/Lipschitz-MM QCQP, raw-PR RCG and PGA/BB rotation | All six schemes and full 100-channel figure banks |
-| [Two-timescale MA](strict/two-timescale-ma) | MRT AO/SCA, ZF AO/MM with certified exact coordinate subproblems; explicit original-model Schur/Laplace correction for correlated ZF | Full banks, exhaustive-protocol verification and original-figure agreement; two selected full1000-draw dual precision checks pass |
-| [Cooperative SatCom](strict/cooperative-satcom) | Finite-Rician moments, AP/MR QT, RMO and two-stage design | Full converged sweeps and final-version reconciliation |
-| [Hotspot SatCom](strict/hotspot-satcom) | Instantaneous QT/SOCP, AO/SDR, original RGD/QT; explicitly corrected vector-QT statistical QoS | Full converged MC, all source panels/counts and independent reference agreement |
+| [Two-timescale MA](strict/two-timescale-ma) | MRT AO/SCA, ZF AO/MM with certified exact coordinate subproblems; explicit original-model Schur/Laplace correction for correlated ZF | Remaining parameter scans, exhaustive search certificates and published-figure agreement |
+| [Cooperative SatCom](strict/cooperative-satcom) | Finite-Rician moments, AP/MR QT, RMO and two-stage design | Resolve terminal and reference discrepancies, external patterns and historical timing |
+| [Hotspot SatCom](strict/hotspot-satcom) | Instantaneous QT/SOCP, AO/SDR, original RGD/QT; explicitly corrected vector-QT statistical QoS | Instantaneous-CSI panels and the discrepancy with the final Figure 10 curves |
 
 Each current package has its own MATLAB entry point, Python entry point, full configuration and source/equation contract. Necessary sign/typographical corrections and numerical safeguards are disclosed, with literal-source diagnostic modes where applicable. No undefined analytical expression is filled in using an unrelated model.
 
-For current dependencies and commands, use the [strict implementation guide](strict/README.md). Actual execution outputs and dual-language comparisons are under [strict/validation](strict/validation); machine-readable status is in [strict/status.json](strict/status.json). **No package has yet passed complete published-figure reproduction.**
+For current dependencies and commands, use the [strict implementation guide](strict/README.md). Actual execution outputs and dual-language comparisons are under [strict/validation](strict/validation); earlier machine-readable status is in [strict/status.json](strict/status.json). **No package has yet passed complete published-figure reproduction.**
 
 To inspect the full original scenario first, then actually run every configured
 start for communication Fig7 (not a reduced demonstration):
@@ -86,7 +87,7 @@ python strict/reproduce.py --paper mis-communications --figure 7
 python strict/reproduce.py --paper mis-communications --figure 7 --execute --language python --output-dir strict/outputs/full-communication-fig7
 ```
 
-The first figure command is a read-only plan; `--execute` is a full12000-start
+The first figure command is a read-only plan; `--execute` is a full 12,000-start
 calculation and may take a long time. The explicit two-element axis correction,
 all original baselines, stopping failures and reference checks stay visible.
 Other figure/language commands are in the strict guide. The newly verified
@@ -96,7 +97,7 @@ Historical preview launchers now refuse to run unless explicitly opted into;
 they are never the default route to these original figures.
 
 The [source-qualified parameter-table audit](strict/validation/parameter-tables-source-qualified-v1/README.md)
-checks all36 source rows and34 numeric parameter bindings without an optimizer.
+checks all 36 source rows and 34 numeric parameter bindings without an optimizer.
 For example, `python strict/reproduce.py --paper hotspot-satcom --table 1`
 shows the plan; add `--execute` for the canonical-parameter replay. External
 pattern references and final-publisher conformance remain explicitly unverified.
@@ -130,7 +131,7 @@ These are component and receipt-integrity checks, not full production commands. 
 | [Rotatable-array ISAC](papers/rotatable-isac) | [JSTSP.2026.3693227](https://doi.org/10.1109/JSTSP.2026.3693227) | Rotation-aware channels, rate/NMSE model, disclosed alternative AO subsolvers |
 | [Two-timescale movable antennas](papers/two-timescale-ma) | [TCOMM.2025.3585515](https://doi.org/10.1109/TCOMM.2025.3585515) | MRT statistical AO/SCA position optimization; ZF evaluation only |
 | [Cooperative SatCom](papers/cooperative-satcom) | [JSAC.2024.3460068](https://doi.org/10.1109/JSAC.2024.3460068) | Noncoherent MR LoS limit, RIS phase optimization, restricted power allocation |
-| [Hotspot SatCom](papers/hotspot-satcom) | [TWC.2023.3309957](https://doi.org/10.1109/TWC.2023.3309957) | Thesis-cross-checked RIS decorrelation core + separate ZF/QoS baseline; final journal full text pending |
+| [Hotspot SatCom](papers/hotspot-satcom) | [TWC.2023.3309957](https://doi.org/10.1109/TWC.2023.3309957) | Thesis-cross-checked RIS decorrelation core + separate ZF/QoS baseline; historical preview settings |
 
 The npj Wireless Technology perspective is not a numerical-algorithm package and is not included. Every package contains `README.md`, `source_map.json`, `fixture.json`, a Python entry point, and a uniquely named MATLAB entry point.
 

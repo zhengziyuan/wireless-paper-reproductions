@@ -1,8 +1,8 @@
 # Two-timescale movable antennas
 
-**图 5 两种实现各 900 组均有物理核验依据。** 本次补齐后 392 组的复核，逐一核算 3,920,000 个已存速率和 2,424,168 个阵元更新。原图偏差依然存在。图 5 最多相差 4.477，图 6 最多相差 2.476 bit/s/Hz。图 3、4 的平均轨迹已经复核到各自最后一个已接受位置，图 10 的第一个场景另附双语言原始长度示例。
+**图 5 两种实现各 900 组均有物理核验依据。** 本次补齐后 392 组的复核，逐一核算 3,920,000 个已存速率和 2,424,168 个阵元更新。[图 7、8、11](#rician-factor-and-number-of-users) 的 3,400 组也完成了核对。原图偏差依然存在。图 5 最多相差 4.477，图 6 最多相差 2.476 bit/s/Hz。图 3、4 的平均轨迹已经复核到各自最后一个已接受位置，图 10 的第一个场景另附双语言原始长度示例。
 
-[Paper](https://arxiv.org/abs/2410.05912) · [Convergence data](trajectories.json) · [Power comparisons](power-rows.json) · [New checks on Figure 5](fig05/checks.json) · [Run the original-size example](#one-geometry)
+[Paper](https://arxiv.org/abs/2410.05912) · [Convergence data](trajectories.json) · [Power comparisons](power-rows.json) · [New checks on Figure 5](fig05/checks.json) · [Figures 7, 8 and 11](#rician-factor-and-number-of-users) · [Run the original-size example](#one-geometry)
 
 ## How to verify
 
@@ -59,6 +59,36 @@ The new evaluator reconstructed every saved sweep and intermediate element move.
 
 **Figure 6.** We used [the saved 900-case math audits](https://github.com/zhengziyuan/wireless-paper-reproductions/tree/3c90ac18549e82651c3ee5ac411a60a0ae71056c/strict/validation/ma6-all900-saved-science-20261020-v1) and the recomputed sample means for all 4,500 geometry-method pairs. Three solver trajectories crossed an earlier comparison threshold. They occur at 27 dBm for geometry indices 24 and 27 and at 33 dBm for index 24. All three pass the terminal sample test and the independent evaluator checks. The original classification, including the separate [source ordering issue at 12 dBm](https://github.com/zhengziyuan/wireless-paper-reproductions/tree/3c90ac18549e82651c3ee5ac411a60a0ae71056c/strict/validation/MA6-closed900-original-reference-20261017), is retained.
 
+
+## Rician factor and number of users
+
+**图 7、8、11 的 3,400 组均已逐组核对。** 两种语言各有 1,700 万个已存速率。早先的物理核验覆盖 1,253 组，本次补齐其余 2,147 组，重新计算 2,147 万个逐样速率。每个横坐标用 100 组几何，每组先按 1,000 次抽样取平均。表中误差按原图的真实标签配对。两种实现很接近，和论文读数仍有明显差距。
+
+| Figure and setting | Earlier checks | New checks | New coordinate tests | Plotted means per language | Largest absolute difference from EPS, bit/s/Hz |
+|---|---:|---:|---:|---:|---:|
+| [7 · N = 6, M = 5](fig07/means.json) | 234 | 866 | 3,515,064 | 55 | 4.341364 |
+| [8 · N = 4, M = 3](fig08/means.json) | 709 | 391 | 1,026,808 | 55 | 2.422049 |
+| [11 · N = 6 or 8](fig11/means.json) | 310 | 890 | 6,199,628 | 48 | 7.041817 |
+
+Figures 7 and 8 use Rician factors of −20 through 30 dB at 5 dB intervals. Figure 11 uses a linear factor of 100 and one through N − 1 users. The original simulations include a fifth scheme, FPA-OPT, at every setting. The source panel for Figure 11 plots four schemes. The unplotted reference and discrepancy cells are null. We keep the EPS coordinates and the calibrated values with their original labels in [7](fig07/source.json), [8](fig08/source.json) and [11](fig11/source.json). No curve, legend or simulation constant is adjusted to improve agreement.
+
+The tests link each earlier numerical receipt to the same job and the two selected results. The Python results for Figure 7 index 40 and Figure 8 indices 45, 307, 616, 833, 904, 911 and 1064 follow their recorded recovery paths. The indices start at zero. For all 3,400 pairs, both sets of 5,000 rates were read again, the means checked, and the largest absolute difference for each method recorded. For the new subset, the checks also reconstruct the inputs, walk the original accepted moves and stopping rules, and evaluate the mobile receivers at their own terminal positions. The independent fixed-array evaluation uses the same 1,000 draws in both comparisons. The stop, certificate and QT cap counts are in [7](fig07/checks.json), [8](fig08/checks.json) and [11](fig11/checks.json). Across the new checks, 10,741,500 coordinate tests recorded no gap or primal exceedance. All new first-stop and saved-certificate checks passed and no independent fixed-array solve hit the cap. The largest absolute receiver rate error was 1.697 × 10⁻¹⁰ bit/s/Hz or less. The largest EPS discrepancy was in Figure 11 for MA-ZF at N = 8, M = 7. Both means round to 35.4302 and the reading is 42.4720 bit/s/Hz.
+
+At N = 6, M = 5, the 20 dB setting of Figure 7 and the corresponding setting of Figure 11 coincide. The two separately saved sets of 100 rows agree in means, coordinates and numerical diagnostics. Both preserve a cross-language MA-MRT draw discrepancy of 7.4061 × 10⁻⁶ for geometry 41. The mean difference in that geometry is 9.2293 × 10⁻⁸. This comparison tests consistency across figures. Those rows are dependent and should not be pooled as independent trials.
+
+![Sum rate against the Rician factor for six antennas](fig07/scan.svg)
+![Sum rate against the Rician factor for four antennas](fig08/scan.svg)
+![User scan at a Rician factor of 100](fig11/scan.svg)
+
+### Replay the scans
+
+```sh
+python -B test_regimes.py
+python -B regime_charts.py
+python -B scan_case.py 7 841
+```
+
+The tests rebuild the tables and figures, compare the shared setting, exercise failures and regenerate selected 1,000-draw inputs. `scan_case.py` accepts ordinals 234–1099 for Figure 7, 709–1099 for Figure 8 and 310–1199 for Figure 11. Each `block-*.json` has 50 rows. The row fields are ordinal, ten means, five maximum per-draw differences, Python recovery indicator, new diagnostics and two pairs of terminal arrays. Earlier cases have nulls in the last two fields. The method order is MA-MRT, MA-ZF, FPA-MRT, FPA-ZF and FPA-OPT, with Python first. See `NEW` in [regimes.py](regimes.py) for the diagnostic order. Standard errors are the sample standard deviations across geometry means divided by ten. The compact release omits the original multi-gigabyte trajectories and individual rate banks.
 
 ## One geometry
 

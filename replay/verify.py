@@ -43,7 +43,7 @@ def main():
                    COOPERATIVE / 'identities.py', COOPERATIVE / 'compare.py',
                    COOPERATIVE / 'links.py', COOPERATIVE / 'test_cooperative.py',
                    ISAC / 'fields.py', ISAC / 'stops.py', ISAC / 'test_isac.py',
-                   MA / 'test_ma.py', MA / 'charts.py',
+                   MA / 'test_ma.py', MA / 'charts.py', MA / 'test_regimes.py', MA / 'regime_charts.py',
                    COMM / 'test_communications.py', COMM / 'charts.py']:
         subprocess.run([sys.executable, '-B', str(script)], cwd=ROOT, check=True)
 

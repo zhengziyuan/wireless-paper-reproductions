@@ -2,7 +2,7 @@
 
 The checks below work offline with this directory and its listed dependencies. Fresh optimizer runs may also use the original implementations at the root of this repository. Each reported check has a stated numerical population and scope.
 
-**当前可复算**　热点卫星图 10 的 18 个场景已全部独立求解。每种语言 243 个起点，合计 108,000 个速率。每种语言只有 10 dB、U＝2 的无 RIS 均值在读图容差内。可移动天线图 5、6 各 900 组已有核验依据，图 10 首组附完整算例。多星图 2 至 12 的 1,128 个坐标均从两种语言的逐用户结果复算。ISAC 核过 95 次线搜索试探和 27 个终态。MIS 感知保留了两种语言各 6,000 个起点及所有失败分类。
+**当前可复算**　热点卫星图 10 的 18 个场景已全部独立求解。每种语言 243 个起点，合计 108,000 个速率。每种语言只有 10 dB、U＝2 的无 RIS 均值在读图容差内。可移动天线图 5、6 各 900 组已有核验依据，图 7、8、11 的 3,400 组全部核对，图 10 首组附完整算例。多星图 2 至 12 的 1,128 个坐标均从两种语言的逐用户结果复算。ISAC 核过 95 次线搜索试探和 27 个终态。MIS 通信已核对 75,452 个起点摘要。MIS 感知保留了两种语言各 6,000 个起点及所有失败分类。
 
 ## Quick start
 
@@ -16,7 +16,7 @@ python -B replay/verify.py
 | Evidence | What can be checked |
 |---|---|
 | [MIS communications, Figures 7–11](strict/validation/mis-communications-20261229/README.md) | All 758 configurations, 75,452 start records including the original failures, 16,606 independently recomputed powers and the four discrepant Figure 8 lines |
-| [Two-timescale movable antennas, Figures 3–6 and first Figure 10 case](strict/validation/two-timescale-ma-20261229/README.md) | Convergence histories, two 900-geometry power experiments, 392 new dual-language physics checks and a complete shared-input example with five schemes |
+| [Two-timescale movable antennas, Figures 3–8, 11 and first Figure 10 case](strict/validation/two-timescale-ma-20261229/README.md) | Two 900-geometry power experiments, 3,400 pairs for Rician factors and user counts, 21,470,000 freshly checked rates in these three scans and a full five-scheme example |
 | [Hotspot Figure 10 at 0, 10 and 20 dB](strict/validation/hotspot-fig10-grid-20261229/README.md) | 486 starts, two independent solver paths, 108,000 sample rates and 54 journal comparisons per language |
 | [MIS sensing, Figures 3, 5 and 6](strict/validation/mis-sensing-fig3-20261229/README.md) | 12,000 residual and feasibility records, complete failure classification, two selected designs and one diagnostic state, all 30 outer slots and 1,182,636 field values |
 | [Cooperative satellites, Figures 2–13](strict/validation/cooperative-figures-20261229/README.md) | Per-user SINRs for both implementations at 1,128 plotted positions, 36 historical timing measurements, four scalar counterexamples and a separate user-count diagnostic |
