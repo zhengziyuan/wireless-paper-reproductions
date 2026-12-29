@@ -1,6 +1,6 @@
 # Wireless paper reproductions
 
-**Numerical replay · 2026-12-29** &nbsp; [Run the checks](replay/README.md) · [Hotspot Figure 10](replay/strict/validation/hotspot-fig10-grid-20261229/README.md) · [MIS sensing](replay/strict/validation/mis-sensing-fig3-20261229/README.md) · [Cooperative satellites](replay/strict/validation/cooperative-figures-20261229/README.md) · [Rotatable ISAC](replay/strict/validation/rotatable-isac-20261229/README.md)
+**Numerical replay · 2026-12-29** &nbsp; [MIT for original code](LICENSE) · [Run the checks](replay/README.md) · [Hotspot Figure 10](replay/strict/validation/hotspot-fig10-grid-20261229/README.md) · [MIS sensing](replay/strict/validation/mis-sensing-fig3-20261229/README.md) · [Cooperative satellites](replay/strict/validation/cooperative-figures-20261229/README.md) · [Rotatable ISAC](replay/strict/validation/rotatable-isac-20261229/README.md)
 
 **Hotspot.** For the 10 and 20 dB satellite blocks, both languages independently optimized 162 starts at a terrestrial factor of 0 dB and a +3 dB non-hotspot target. Check 72,000 sample rates, 245 precision warnings and the case 16 exit failure. One of 36 means per language is within the reading allowance of the journal figure.
 
@@ -179,6 +179,10 @@ These are newly computed iteration traces, **not published paper figures**. Metr
 - Original measurement data, hardware controls, manuscript files, reviewer correspondence, and private institutional material are excluded.
 - Neither convergence to a global optimum nor agreement with every published curve is implied.
 
-## Rights and citations
+## License and citations
 
-Please cite the corresponding paper when using its model. This repository does not redistribute the papers or third-party solvers. No open-source license has been selected yet; public visibility alone is not a grant of an open-source license.
+The repository owner's original reproduction code is available under the [MIT License](LICENSE) ([SPDX identifier MIT](https://spdx.org/licenses/MIT.html)). This grant covers only code the owner has the right to license. Existing third-party notices and terms continue to apply to their respective material.
+
+The grant excludes the papers and their original figures, measurement data, private source material, third-party code, solvers and libraries. Please cite the relevant paper when using its model. Citation is a scholarly request.
+
+原创复现代码中，仓库所有者有权授权的部分采用 [MIT 许可证](LICENSE)。论文及原图、实测数据、私有材料、第三方代码、求解器和依赖库均不在本次授权范围内。使用相关模型时，建议引用对应论文。
