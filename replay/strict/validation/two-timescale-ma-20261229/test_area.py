@@ -15,10 +15,38 @@ class Area(unittest.TestCase):
                 'earlier_paired_input_designs_by_lane']),COUNT[f]*4)
 
     def test_samples(self):
-        for fig,ordinal in [(9,41),(9,1741),(10,0),(10,899),(12,500),(12,1110)]:
+        for fig,ordinal in [(9,41),(9,1741),(10,0),(10,100),(10,899),(12,500),(12,1110)]:
             if fig not in RELEASED:
                 continue
             self.assertEqual(replay(fig,ordinal)['case'],setting(fig,ordinal))
+
+    def test_independent_recovery(self):
+        d=directory(10)
+        z=read(d/'recovery.json')
+        self.assertFalse(z['producer_success'])
+        t=z['producer']
+        self.assertTrue(t['job_closed'] and t['all_job_processes_stopped'])
+        self.assertEqual(t['stop_reason'],'time_limit')
+        self.assertNotEqual(t['returncode'],0)
+        q=z['independent_verification']
+        self.assertTrue(q['source_timeout_preserved'])
+        self.assertEqual(q['misses'],[])
+        self.assertEqual((q['begin'],q['end'],q['samples']),(100,200,200000))
+        data=read(d/'area-0100.json')+read(d/'area-0150.json')
+        count=0
+        for r,row in zip(q['records'],data,strict=True):
+            self.assertEqual((r['ordinal'],r['input_fingerprint']),(row[0],row[1]))
+            for j,m in enumerate(('MRT','ZF')):
+                v=r['mode'][m]
+                self.assertTrue(v['numerical_pass'] and v['first_stop'])
+                self.assertLess(v['last_increase'],5e-5)
+                self.assertEqual(v['terminal'],row[6][1][j])
+                self.assertAlmostEqual(v['mean'],row[3][1][j],places=10)
+                self.assertLess(v['sample_error'],2.73e-13)
+                self.assertEqual(v['count'],4*row[7][FIELDS.index('sweeps')][2+j])
+                count+=v['count']
+        self.assertEqual(count,q['total_coordinates'])
+        self.assertEqual(count,51936)
 
     def test_wrong_anchor(self):
         b=read(directory(9)/'fixed-0900.json')[0]

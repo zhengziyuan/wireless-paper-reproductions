@@ -63,3 +63,28 @@ Ordinals are zero-based, with `100 × slot + geometry`. In Figure 9 the first ni
 5. Final mobile coordinates for each language and method, the diagnostics in `area.FIELDS` order and the numerical decision at each implementation’s own positions.
 
 [area.py](area.py) reconstructs the group means, positional tests, warning counts and signed reference differences. It rejects a different abscissa, dimensions or source label. The compact release includes the terminal positions and diagnostic summaries. Raw trajectories and full per-iteration certificates remain outside the package.
+
+## Figure 10
+
+[Means](fig10/area-means.json) · [Source readings](fig10/area-source.json) · [Checks](fig10/area-checks.json) · [Recovery evidence](fig10/recovery.json)
+
+**图 10**　两种语言均覆盖 1,800 组，共复核 7,200,000 个移动阵速率和 1,200,000 个固定阵速率。最大偏差出现在 A = 0.5、线性 κ = 100 的 MA-MRT 点，重建均值 12.246847，原图读数 9.538122，相差 2.708725 bit/s/Hz。MATLAB 第 100–199 号在写完结果后退出超时。保留原失败状态，另行复核 51,936 次坐标更新和 200,000 个速率后计入统计。
+
+![Four-antenna case with three users](fig10/area.svg)
+
+The Figure 9 slot order and statistics also apply here, with four antennas and three users. Each language uses the two designs from the original geometry-zero example once. Another 2,430 designs per language pass the nested-region transfer test. For κ = 6 the candidate comes from this figure at A = 1.3. For κ = 100 it comes from Figure 8 at 20 dB. Each branch starts a new solve for the remaining 1,168 designs per language.
+
+| Figure 10 check | Value |
+|---|---:|
+| Coordinate actions checked | 3,069,928 |
+| Longest trajectory | 1,518 sweeps |
+| Largest error against independent mobile evaluation | 1.46 × 10⁻¹¹ |
+| Largest absolute sample difference between languages | 1.68 × 10⁻¹¹ |
+| Largest absolute difference in a geometry mean | 6.08 × 10⁻¹² |
+| First-stop or stored-certificate misses | 0 |
+| Plotted ordinates checked per language | 36 |
+
+The MATLAB process for ordinals 100–199 timed out on exit after writing all 100 results. It has no successful process receipt. Once the watchdog had stopped the process tree, the output identities were pinned and a separate verifier checked the input digests, accepted moves, signed stopping rule, terminal positions and 1,000 samples per design. Its largest receiver error was below 2.73 × 10⁻¹³. The saved failure and each of those independent checks are linked above. The recovered rows enter the table once.
+
+Run `python -B area_case.py 10 100` to review the first recovered pair or `python -B area_case.py 10 899` to check the largest region at κ = 6.
+

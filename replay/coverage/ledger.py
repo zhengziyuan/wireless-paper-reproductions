@@ -1,0 +1,296 @@
+"""Derive the scope of each check from its actual public evidence."""
+from functools import lru_cache
+from pathlib import Path
+
+from scope import COLUMNS, HERE, LANGUAGES, PAPERS, expected, ids, need, read, validate_isac, verify_index
+from labels import title, COMM, SENSE, ISAC, MA, COOP, HOT
+
+FILES = {
+    'cm': 'mis-communications', 'sf': 'mis-sensing-fig3', 'sc': 'mis-sensing-closed',
+    'is': 'rotatable-isac', 'ma': 'two-timescale-ma', 'cp': 'cooperative-figures',
+    'h9': 'hotspot-fig9', 'h10': 'hotspot-fig10-grid',
+}
+LABELS = {'K': 'checked', 'P': 'partial', 'D': 'difference', 'C': 'conditional',
+          'U': 'unverified', '-': 'not applicable'}
+
+
+def location(folder, name):
+    if folder in FILES:
+        return f'strict/validation/{FILES[folder]}-20261229/{name}'
+    return f'{folder}/{name}'
+
+
+class Evidence:
+    def __init__(self, root):
+        self.root = Path(root)
+        self.read = lru_cache(None)(lambda folder, name: read(self.root / location(folder, name+'.json')))
+
+    def rows(self):
+        index = read(HERE/'sources.json')
+        expected_ids = verify_index(index)
+        plan = read(HERE/'isac-plan.json')
+        validate_isac(plan)
+        rows = []
+        for key in expected():
+            p, kind, n = key
+            for code, language in zip(ids(key), LANGUAGES, strict=True):
+                if kind == 'table':
+                    result = self.table(p, language)
+                else:
+                    run = {COMM: self.radio, SENSE: self.sensing, ISAC: self.rotatable,
+                           MA: self.movable, COOP: self.cooperative, HOT: self.hotspot}[p]
+                    result = run(n, language)
+                roles, metric, achieved, target, gates, note, todo, files = result
+                need(len(gates) == len(COLUMNS) and all(c in LABELS for c in gates), code)
+                need(achieved is None or isinstance(achieved, int) and achieved >= 0, 'observed')
+                need(target is None or isinstance(target, int) and target > 0, 'target')
+                if achieved is not None and target is not None:
+                    need(achieved <= target, 'population')
+                need(all([roles, metric, note, todo]) and len(files) > 0, 'metadata')
+                paths = [location(*item) for item in files]
+                for path in paths:
+                    full = (self.root/path).resolve()
+                    need(self.root.resolve() in full.parents and full.is_file(), path)
+                row = dict(id=code, paper=p, kind=kind, number=n, title=title(*key),
+                           language=language, evidence_type=roles, unit=metric,
+                           observed=achieved, target=target,
+                           **dict(zip(COLUMNS, [LABELS[c] for c in gates], strict=True)),
+                           finding=note, remaining=todo, evidence=paths)
+                rows.append(row)
+        need([t['id'] for t in rows] == expected_ids, 'sequence')
+        return rows
+
+    def radio(self, n, l):
+        native = l == 'matlab'
+        counts = self.read('cm', 'checks')['groups']
+        historical = self.read('cm', 'record-checks')
+        if n in (7, 8):
+            group = str(n) + ('mat' if native else 'py')
+            parts = [counts[group+'-'+method] for method in ('MIS', 'SMS')]
+            starts = sum(p['starts'] for p in parts)
+            need(starts == 12000 and all(t['passed'] == 6000 for t in parts), 'start count')
+            need(counts['8legacy-MIS']['passed'] == 5808, 'preserve early cap')
+            evidence = [('cm','checks.json'), ('cm','record-checks.json'), ('cm','README.md')]
+            baseline = ('Two-element orientation is a disclosed repair. ' if n == 7 else
+                        'The first Python cap left 192 misses. The extended run retains the original thresholds. ')
+            note = baseline + ('All 115,200 MIS stages miss the printed row-mean criterion. '
+                               if native else 'The recorded projected criterion passes. ')
+            if n == 8:
+                note += 'The four MIS lines differ from the figure.'
+            elif not native:
+                note += 'The maximum EPS difference is below 2.58e-7.'
+            else:
+                note += 'Same-input field checks do not establish original orientation.'
+            return ('start records', 'starts', starts, 12000, 'CKP'+('D' if native else 'C')+'K'+
+                    ('D' if n == 8 else 'P'), note,
+                    'Resolve the printed stopping rule and identify the original scene and element ordering.', evidence)
+        dims = self.read('cm','dimensions')[str(n)]
+        todo = 'Evaluate all starts per configuration and compare the published ordinate.'
+        if n == 11:
+            status = historical['paused']
+            need(status['recorded_count'] == 15452 and status['expected'] == 576000, 'paused scope')
+            return ('partial results' if not native else 'selected replay', 'starts', None if native else status['recorded_count'],
+                    status['expected'], 'CPPPPU' if not native else 'CPPU'+'PU',
+                    ('MATLAB re-evaluates selected designs only.' if native else
+                     'One complete configuration and the prefix of the next are recorded. Processing remains paused.'),
+                    'Preserve all 29 placements. Resolve the interruption before considering continuation.',
+                    [('cm','record-checks.json'),('cm','matlab-f11.json'),('cm','README.md')])
+        number = {9: 600, 10: 108}[n]
+        need(dims['configurations'] == number and dims['starts_per_language'] == 12000*number,
+             'MIS configuration budget')
+        return ('input plan', 'configurations with complete optimization', None, number,
+                'CPPUUU', 'The aperture dimensions and index mapping are checked.', todo,
+                [('cm','dimensions.json'),('cm','configurations.json'),('cm','README.md')])
+
+    def sensing(self, n, l):
+        sc = self.read('sc', 'verification')
+        plan = self.read('sc', 'settings')
+        group = [i for f, _, i in plan['lookup'] if f == n]
+        need(len(sc['jobs']) == len(plan['points']) == 92, 'closed forms')
+        ok = sum(bool(sc['jobs'][i]['defined']) for i in group)
+        closed = [('sc', 'verification.json'), ('sc', 'settings.json'), ('sc', 'README.md')]
+        if n == 2:
+            return ('field evaluation', 'angular maps', 9, 9, 'CKK-KU',
+                    'Nine closed-form patterns use provisional single-PRI noise.',
+                    'Bind the original angular surface and confirm receiver units.', closed)
+        if n in (3, 5, 6):
+            counts = self.read('sf', 'summary')[l]
+            total = counts['population']
+            misses = total-counts['combined_pass']
+            need(total == 6000 and misses == (749 if l == 'python' else 720), 'RALM starts')
+            msg = (f'{misses} starts miss a requirement or lack a certificate. ' +
+                   ('The selected MATLAB design reached an inner cap.' if l == 'matlab' else
+                    'The selected Python run passes its stored tests.'))
+            if n in (5, 6):
+                msg += ' The shared Figure 3 run is counted once.'
+            return ('stored residuals', 'starts', total, 6000, 'CPPDPU', msg,
+                    'Verify unarchived intermediate states and the original plotted values.',
+                    [('sf','summary.json'), ('sf','subgates.json'), ('sf','averages.json'), ('sf','README.md')])
+        if n == 4:
+            need(len(sc['pslr'][l]['peak']) == 9, 'sidelobes')
+            return ('objective check', 'optimized patterns', None, 9, 'CPPUKU',
+                    'The 60 by 60 grid evaluates the closed-form design.',
+                    'Evaluate all PSLR optimization starts with their exclusion region and regularization.', closed)
+        if n in (8, 10, 12, 14):
+            need(len(group)-ok == int(n == 12), 'equal apertures')
+            return ('closed form', 'defined closed forms', ok, len(group),
+                    'CKK-KU' if n != 12 else 'CDP-KU',
+                    'Single-PRI noise. ' + ('One equal-size setting is singular.' if n == 12 else
+                                           'The geometry permits the closed form.'),
+                    'Complete the optimized baseline and compare the original figure.', closed)
+        note = 'The closed-form comparator is available at '+str(ok)+' of '+str(len(group))+' labels.'
+        if n == 15:
+            note += ' The 24 readouts exceed the conditional coherent bound by 11.54 to 19.91 dB.'
+            closed.insert(0, ('sc','figure15.json'))
+        return ('conditional calculation', 'optimized configurations', None, len(group),
+                'CPPUKC' if n == 15 else 'CPPUKU', note,
+                ('Confirm noise and echo conventions and run the quantized RIS baselines.' if n >= 15 else
+                 'Verify all optimization starts and their individual stopping records.'), closed)
+
+
+    def rotatable(self, n, l):
+        family, = (g for g in read(HERE/'isac-plan.json') if n in g['source_figures'])
+        total = family['original_full_AO_jobs_per_language']
+        if n not in (3, 5, 7):
+            return ('input plan', 'scheme-channel solutions', None, total, 'CUUUUU',
+                    f"{family['original_points']} settings with 100 channels each and six designs per channel.",
+                    'Bind all original returns and block-level stopping tests before averaging.',
+                    [('coverage','isac-plan.json'), ('is','README.md')])
+        states = self.read('is','diagnostics')['endpoints']
+        need(len(states) == 30 and sum(not r['returned'] for r in states) == 3, 'ISAC missing vectors')
+        states = [r for r in states if r['returned']]
+        own = [r for r in states if r['lane'] == l]
+        passes = sum(r['stored_full_stop'] is True for r in own)
+        need(len(states) == 27 and len(own) == (21 if l == 'python' else 6), 'ISAC state count')
+        return ('selected states', 'scheme-channel solutions', len(own), total, 'CPPDPU',
+                f'{passes} of the {len(own)} inspected designs have a stored full stop. Earlier checks overlap this set.',
+                'Resolve unavailable vectors, SINR violations and the missing block histories before computing the mean.',
+                [('is','diagnostics.json'),('is','matlab-check.json'),('is','README.md')])
+
+    def table(self, p, l):
+        records = [r for r in self.read('tables','parameters')['source_rows'] if r['paper'] == p]
+        trace = self.read('tables','comparison')[l]
+        need(len(records) > 0 and trace['source_rows'] == 36 and trace['bindings'] == 39, 'satellite tables')
+        return ('parameter binding', 'traced source rows', len(records), len(records), 'CKP-KP',
+                'Chapter and journal parameters have distinct bindings. The two tables share a 39-value test.',
+                'Obtain the external directional pattern and verify its calibration.',
+                [('tables','parameters.json'), ('tables','comparison.json'), ('tables','README.md')])
+
+    def cooperative(self, n, l):
+        s = self.read('cp','summary')
+        base = [('cp','summary.json'), ('cp','README.md')]
+        if n == 13:
+            return ('published measurements', 'historical timing bars', s['historical_timing_readings'], 36,
+                    'U-U-U'+'K', 'The timing bars are transcribed from the journal.',
+                    'A new platform requires its own complete timing series.', base)
+        group = s['groups'][str(n)]
+        count = group['points']
+        need(count == [88,104,96,96,72,72,120,120,120,144,96][n-2], 'journal denominator')
+        if n in (4, 5):
+            need(group['users'] == 6, 'confirmed user count')
+        peak = group[l+'_minus_journal']['max_abs']
+        note = f'Maximum source difference {peak:.6g} in {group["quantity"].replace("_"," ")}.'
+        if n in (4,5):
+            note += ' Six users are confirmed.'
+        if n in (11,12):
+            note += ' The six-user comparison is a separate diagnostic.'
+        return ('endpoint replay', 'plotted coordinates', count, count, 'CKPPKD', note,
+                'Identify missing parameter or aggregation choices and recover full optimization histories.',
+                [('cp','per-user.json'), *base])
+
+    def hotspot(self, n, l):
+        if n == 10:
+            rows = self.read('h10','totals')
+            item = rows[l]
+            need(rows['coordinates'] == 18 and item['starts'] == item['passed'] == 243, 'journal grid')
+            note = (f"{item['warnings']} solver precision warnings. {len(item['within'])} of 54 means fall "
+                    'within reading allowances at the journal parameters.')
+            return ('independent solves', 'starts', item['starts'], 243, 'CKKCKD', note,
+                    'Resolve reference discrepancies and the external antenna and channel assumptions.',
+                    [('h10','totals.json'), ('h10','README.md'), ('h10','METHODS.md')])
+        if n == 9:
+            first = self.read('h9','completed')
+            other = self.read('h9','results-8000')['summary']
+            need(first['completed'] == 1000 and other['saved'] == 279, 'element sweep')
+            own = l == 'python'
+            return ('partial results' if own else 'same-state replay', 'independent samples',
+                    first['completed'] + other['saved'] if own else None, 7000, 'CPPPKU' if own else 'CPPUPU',
+                    ('The first aperture has four separately documented continuations. Only 279 states are available at the second.'
+                     if own else 'MATLAB rechecks 7,650 saved rate sums and four lifted steps.'),
+                    'Complete the remaining independent trials at all seven apertures.',
+                    [('h9','completed.json'), ('h9','matlab-replay.json'), ('h9','README.md')])
+        return ('source record', 'complete figures', None, 1, 'CUUUUU',
+                'No complete result for the full setting is established here.',
+                'Bind the full original workload and verify intermediate states and reference values.',
+                [('coverage','sources.json')])
+
+
+    def movable(self, n, l):
+        todo = 'Identify original geometry and scattering inputs and compare under the original averaging convention.'
+        docs = ('ma','README.md')
+        if n in (3,4):
+            entries = self.read('ma','trajectories')['comparison']
+            scope = [e for e in entries if e['lane'] == l and e['figure'] == n and e['shift'] == 0]
+            need(len(scope) == 4, 'MRT/ZF trajectories')
+            return ('saved histories', 'geometries', 200, 200, 'CKPKKD',
+                    'Two Rician factors. The initial state and accepted-sweep alignment are separate comparisons.',
+                    todo, [('ma','trajectories.json'), docs])
+        if n in (5,6):
+            points = [z for z in self.read('ma','power-rows') if z['lane'] == l and z['figure'] == n]
+            need(len(points) == 45, 'power points')
+            peak = max(abs(z['signed']) for z in points)
+            slots = 100*len(set(z['dbm'] for z in points))
+            need(slots == 900, 'power counts')
+            return ('saved results', 'geometries', slots, 900, 'CKKKKD',
+                    f'Five schemes at nine powers. The largest source error is {peak:.6f} bit/s/Hz.',
+                    todo, [('ma','power-rows.json'), docs])
+        if n <= 12:
+            count = {7:1100,8:1100,9:1800,10:1800,11:1200,12:1200}[n]
+            prefix = f'fig{n:02d}/'
+            custom = n in (9,10,12)
+            stem = prefix + ('area-checks' if custom else 'checks')
+            if not (self.root/location('ma', stem+'.json')).is_file():
+                if n == 10:
+                    return ('single geometry', 'geometries', 1, count, 'CPPPPU',
+                            'A full-length paired example is available.', 'Complete the remaining labels.',
+                            [('ma',prefix+'first-summary.json'), docs])
+                return ('source record', 'geometries', None, count, 'CUUUUU',
+                        'A complete sweep is not yet in this release.', 'Verify all labels and both languages.',
+                        [('coverage','sources.json')])
+            s = self.read('ma',stem)
+            if custom:
+                need(not s['numerical_misses'] and s['fixed_caps'] == 0, 'area exits')
+                observed = s['paired_geometries']
+                docs = ('ma','AREA.md')
+            else:
+                observed = s['historical'] + s['fresh']
+            need(count == observed, 'MA geometry count')
+            stats = s['graphic_errors'][l]
+            peak = stats['maximum_absolute_error']
+            files = [('ma', stem+'.json'), docs]
+            detail = f"{stats['count']} published ordinates. Peak difference {peak:.6f} bit/s/Hz."
+            if n == 10 and l == 'matlab':
+                z = self.read('ma', prefix+'recovery')
+                recovery = z['independent_verification']
+                need(not z['producer_success'] and z['producer']['stop_reason'] == 'time_limit'
+                     and len(recovery['records']) == 100 and not recovery['misses'], 'independent recovery')
+                files.append(('ma', prefix+'recovery.json'))
+                detail += ' The process for 100–199 timed out after output. All 100 rows passed a separate audit.'
+            return ('matched designs', 'geometries', observed, count, 'CKKKKD',
+                    detail, todo, files)
+        return self.later_antenna(n, l)
+
+    def later_antenna(self, n, l):
+        count = 300 if n < 17 else 10200 if n <= 18 else 1600 if n == 19 else 1000
+        files = [('coverage','sources.json')]
+        if (self.root/location('ma', 'models/vectors.json')).is_file():
+            files.insert(0,('ma','models/vectors.json'))
+        if n <= 16:
+            item = 'Evaluate both channel models on every accepted position.'
+        elif n <= 18:
+            item = 'Distinguish nominal and actual geometry across the full 51-point axes.'
+        else:
+            item = 'Separate the statistical ordering from the fixed-ensemble search with all grid sizes.'
+        return ('source record', 'geometries', None, count, 'CUUUUU',
+                'The full numerical population is unverified here.', item, files)
+

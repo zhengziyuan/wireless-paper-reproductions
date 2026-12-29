@@ -1,5 +1,7 @@
 # Numerical replay · 数值复核
 
+[图表逐项进度 · 75 figures and 2 tables](coverage/README.md) · [Python and MATLAB status CSV](coverage/ledger.csv) · [Machine-readable records](coverage/ledger.json)
+
 The checks below work offline with this directory and its listed dependencies. Fresh optimizer runs may also use the original implementations at the root of this repository. Each reported check has a stated numerical population and scope.
 
 **当前可复算**　热点卫星图 9 首档已补齐 Python 的 1,000 个样本，第二档保留 279 个。图 10 的 18 个场景已全部独立求解。每种语言 243 个起点，合计 108,000 个速率。每种语言只有 10 dB、U＝2 的无 RIS 均值在读图容差内。可移动天线图 5、6 各 900 组已有核验依据，图 7、8、11 的 3,400 组全部核对，图 9 另有 1,800 组双语言核验，图 10 首组附完整算例。多星图 2 至 12 的 1,128 个坐标均从两种语言的逐用户结果复算。ISAC 核过 95 次线搜索试探和 27 个终态。MIS 通信已核对 75,452 个起点摘要。MIS 感知保留了两种语言各 6,000 个起点及所有失败分类。另附 90 组闭式解和两处公式奇点。
@@ -11,6 +13,7 @@ Use Python 3.12 from the repository root. These commands run offline after depen
 ```sh
 python -m pip install -r replay/requirements.txt
 python -B replay/verify.py
+python -B replay/coverage/inventory.py --paper hotspot-satcom --figure 10
 ```
 
 For a single paper use `python -B replay/verify.py --paper hotspot-satcom`. The other identifiers are `cooperative-satcom`, `rotatable-isac`, `two-timescale-ma`, `mis-sensing` and `mis-communications`. Each command verifies the whole manifest first. Use `--files-only` for a dependency-free integrity check.
@@ -18,8 +21,9 @@ For a single paper use `python -B replay/verify.py --paper hotspot-satcom`. The 
 | Evidence | What can be checked |
 |---|---|
 | [MIS communications, Figures 7–11](strict/validation/mis-communications-20261229/README.md) | All 758 configurations, 75,452 start records including the original failures, 16,606 independently recomputed powers and the four discrepant Figure 8 lines |
-| [Two-timescale movable antennas, Figures 3–8, 11 and first Figure 10 case](strict/validation/two-timescale-ma-20261229/README.md) | Two 900-geometry power experiments, 3,400 pairs for Rician factors and user counts, 21,470,000 freshly checked rates in these three scans and a full five-scheme example |
-| [Movable antennas, Figure 9](strict/validation/two-timescale-ma-20261229/AREA.md) | 1,800 geometries per language and 7,141,728 coordinate checks at two Rician factors. The largest difference from the source is 4.480447 bit/s/Hz |
+| [Two-timescale movable antennas, Figures 3–8 and 11](strict/validation/two-timescale-ma-20261229/README.md) | Two 900-geometry power experiments, 3,400 pairs for Rician factors and user counts, 21,470,000 freshly checked rates in these three scans and a full five-scheme example |
+| [Movable antennas, Figures 9 and 10](strict/validation/two-timescale-ma-20261229/AREA.md) | 3,600 pairs and 10,211,656 coordinate checks at two Rician factors. Maximum source differences are 4.480447 and 2.708725 bit/s/Hz |
+| [Movable antennas, Figures 13–20 reference](strict/validation/two-timescale-ma-20261229/models/README.md) | 14,864 vector readings with the original configuration labels. These reference points are separate from the simulation counts |
 | [Hotspot Figure 9, instantaneous CSI](strict/validation/hotspot-fig9-20261229/README.md) | The first 1,000 Python samples, 279 from the next setting and independent MATLAB checks on 7,650 original observations. Four interrupted runs have separate recovery certificates |
 | [Hotspot Figure 10 at 0, 10 and 20 dB](strict/validation/hotspot-fig10-grid-20261229/README.md) | 486 starts, two independent solver paths, 108,000 sample rates and 54 journal comparisons per language |
 | [MIS sensing, closed form and angular maps](strict/validation/mis-sensing-closed-20261229/README.md) | 189 labels, 92 distinct inputs, 27 maps and a conditional bound for 24 Figure 15 readings |

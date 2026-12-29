@@ -36,7 +36,7 @@ CHECKS = {
     'rotatable-isac': [ISAC / 'fields.py', ISAC / 'stops.py', ISAC / 'test_isac.py'],
     'two-timescale-ma': [
         MA / 'test_ma.py', MA / 'charts.py', MA / 'test_regimes.py', MA / 'regime_charts.py',
-        MA / 'test_area.py', MA / 'area_charts.py',
+        MA / 'test_area.py', MA / 'area_charts.py', MA / 'models' / 'test_reference.py',
     ],
     'mis-communications': [COMM / 'test_communications.py', COMM / 'charts.py'],
 }
@@ -67,6 +67,7 @@ def main():
         raise RuntimeError('Use standard Python so that scientific assertions remain enabled.')
     groups = [CHECKS[args.paper]] if args.paper else CHECKS.values()
     scripts = dict.fromkeys(script for group in groups for script in group)
+    scripts[ROOT / 'coverage' / 'test_inventory.py'] = None
     for script in scripts:
         subprocess.run([sys.executable, '-B', str(script)], cwd=ROOT, check=True)
     print(f'Completed {len(scripts)} checks for {args.paper or "all six papers"}.', flush=True)

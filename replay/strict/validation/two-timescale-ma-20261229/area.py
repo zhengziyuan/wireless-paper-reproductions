@@ -8,7 +8,7 @@ from power import METHODS
 
 HERE = Path(__file__).resolve().parent
 COUNT = {9:1800, 10:1800, 12:1200}
-RELEASED = (9,)
+RELEASED = (9, 10)
 LANG = ['python','matlab']
 FIELDS = ['sweeps','count','first_stop_misses','last','objectives','minimum_increment','minimum_slack',
           'objective_error','identity_error','saved_misses','gaps','primal','gap_ratio','primal_ratio',
