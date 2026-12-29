@@ -4,7 +4,7 @@
 
 The checks below work offline with this directory and its listed dependencies. Fresh optimizer runs may also use the original implementations at the root of this repository. Each reported check has a stated numerical population and scope.
 
-**当前可复算**　热点卫星图 9 首档已补齐 Python 的 1,000 个样本，第二档保留 279 个。图 10 的 18 个场景已全部独立求解。每种语言 243 个起点，合计 108,000 个速率。每种语言只有 10 dB、U＝2 的无 RIS 均值在读图容差内。可移动天线图 5、6 各 900 组已有核验依据，图 7、8、11 的 3,400 组全部核对，图 9、10、12 的 4,800 组已双语言核验。图 12 中有一组的 687 个 ZF 样本差异超过 10⁻⁶，另附标量求解对照。多星图 2 至 12 的 1,128 个坐标均从两种语言的逐用户结果复算。ISAC 核过 95 次线搜索试探和 27 个终态。MIS 通信已核对 75,452 个起点摘要。MIS 感知保留了两种语言各 6,000 个起点及所有失败分类。另附 90 组闭式解和两处公式奇点。
+**当前可复算**　热点卫星的瞬时信道实验给出逐信道速率上界。在重建的信道样本上，图 4b 六用户的 5 个读数和图 9 的 35 个读数均超出上界。图 9 首档已补齐 Python 的 1,000 个样本，第二档保留 279 个。图 10 的 18 个场景已全部独立求解。每种语言 243 个起点，合计 108,000 个速率。每种语言只有 10 dB、U＝2 的无 RIS 均值在读图容差内。可移动天线图 5、6 各 900 组已有核验依据，图 7、8、11 的 3,400 组全部核对，图 9、10、12 的 4,800 组已双语言核验。图 12 中有一组的 687 个 ZF 样本差异超过 10⁻⁶，另附标量求解对照。多星图 2 至 12 的 1,128 个坐标均从两种语言的逐用户结果复算。ISAC 核过 95 次线搜索试探和 27 个终态。MIS 通信已核对 75,452 个起点摘要。MIS 感知保留了两种语言各 6,000 个起点及所有失败分类。另附 90 组闭式解和两处公式奇点。
 
 ## Quick start
 
@@ -25,6 +25,8 @@ For a single paper use `python -B replay/verify.py --paper hotspot-satcom`. The 
 | [Movable antennas, Figures 9, 10 and 12](strict/validation/two-timescale-ma-20261229/AREA.md) | 4,800 pairs and 14,501,584 coordinate checks. Maximum plot differences are 4.480447, 2.708725 and 4.881944 bit/s/Hz. Includes an extra scalar check on the largest paired sample discrepancy |
 | [Movable antennas, Figure 19](strict/validation/two-timescale-ma-20261229/lattice/README.md) | Statistical ranking and independent receiver checks for 700 Python and 208 MATLAB geometries. One ordered control evaluates all 3,024 placements on fixed draws |
 | [Movable antennas, Figures 13–20 reference](strict/validation/two-timescale-ma-20261229/models/README.md) | 14,864 vector readings with the original configuration labels. These reference points are separate from the simulation counts |
+| [Hotspot instantaneous CSI, Figures 2–8](strict/validation/hotspot-instantaneous-20261229/README.md) | Six-user channel bank at 20 dB, stopping histories, empirical distributions, independent MATLAB optimization and a separate cap sensitivity analysis |
+| [What limits the achievable sum rate?](strict/validation/hotspot-instantaneous-20261229/BOUNDS.md) | The seven Figure 9 apertures and the 20 dB six-user point have 10,000 fixed-phase and 8,000 arbitrary-phase upper bounds checked in Python and MATLAB |
 | [Hotspot Figure 9, instantaneous CSI](strict/validation/hotspot-fig9-20261229/README.md) | The first 1,000 Python samples, 279 from the next setting and independent MATLAB checks on 7,650 original observations. Four interrupted runs have separate recovery certificates |
 | [Hotspot Figure 10 at 0, 10 and 20 dB](strict/validation/hotspot-fig10-grid-20261229/README.md) | 486 starts, two independent solver paths, 108,000 sample rates and 54 journal comparisons per language |
 | [MIS sensing, closed form and angular maps](strict/validation/mis-sensing-closed-20261229/README.md) | 189 labels, 92 distinct inputs, 27 maps and a conditional bound for 24 Figure 15 readings |

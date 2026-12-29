@@ -8,7 +8,7 @@ from labels import title, COMM, SENSE, ISAC, MA, COOP, HOT
 FILES = {
     'cm': 'mis-communications', 'sf': 'mis-sensing-fig3', 'sc': 'mis-sensing-closed',
     'is': 'rotatable-isac', 'ma': 'two-timescale-ma', 'cp': 'cooperative-figures',
-    'h9': 'hotspot-fig9', 'h10': 'hotspot-fig10-grid',
+    'hi': 'hotspot-instantaneous', 'h9': 'hotspot-fig9', 'h10': 'hotspot-fig10-grid',
 }
 LABELS = {'K': 'checked', 'P': 'partial', 'D': 'difference', 'C': 'conditional',
           'U': 'unverified', '-': 'not applicable'}
@@ -199,6 +199,49 @@ class Evidence:
                 [('cp','per-user.json'), *base])
 
     def hotspot(self, n, l):
+        if 2 <= n <= 7:
+            h = 'comparison' if l == 'python' else 'native-comparison'
+            q = self.read('hi', h)
+            results = q['primary']
+            count = results['executed']
+            limits = len(results['nonpasses'])
+            need(count == 1000 and not results['physical_misses'] and not results['solver_misses'], '20 dB channel')
+            need(results['limits'] == {'RGD':limits}, 'chapter cap classification')
+            src = [('hi', h+'.json'), ('hi','README.md'), ('hi','reference.json')]
+            if n in (4,5):
+                src += [('hi','bounds.json'),('hi','BOUNDS.md')]
+            mode = 'independent solves'
+            todo = 'Resolve coordinates and other unreported numerical choices with the original inputs.'
+            if n == 2:
+                dif = max(t['maximum'] for t in q['figure2'].values())
+                return (mode,'channel realizations', count, 1000, 'CKKKKD',
+                        f'All three signed stops checked. Last values held for display. Largest gap {dif:.5f} bit/s/Hz.',
+                        todo, src)
+            if n == 3:
+                timed = sum(t['N'] for t in q['figure3']['groups'].values())
+                return ('elapsed time','channel realizations timed',timed,6000,'CPPPPU',
+                        'Six users only. Wall time and chapter CPU time differ in scope. Separate solver environments.',
+                        'Recover timing definitions and measure the five smaller user counts.',src)
+            note = f'Original RGD caps at {limits} of {count} channels. The longer runs are separate. '
+            ep = q['endpoints']
+            if n == 4:
+                return (mode,'channel realizations',count,12000,'CPPPPD',note+'Panel b at six users. All five readings exceed the bounds on the reconstructed Python bank.',
+                        'Complete both full user sweeps and address plotted differences.',src)
+            if n == 5:
+                matches = sum(z['decision']=='overlap' for t in ep['figure5'].values() for z in t)
+                return (mode,'channel realizations',count,1000,'CKKDKD',
+                        note+f'{matches} of 15 sum-rate quantiles overlap the reading intervals. Fourteen readings exceed the Python sample bounds.',todo,src)
+            if n == 6:
+                nbar = sum(d['within'] for d in ep['figure6']['bars'])
+                return (mode,'channel realizations',count,1000,'CKKDKD',
+                        note+f'{nbar} of 30 HU means within plot intervals.',todo,src)
+            return (mode,'channel realizations',count,2000,'CPPPPD',
+                    note+'Six users pooled at 20 dB. Files and captions give opposite Rician factors.',
+                    'Add 10 dB and resolve the panel labels.',src+[('hi','user-readings.json')])
+        if n == 8:
+            return ('reference readings','channel realizations',None,17000,'CUUUUP',
+                    'Nine six-user and eight single-user Rician factors have source ordinates. Panel b repeats AO20 in its legend.',
+                    'Bind the two complete sweeps at their stated satellite factors.',[('hi','reference.json')])
         if n == 10:
             rows = self.read('h10','totals')
             item = rows[l]
@@ -213,12 +256,16 @@ class Evidence:
             other = self.read('h9','results-8000')['summary']
             need(first['completed'] == 1000 and other['saved'] == 279, 'element sweep')
             own = l == 'python'
+            upper = self.read('hi','bounds')['report']['figures']['12']
+            count = sum(s['outside'] for panel in upper for s in panel['methods'].values())
+            need(count == 35, 'aperture readings above independent rate ceilings')
             return ('partial results' if own else 'same-state replay', 'independent samples',
-                    first['completed'] + other['saved'] if own else None, 7000, 'CPPPKU' if own else 'CPPUPU',
+                    first['completed'] + other['saved'] if own else None, 7000, 'CPPPKD' if own else 'CPPUPD',
                     ('The first aperture has four separately documented continuations. Only 279 states are available at the second.'
-                     if own else 'MATLAB rechecks 7,650 saved rate sums and four lifted steps.'),
+                     if own else 'MATLAB rechecks 7,650 saved rate sums and four lifted steps.') +
+                    ' Both implementations check ceilings below all 35 readings on the reconstructed channel bank.',
                     'Complete the remaining independent trials at all seven apertures.',
-                    [('h9','completed.json'), ('h9','matlab-replay.json'), ('h9','README.md')])
+                    [('h9','completed.json'), ('h9','matlab-replay.json'), ('h9','README.md'), ('hi','BOUNDS.md'), ('hi','bounds.json')])
         return ('source record', 'complete figures', None, 1, 'CUUUUU',
                 'No complete result for the full setting is established here.',
                 'Bind the full original workload and verify intermediate states and reference values.',

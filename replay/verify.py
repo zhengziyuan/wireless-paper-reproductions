@@ -8,6 +8,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 INSTANT = ROOT / 'strict/validation/hotspot-fig9-20261229'
+CHAPTER = ROOT / 'strict/validation/hotspot-instantaneous-20261229'
 CASE13 = ROOT / 'strict/validation/hotspot-fig10-case13-20261229'
 GRID = ROOT / 'strict/validation/hotspot-fig10-grid-20261229'
 SENSING = ROOT / 'strict/validation/mis-sensing-fig3-20261229'
@@ -21,6 +22,9 @@ COMM = ROOT / 'strict/validation/mis-communications-20261229'
 CHECKS = {
     'hotspot-satcom': [
         ROOT / 'tables' / 'satellite.py', INSTANT / 'test_instant.py', INSTANT / 'completed.py',
+        CHAPTER / 'test_chapter.py', CHAPTER / 'figures.py',
+        CHAPTER / 'test_native.py', CHAPTER / 'native_figure.py',
+        CHAPTER / 'test_bounds.py', CHAPTER / 'draw_bound.py',
         CASE13 / 'verify_case13.py', CASE13 / 'test_case13.py',
         GRID / 'verify_grid.py', GRID / 'grid_totals.py', GRID / 'test_grid.py',
     ],

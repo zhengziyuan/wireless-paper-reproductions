@@ -5,12 +5,12 @@
       "sha256": "b36718450aaac17255487a39b1e65d293232fcfc40fa68a6fed6b9f63b9ad444"
     },
     "README.md": {
-      "bytes": 5975,
-      "sha256": "3935a617e1cde4d48632b8a61b352c6d9ec1ad8c07b700650988aa99ae721c20"
+      "bytes": 6643,
+      "sha256": "c69ec34556e6210cc1304304cd8b9b72ea5d8abae7a0f1ac32f4de895563839b"
     },
     "coverage/README.md": {
-      "bytes": 27070,
-      "sha256": "f5ad9262a0bafe254a400a45c4b8cb741d2db471282feeda2c0fbf17ce527a5d"
+      "bytes": 29656,
+      "sha256": "939e24e9b87bfd9625078b8ca61d96694eb5af3fb3472ab2d62c3b7a053bf8c6"
     },
     "coverage/inventory.py": {
       "bytes": 5574,
@@ -25,16 +25,16 @@
       "sha256": "b3681214c15514157f0c2e7106e4830361b444edf723e8bc3e623e0c3e1223ce"
     },
     "coverage/ledger.csv": {
-      "bytes": 74340,
-      "sha256": "6a0dca785c8e7e61d45ee4aa5e41a520a43349d0cb4641583c3298df9f895cbd"
+      "bytes": 78399,
+      "sha256": "b49495901520913c54a2f344b1e767cc7ffbd88e831ac403b2c48dea37a781e6"
     },
     "coverage/ledger.json": {
-      "bytes": 131674,
-      "sha256": "b3a4f6ea9be081de496ce10df18bff6553af40a132efc16a55d8f7ea33c08245"
+      "bytes": 135951,
+      "sha256": "09a45d3fb3425f52bc9ef2697d4eda0fb789c00e6846dd538e339bea0728c8ef"
     },
     "coverage/ledger.py": {
-      "bytes": 21121,
-      "sha256": "3d819102cf4f9e0d567c5e844255ef14d3613068c4aa724ce4f99066f26a4080"
+      "bytes": 24725,
+      "sha256": "2d1c58bb3c028472dfb105493c037f28186958bfd5e5efa9407b92817b02d35f"
     },
     "coverage/scope.py": {
       "bytes": 4894,
@@ -1069,8 +1069,8 @@
       "sha256": "bc2a5878c144502fde100df02de3a7979d8d683832b832abe9a355c7c03eeada"
     },
     "strict/validation/hotspot-fig9-20261229/README.md": {
-      "bytes": 6466,
-      "sha256": "8df88f64b69aa9f933d89df49ffb279bf690ed85945ab9beaab43767782fded8"
+      "bytes": 7088,
+      "sha256": "0f9df02fb5cc11fe604f5e330776ea232fd92ed82b1729dd2692dd174ef835d6"
     },
     "strict/validation/hotspot-fig9-20261229/baselines-356.json": {
       "bytes": 50504,
@@ -1351,6 +1351,506 @@
     "strict/validation/hotspot-fig9-20261229/test_instant.py": {
       "bytes": 3170,
       "sha256": "ab721d8213aad2f1b0763e6476373e6bfb76de543b59b95beefd9e0499d98721"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/BOUNDS.md": {
+      "bytes": 9552,
+      "sha256": "72a68cac548f46f4f8e6eb36c7801cc06afc51273dd5ca99562fd8ce2ca38bcd"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/EVIDENCE.md": {
+      "bytes": 10737,
+      "sha256": "a95475779919eac5e4bb33d1548de0dce95337af5a13f6c45b3d0e834489735d"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/README.md": {
+      "bytes": 5389,
+      "sha256": "c5cb795c34352275ae492776c1bf94f553afe9927e04a58fd461795bfd08cab4"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/REPLAY.md": {
+      "bytes": 3368,
+      "sha256": "718d7c2bec44f14c89fef993e94a49712c3ef49b90cfd79d683ec14735280db1"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/SOLVERS.md": {
+      "bytes": 6081,
+      "sha256": "cbc3e22567e1e2616bf87917f9a7004b0ed6d82f964de55f626e636c5a82942b"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/active.py": {
+      "bytes": 8957,
+      "sha256": "9ffec54e886a3567289554566d9305ca1b5e20994737803df64730cec76bd728"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/active_checks.py": {
+      "bytes": 1932,
+      "sha256": "ffd95b8dedb389d9bb09ca96bf63cd230a67910831e3e7e2691023a7a8533eba"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/archive.py": {
+      "bytes": 1515,
+      "sha256": "000d50471b59a261bbb31f11d59e506174a84f58dcae80a82e4f3fef476a6a0b"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/bound_packet.py": {
+      "bytes": 1103,
+      "sha256": "8b4e015d3bb99d60a679d48569373bc6f74cb04e2f89c24215ac914e30179777"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/bound_summary.py": {
+      "bytes": 6317,
+      "sha256": "ca2db3dc05295ccba71fba99a304d3080d2af2bdd02b1b725f4125b4a71e41b8"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/bounds.json": {
+      "bytes": 611345,
+      "sha256": "eca469c340bbc9f3760b09962f61a103a61d04c348a18eb826db730a0fe381eb"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/bounds.py": {
+      "bytes": 1564,
+      "sha256": "bbc5c4fddf7c4813ce986381821df54eb878141d7db6e2f7e073d78b67a201a7"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/ceiling.py": {
+      "bytes": 3469,
+      "sha256": "d4e43c525894a4fac5eaaf2b9d123f58d071470e68b0b4d20954aa5a26e3ca7c"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/chapter_active.m": {
+      "bytes": 4770,
+      "sha256": "1e9bc369149d4b14bac5d5d8fbf8cce0f4cae0f0192c4fce36383d67fcae08c1"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/chapter_baselines.py": {
+      "bytes": 2170,
+      "sha256": "b1c84462eb7fe26c3566e4e28794157f64f0bcf982d63883452327571953d05d"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/chapter_example.py": {
+      "bytes": 3664,
+      "sha256": "8651b241a112692228996f4d2f083cbfa3f8f4eaa7e2f456a202544409edbb99"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/chapter_initial.m": {
+      "bytes": 1314,
+      "sha256": "7fe8e9f1aa4141f2f8513d3b0935c6961b4866e6896c7f9ca7fd0a021a712e06"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/chapter_lift.m": {
+      "bytes": 1902,
+      "sha256": "ccc911c0cd80273d8a3f631bdc22ae7d2abd3a88a80303f583533051b9d4443d"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/chapter_longer.m": {
+      "bytes": 1374,
+      "sha256": "66cca672b77f3068819ebe26dd438478d684aad76e71069bd19fae029ca30d77"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/chapter_native.m": {
+      "bytes": 2215,
+      "sha256": "d12af383a21793ebd5831eed5567af8e64a55d152d91adfab193e3c0fc9b5e45"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/chapter_passive.m": {
+      "bytes": 1491,
+      "sha256": "00500bc289869e0e8ae056ad9e923349127e18f8e72a956ca6cf4ae3ec3712c2"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/chapter_rgd.m": {
+      "bytes": 2488,
+      "sha256": "fd9df74fc8f0bd3975c2183b9fa14670aac156a55dabf08628c9474a52ebad31"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/chapter_scheme.m": {
+      "bytes": 1763,
+      "sha256": "2946e581dceaaf575225006a8293b0b13c73b06d376e4f2cbc09a0cc587aa39f"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/chapter_sdp.m": {
+      "bytes": 2609,
+      "sha256": "3ea9e48f94cd4391334fd0a228684fe31a9a5cff31ce25c6f7de38427343001d"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/chapter_summary.py": {
+      "bytes": 12206,
+      "sha256": "529f04586b383e3508699e2a2aa65a93208fa72af11fb13a5d58df246f8ba7ef"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/chapter_trajectory.py": {
+      "bytes": 3589,
+      "sha256": "20370834285c42f58ae2788951a89b7b954cce88961a68079be839cfd8d0e273"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/check_ceiling.m": {
+      "bytes": 1401,
+      "sha256": "66a47fc630d8b17cd85487a4793071c42409a218779bf9b8ae8cd49799bf553d"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/check_chapter.m": {
+      "bytes": 2391,
+      "sha256": "49217ff6e7445a00ba3982e493574d025ee614e9e80911a85eab20f6ebec334e"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/check_new.py": {
+      "bytes": 4511,
+      "sha256": "7e3fe584dc586a192bfc9ef314bbd5046a316fb84b5cee52953a59debedddc34"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/check_upper.m": {
+      "bytes": 1984,
+      "sha256": "910cc8eeb6d8cded3093ff631dbe1900301d9b52ce4a0df865c08f668441291b"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/comparison.json": {
+      "bytes": 47178,
+      "sha256": "1af378d724a7e6a08c8a9ff0d26fad6a9af61e9e519b27ded18aeb1e8e053e24"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/configuration.json": {
+      "bytes": 1043,
+      "sha256": "bdea2c84c889e510bbdb6923514427ea8c7322d88aa17bbed3126d598c8ca889"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/controls.json": {
+      "bytes": 5493,
+      "sha256": "3f73f26e545a497a7a9de8a088bcf70efdb50bebf3f591130fe8bffc065b252f"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/draw_bound.py": {
+      "bytes": 2870,
+      "sha256": "4c8fdae06eede667977a790b38d601836f27f8079b8d3c6f7bbe45351adfed07"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/exchange.py": {
+      "bytes": 4022,
+      "sha256": "fd5be011523a3b4f796607b08d0e85c8e4489f46dc32c6f6275362a54d1b1ee7"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/extensions.json": {
+      "bytes": 16207,
+      "sha256": "f9c80a7cf8af76561f349ac9a89d716fce194f2b2e4c309e889c3c90ae2c0587"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/factor_checks.py": {
+      "bytes": 1235,
+      "sha256": "1ef21408cd99e64e020a87f5fb916ea0fdd0f6e3567396208f7faad290208c6d"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/figures.py": {
+      "bytes": 9627,
+      "sha256": "055b6bd7aa63b299818bf63a3e24a4c5b448b628f653501866a512691b75347e"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/fresh.py": {
+      "bytes": 8848,
+      "sha256": "7b69bb7a8aae2ffd93b39e1d2d2bf4374ade98f0215a6a766342a2cbb34f9a5c"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/hu-cdf.svg": {
+      "bytes": 651413,
+      "sha256": "de81c813535498fb4ccde07cc1320b9301cad8d6915a4e24db7602d0c79c3a84"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/independent.svg": {
+      "bytes": 126263,
+      "sha256": "c4c5fdf798bcd10745f355814cf4efb9853b09abaf101e147882ab9e1d7674ac"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/iterations.svg": {
+      "bytes": 16311,
+      "sha256": "1182414ccc99e385da767719ee645a5595407a963bd608f3cfb2cf6a174fe497"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/limits.svg": {
+      "bytes": 15451,
+      "sha256": "c98e8975b84201ea8fa7499a21af10c6779ca738450e46eb3acce0f992e13cd6"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/native-0000.json": {
+      "bytes": 188977,
+      "sha256": "4f4a5bde8faf4bbc7202a2aaeb7db5e3c14b5d9ead000050adca595717d4fc7c"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/native-0040.json": {
+      "bytes": 189374,
+      "sha256": "464672f0eb8b9c62d7183088e28c711581d9930225180cd3d59612bf11a6263f"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/native-0080.json": {
+      "bytes": 187751,
+      "sha256": "f1845abc7088e6ac518b55322b961c7cdaa4d9d117ae2d342c7ee2c94c324026"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/native-0120.json": {
+      "bytes": 187645,
+      "sha256": "8cf196374746418d4b66ee81e38e99441cfa8b90f99864474faa60a2bf14d2cc"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/native-0160.json": {
+      "bytes": 188691,
+      "sha256": "09fcae1a3f37b8e269d88c0677c579b16e49b4270f3f8b3b3df9544636378f57"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/native-0200.json": {
+      "bytes": 187355,
+      "sha256": "e815b2c6a701c713ec91cab2ed390eb51d478856488d76127728716ef0455dbe"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/native-0240.json": {
+      "bytes": 184913,
+      "sha256": "26f2ea1f871cf10efa27ee53b51edc4854b9c1d5af79abac75e9355ced0a4ea2"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/native-0280.json": {
+      "bytes": 189116,
+      "sha256": "90fe890e2f2210e76885dfd87c5c9c804b58ab6d0b9fa6a90c63a12c55ef56c1"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/native-0320.json": {
+      "bytes": 186772,
+      "sha256": "72c2d30b4c2ed78f81a800c095cf12a9ce7c652146027930c6b4d0023be08b42"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/native-0360.json": {
+      "bytes": 188506,
+      "sha256": "c2dc092e39c31bddea96c62d93311c9e7a87660470a7d1d3e71e559b0c67ab8d"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/native-0400.json": {
+      "bytes": 190179,
+      "sha256": "d9b8ef2301a6346afd7ec876fbbe74e806579a633354eb8740dd81653689ab9d"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/native-0440.json": {
+      "bytes": 190329,
+      "sha256": "5e241d9f6630b322268fe57c64a2cf0f6eb75430b8711e3a96c49f7d3c4414ef"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/native-0480.json": {
+      "bytes": 186469,
+      "sha256": "367cfb9fbcec37e2d0dc09afc708078b005fd412c1580ab7b5c9db49b76b04f0"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/native-0520.json": {
+      "bytes": 188719,
+      "sha256": "41de63fcf0b66c69b0aa8e3fd802de8fd16be4a6ba480f71e5f19cd1b9d548aa"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/native-0560.json": {
+      "bytes": 188543,
+      "sha256": "5e349b0a0fd16d512ae60a919e70508318278f1535914d3022dbc58db9c8e3e0"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/native-0600.json": {
+      "bytes": 186726,
+      "sha256": "fec9bdbd13873f462527418f1d32b5bc00d2057cc0929cbcaccce093ca65fee1"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/native-0640.json": {
+      "bytes": 187188,
+      "sha256": "1edfaf587f7d23589aa4f972521e0481d6f3277d78ace4fc46cf3a376415b863"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/native-0680.json": {
+      "bytes": 188651,
+      "sha256": "c3c0c128b6da2b69f5f4187df439c9f9d131c5cfccc1c257db5b741c6787f52f"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/native-0720.json": {
+      "bytes": 187672,
+      "sha256": "70580a47d935bd059b6f31631dd0232bc14cdbec20fc2f755400ab0c58fa102f"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/native-0760.json": {
+      "bytes": 187660,
+      "sha256": "ccb4154b508055c6ea23fbdc99e92513f2b7371580c6d04454450bf811f9132d"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/native-0800.json": {
+      "bytes": 186801,
+      "sha256": "62ce3d95efd06ddcd1dac253f7f7d763630fd9427590a19bdefc04c1c5085820"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/native-0840.json": {
+      "bytes": 188803,
+      "sha256": "28d50d1276b03a4b21549462d1450bf5e8244ba38e21918cd9b32ed71ea3b38f"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/native-0880.json": {
+      "bytes": 191063,
+      "sha256": "8d070f6c88c49a56a650a43a876fa8055ef5e44912449bfd04ebd1b97fcd9477"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/native-0920.json": {
+      "bytes": 186642,
+      "sha256": "a8defcf7a43777963134927d1d607b80290adc036c6bbdf3b7fb1224fcb7d426"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/native-0960.json": {
+      "bytes": 188570,
+      "sha256": "666c007f85ae58b1c679143f5e84a9a42dccb5a98b260d6a1fb681b4adafade0"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/native-case.json": {
+      "bytes": 5119,
+      "sha256": "17d32622d8fb58e4a91648795a2cdfde565ef6bba0a20bd2f68a1f669238bc98"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/native-comparison.json": {
+      "bytes": 47953,
+      "sha256": "64da2770df00c4333a963132ea7a0393ff078ecbc2e5e262b95259662845ea73"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/native-example.json": {
+      "bytes": 257195,
+      "sha256": "3441626a66d851a0b0f1159568fe78c513006f5c9401146896ebcff765d2ae6e"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/native-panels.json": {
+      "bytes": 6710,
+      "sha256": "61d2b046ec2b59b14bf7cb222577bd5637387bb763be9b0b7eaba59d2c6b7fb5"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/native-sensitivity.json": {
+      "bytes": 14493,
+      "sha256": "3029026f5fb29bf593996bc9703517b95a6835a61187901d89fa64de4876fbc9"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/native_case.py": {
+      "bytes": 3268,
+      "sha256": "b73394381a4bff0992bbfb9db619b7c10c6012a43b16ae3a4addd8e0dce82fd5"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/native_example.m": {
+      "bytes": 1992,
+      "sha256": "a843e6f53b55078b73fdfa19a8dfd266d994c788f59bbecc6b1206c89cf84da7"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/native_figure.py": {
+      "bytes": 3370,
+      "sha256": "dd1f0825ed5c968350f56ecfefd3b4caf43697b984f4f7767ea834f181cc8a40"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/native_summary.py": {
+      "bytes": 5514,
+      "sha256": "4bf194e116e2bf468be15819407b38903f7a514a2f2cdd66047bd5e8c076eb8d"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/native_verify.py": {
+      "bytes": 7663,
+      "sha256": "11a572c2101e7fb99ff06ffd741046b886b49f01fb83a79ccb76416e2a62014a"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/observed-0000.json": {
+      "bytes": 175842,
+      "sha256": "ddaaaee05da13cd9706b21c9879d3239788f792969559527f5f1a31d31e9775a"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/observed-0040.json": {
+      "bytes": 174384,
+      "sha256": "7e57192befb2c9d34fab35dc4d8c689bb23b40719a5e41f227aedf38ee9bd454"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/observed-0080.json": {
+      "bytes": 176265,
+      "sha256": "a3da11fcdafde723cef9d9536ef592d6a453339b9d2909d022ac86d5bc2b83bb"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/observed-0120.json": {
+      "bytes": 175331,
+      "sha256": "c8dea7e126758387a1972ec2ce4c71e389a308a0fc2273729853d60b0178e43a"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/observed-0160.json": {
+      "bytes": 175515,
+      "sha256": "f669312eec53fde68762e5723b3bb01924395a9cab22c814ff78b93067509f5f"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/observed-0200.json": {
+      "bytes": 175181,
+      "sha256": "f3dec5ff596d7eda3c4853b1e8212419f99ff44e679f1ea422d4e05fd9e23a8e"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/observed-0240.json": {
+      "bytes": 177746,
+      "sha256": "c3e41df5785f6213e20d3c1d9d26921f7eb79876768a9c41573bec97f22b6f6c"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/observed-0280.json": {
+      "bytes": 178280,
+      "sha256": "cac18389f12f1f15235da8b4a59cf1d5f8e762b3277059435267992ae256479c"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/observed-0320.json": {
+      "bytes": 177285,
+      "sha256": "f6c33d957597787d720357df784f317cd4ded22e6da21f071777adaf10adfbfa"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/observed-0360.json": {
+      "bytes": 184693,
+      "sha256": "02f03252319b4632c2640352bbf59ed8ae519b37e239cce4236febd4837bc487"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/observed-0400.json": {
+      "bytes": 186408,
+      "sha256": "5e32792adca977e48244628549275ec14db1ee0231abbd77597ad61416945e8e"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/observed-0440.json": {
+      "bytes": 184370,
+      "sha256": "008967b652b3efc856b8010a1164a38321f3b8b5ecf886b136edadd121d3cef5"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/observed-0480.json": {
+      "bytes": 185738,
+      "sha256": "f87eb65a69e12a2385ef8ec08dbfc3aca3fcf2b118b95b83e7a3d7a79c412429"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/observed-0520.json": {
+      "bytes": 186952,
+      "sha256": "02d639b4acbb1a970e097f7840de447c3ea14cbc249272772d0660f174baa2a9"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/observed-0560.json": {
+      "bytes": 186659,
+      "sha256": "8d8415eab6953b1be83c929b14e4225760bababede09cbd0898c1cc5d4d8c98d"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/observed-0600.json": {
+      "bytes": 187933,
+      "sha256": "a831488e13f152740381167d13a8019ce709a67fce2592bf8bc439c4ad1f08aa"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/observed-0640.json": {
+      "bytes": 186261,
+      "sha256": "fc8b50d789f198493589b5e04863f9e85fecd9f14dfd5910298fb4ef9973e896"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/observed-0680.json": {
+      "bytes": 185715,
+      "sha256": "ee4b3bba0904a52332018974342a9163830dea59388bad8b04fc12fa80e33f2b"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/observed-0720.json": {
+      "bytes": 186852,
+      "sha256": "4d2fd882b063c51ae18b198e7486e9b27191e87dcdc33447521279fac5f3f2cd"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/observed-0760.json": {
+      "bytes": 184809,
+      "sha256": "0534139d26e26c5521b1c70f1f5f23aeb0a957a5a11284a71c8b6ce0ed7255d9"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/observed-0800.json": {
+      "bytes": 184314,
+      "sha256": "50bae0e7574c5bc8c3b3469b259394b433ca908a74d3312a2675018047bd1131"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/observed-0840.json": {
+      "bytes": 186609,
+      "sha256": "4f588d9d0e76087595040b0be167fd3e14ff750e39c36b2cac0dece67e44b2d0"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/observed-0880.json": {
+      "bytes": 185043,
+      "sha256": "039eb01bee7086f1b6f41b5a262b73351bb025534317381de238fe10b9be298b"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/observed-0920.json": {
+      "bytes": 187808,
+      "sha256": "c7819017570d74f93eb918ed3d179ace524ce81924c8e334c1bb36b615ceac3d"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/observed-0960.json": {
+      "bytes": 185896,
+      "sha256": "5f0e92896e62fbd1f7445a7d3063c07fb9a98964f3a0864e9f389c698459e6ae"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/pcg64.json": {
+      "bytes": 163580,
+      "sha256": "28ec48bc7f3a8faa85251b765b15c9e5bba3994bf09c90046b2b9dc4f3bb841f"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/phase_ceiling.py": {
+      "bytes": 2516,
+      "sha256": "9cd16833c60f8106b667a4c942814451555e21a89bcebe4287bb0f9fde68b375"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/phase_matrix.py": {
+      "bytes": 3133,
+      "sha256": "4588504a45d9362835319cedb78c16dc1d10af2888a3e151367d471133a8f52a"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/point-12.json": {
+      "bytes": 14446,
+      "sha256": "f365dab41ad21e716ee749ec9cee034e0f11253127fd1345d51e6518718957ef"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/prefix-12.json": {
+      "bytes": 37468,
+      "sha256": "36aaeb7c925b0debf14e9ca40e23e545314b392144802520a6eee7ef7155ff92"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/records.py": {
+      "bytes": 3552,
+      "sha256": "7dbf16ce685e0e3a0758f5ed53b9ed9d92cfadd38ed6f22b2e1b7e6bd50ec08e"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/recovery-12.json": {
+      "bytes": 140712,
+      "sha256": "0a83b48222138a332946db90edc613bf381a33dafa14cf6d1dbd173de7fbc833"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/reference.json": {
+      "bytes": 8423,
+      "sha256": "9ccc1a928acaf2cbfa7503386313f8b7f08770d591b199e0973b1158e5ff4746"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/repair.py": {
+      "bytes": 2516,
+      "sha256": "017ec2584a044187accd401e40f9d3d99aebcef87229b26ba922934023a8779d"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/rgd.py": {
+      "bytes": 4112,
+      "sha256": "43750c986120af6e7d0a0ae2a726c223c9ca811261cde12d17de48859b0e2920"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/run_one.py": {
+      "bytes": 1772,
+      "sha256": "c9c6aab062d1fccdee65d5500a7142aa867a5ed1ba5f21ecd0b231c2f7ad364e"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/sample-353.json": {
+      "bytes": 124915,
+      "sha256": "15bace3a53636d39a75cf7f8ade22380c4ab88750abd8c12c06ca5d1d026314f"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/sdp_factor.py": {
+      "bytes": 3825,
+      "sha256": "0fb48be01ae23e7b033707b5d2b9f3f9424388cf3381408dff7199dbdf618be5"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/source_marks.py": {
+      "bytes": 5855,
+      "sha256": "57080df165acf5167e7104c654de06cd349d61d4b3800342e102e3d28f3297c3"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/sum-cdf.svg": {
+      "bytes": 151280,
+      "sha256": "89ecede4fcfcb3297d776c72e80330fa0433ba9a5328aa14e7ca32746a43edc9"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/test_bounds.py": {
+      "bytes": 2038,
+      "sha256": "5c7c59bf17eab8dbb917bc7e882e646dcb98858d4f7ec9c37e18b2b3469ea429"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/test_chapter.py": {
+      "bytes": 4173,
+      "sha256": "c6e0595b5111fc1d04064252c6f722408fe2ca58d7651f061bfb527291c0caf0"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/test_native.py": {
+      "bytes": 2936,
+      "sha256": "46f32851d022b9cdd079d1c1756c589f5e11a5974c89a59aa02124bc984217db"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/twister.json": {
+      "bytes": 208543,
+      "sha256": "7a544e9a0f9383668730c72b6dcd81014c299a78eaa96424e13673d2c2edb1f4"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/two_phase.py": {
+      "bytes": 2102,
+      "sha256": "b280fe9a7a53a80b9981aeed071878e2b8c7687082166f25a6db3a71951d843c"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/user-readings.json": {
+      "bytes": 1192,
+      "sha256": "c0da411943ed9f206776f577525f864b443561fe548bf8a3cfcd38adf77e116a"
+    },
+    "strict/validation/hotspot-instantaneous-20261229/user_marks.py": {
+      "bytes": 2494,
+      "sha256": "a8a594e458259728c447e4c7238cf1ec45247c74a55d0d21b461398cfb6bb13f"
     },
     "strict/validation/mis-communications-20261229/README.md": {
       "bytes": 8361,
@@ -3573,8 +4073,8 @@
       "sha256": "faab7b1554d8195ce629df60a7f76aeb2ec229e74d3aaabd526d3c7218e1a9c9"
     },
     "verify.py": {
-      "bytes": 3587,
-      "sha256": "1b0855385aadd3299d25b7c1933326cf533adaeb83a6e6293040a703a9215648"
+      "bytes": 3845,
+      "sha256": "3c29cd230ba6aecd34f665a735eccc1ca0369977c1e301736f0e4374a9cff805"
     }
   },
   "schema": "wireless-replay-files-v1"

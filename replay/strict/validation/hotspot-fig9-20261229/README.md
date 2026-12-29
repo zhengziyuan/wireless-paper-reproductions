@@ -4,6 +4,10 @@
 
 **图 9 与统计 CSI 图 10 使用不同的场景。** 图 9 按瞬时信道、六名热点用户、十名受保护用户和卫星 Rician 因子 12 dB 核算。七档各需 1,000 个样本。原有 Python 记录覆盖首档 1,000 条、第二档 279 条。首档的四处失败和修复证据分开存放。其余五档在这套检查点中没有可确认的终态。
 
+## Bounds on all seven settings
+
+[Channel-by-channel upper bounds](../hotspot-instantaneous-20261229/BOUNDS.md) now cover the seven aperture sizes with 1,000 realized channels each. On this reconstruction, all 35 source means exceed the relevant bound even after accounting for the graphical reading interval. The minimum margin is 5.143 bit/s/Hz. The no-RIS term is common to the seven sizes, the random phase is fixed on each realization, and the joint upper bound permits all possible unit-modulus phases. These inequalities give separate information about the model and leave the optimization counts above unchanged.
+
 ## Offline checks
 
 Use the [replay dependencies](../../../README.md) and run here from Python 3.12.
