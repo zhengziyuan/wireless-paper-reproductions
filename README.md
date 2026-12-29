@@ -1,10 +1,12 @@
 # Wireless paper reproductions
 
-**Numerical replay · 2026-12-29** &nbsp; [MIT for original code](LICENSE) · [Run the checks](replay/README.md) · [Hotspot Figure 10](replay/strict/validation/hotspot-fig10-grid-20261229/README.md) · [MIS sensing](replay/strict/validation/mis-sensing-fig3-20261229/README.md) · [Cooperative satellites](replay/strict/validation/cooperative-figures-20261229/README.md) · [Rotatable ISAC](replay/strict/validation/rotatable-isac-20261229/README.md) · [Movable antennas](replay/strict/validation/two-timescale-ma-20261229/README.md)
+**Numerical replay · 2026-12-29** &nbsp; [MIT for original code](LICENSE) · [Run the checks](replay/README.md) · [Hotspot Figure 10](replay/strict/validation/hotspot-fig10-grid-20261229/README.md) · [MIS sensing](replay/strict/validation/mis-sensing-fig3-20261229/README.md) · [Cooperative satellites](replay/strict/validation/cooperative-figures-20261229/README.md) · [Rotatable ISAC](replay/strict/validation/rotatable-isac-20261229/README.md) · [Movable antennas](replay/strict/validation/two-timescale-ma-20261229/README.md) · [MIS communications](replay/strict/validation/mis-communications-20261229/README.md)
 
 **Hotspot.** All 18 journal Figure 10 cases have independent Python and MATLAB solutions at 0 dB terrestrial Rician factor and +3 dB protected-user SINR. The checks cover 486 starts, 108,000 rates and 383 solver precision warnings. One of 54 sample means per language falls within the journal reading allowance. The largest mean discrepancy between languages is 0.001814 bit/s/Hz.
 
 **Movable antennas.** Review the two 900-geometry power experiments, the new checks on 3,920,000 stored rates, convergence traces for Figures 3 and 4, and the first complete full-budget Figure 10 input in both languages.
+
+**MIS communications.** Check 75,452 start summaries, all 758 configurations and 16,606 same-state field values. Figures 7 and 8 have complete optimization records in both languages. At the Figure 8 extended cap the projected criterion passes, while all four MIS patterns miss the source curves. The 4,000-step failures and the partial Figure 11 index are separate.
 
 **MIS sensing.** Recheck 12,000 saved residual sets and account for all 749 Python and 720 MATLAB nonpasses. Inspect the selected trajectories over 30 outer steps, including the inner cap of the MATLAB selection. The field comparisons cover 1,182,636 entries.
 
@@ -12,7 +14,7 @@
 
 **Rotatable ISAC.** Inspect 27 available endpoints, the 2,005 cold-start outer steps in case 045 and 95 high-precision line-search checks. Failures and missing states remain visible.
 
-**中文**　[离线复核](replay/README.md)提供运行方法、数据和误差。热点卫星图 10 的十八个场景均已独立计算。可移动天线图 5、6 各 900 组已有核验依据。MIS 感知已逐起点核算，多星协作已比对期刊图 2–12，ISAC 已重算关键失败点。六篇论文尚未全部通过严格复现。旧参数、失败和推测分开记录，`papers/` 中的缩减预览不计入严格结果。
+**中文**　[离线复核](replay/README.md)提供运行方法、数据和误差。热点卫星图 10 的十八个场景均已独立计算。可移动天线图 5、6 各 900 组已有核验依据。MIS 通信图 7、8 两种语言的起点记录已核齐，图 8 的四条 MIS 曲线均有偏差。MIS 感知已逐起点核算，多星协作已比对期刊图 2–12，ISAC 已重算关键失败点。六篇论文尚未全部通过严格复现。旧参数、失败和推测分开记录，`papers/` 中的缩减预览不计入严格结果。
 
 Independent MATLAB and Python implementations associated with selected technical papers by Ziyuan Zheng and collaborators.
 

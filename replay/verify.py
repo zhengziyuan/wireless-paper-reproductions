@@ -13,6 +13,7 @@ SENSING = ROOT / 'strict/validation/mis-sensing-fig3-20261229'
 COOPERATIVE = ROOT / 'strict/validation/cooperative-figures-20261229'
 ISAC = ROOT / 'strict/validation/rotatable-isac-20261229'
 MA = ROOT / 'strict/validation/two-timescale-ma-20261229'
+COMM = ROOT / 'strict/validation/mis-communications-20261229'
 
 
 def inspect_files():
@@ -42,7 +43,8 @@ def main():
                    COOPERATIVE / 'identities.py', COOPERATIVE / 'compare.py',
                    COOPERATIVE / 'links.py', COOPERATIVE / 'test_cooperative.py',
                    ISAC / 'fields.py', ISAC / 'stops.py', ISAC / 'test_isac.py',
-                   MA / 'test_ma.py', MA / 'charts.py']:
+                   MA / 'test_ma.py', MA / 'charts.py',
+                   COMM / 'test_communications.py', COMM / 'charts.py']:
         subprocess.run([sys.executable, '-B', str(script)], cwd=ROOT, check=True)
 
 

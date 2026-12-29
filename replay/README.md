@@ -15,6 +15,7 @@ python -B replay/verify.py
 
 | Evidence | What can be checked |
 |---|---|
+| [MIS communications, Figures 7–11](strict/validation/mis-communications-20261229/README.md) | All 758 configurations, 75,452 start records including the original failures, 16,606 independently recomputed powers and the four discrepant Figure 8 lines |
 | [Two-timescale movable antennas, Figures 3–6 and first Figure 10 case](strict/validation/two-timescale-ma-20261229/README.md) | Convergence histories, two 900-geometry power experiments, 392 new dual-language physics checks and a complete shared-input example with five schemes |
 | [Hotspot Figure 10 at 0, 10 and 20 dB](strict/validation/hotspot-fig10-grid-20261229/README.md) | 486 starts, two independent solver paths, 108,000 sample rates and 54 journal comparisons per language |
 | [MIS sensing, Figures 3, 5 and 6](strict/validation/mis-sensing-fig3-20261229/README.md) | 12,000 residual and feasibility records, complete failure classification, two selected designs and one diagnostic state, all 30 outer slots and 1,182,636 field values |
