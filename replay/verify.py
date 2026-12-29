@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parent
 CASE13 = ROOT / 'strict/validation/hotspot-fig10-case13-20261229'
 GRID = ROOT / 'strict/validation/hotspot-fig10-grid-20261229'
 SENSING = ROOT / 'strict/validation/mis-sensing-fig3-20261229'
+CLOSED = ROOT / 'strict/validation/mis-sensing-closed-20261229'
 COOPERATIVE = ROOT / 'strict/validation/cooperative-figures-20261229'
 ISAC = ROOT / 'strict/validation/rotatable-isac-20261229'
 MA = ROOT / 'strict/validation/two-timescale-ma-20261229'
@@ -36,10 +37,13 @@ def main():
     inspect_files()
     if args.files_only:
         return
-    for script in [CASE13 / 'verify_case13.py', CASE13 / 'test_case13.py',
+    if not __debug__:
+        raise RuntimeError('Use standard Python so that scientific assertions remain enabled.')
+    for script in [ROOT / 'tables' / 'satellite.py', CASE13 / 'verify_case13.py', CASE13 / 'test_case13.py',
                    GRID / 'verify_grid.py', GRID / 'grid_totals.py', GRID / 'test_grid.py',
                    SENSING / 'census.py', SENSING / 'subgates.py',
                    SENSING / 'measure.py', SENSING / 'profiles.py', SENSING / 'test_sensing.py',
+                   CLOSED / 'test_closed.py', CLOSED / 'panels.py',
                    COOPERATIVE / 'identities.py', COOPERATIVE / 'compare.py',
                    COOPERATIVE / 'links.py', COOPERATIVE / 'test_cooperative.py',
                    ISAC / 'fields.py', ISAC / 'stops.py', ISAC / 'test_isac.py',

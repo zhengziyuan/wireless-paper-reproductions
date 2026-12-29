@@ -8,7 +8,9 @@
 
 **MIS communications.** Check 75,452 start summaries, all 758 configurations and 16,606 same-state field values. Figures 7 and 8 have complete optimization records in both languages. At the Figure 8 extended cap the projected criterion passes, while all four MIS patterns miss the source curves. The 4,000-step failures and the partial Figure 11 index are separate.
 
-**MIS sensing.** Recheck 12,000 saved residual sets and account for all 749 Python and 720 MATLAB nonpasses. Inspect the selected trajectories over 30 outer steps, including the inner cap of the MATLAB selection. The field comparisons cover 1,182,636 entries.
+**MIS sensing.** [Recompute 27 angular maps and 90 closed forms](replay/strict/validation/mis-sensing-closed-20261229/README.md). Two equal-size settings are singular. All 24 Figure 15 readings exceed the coherent bound by 11.54–19.91 dB under the provisional single-PRI, inverse-watt convention. Recheck 12,000 saved residual sets and account for all 749 Python and 720 MATLAB nonpasses. Inspect the selected trajectories over 30 outer steps, including the inner cap of the MATLAB selection. The field comparisons cover 1,182,636 entries.
+
+**Satellite parameters.** [Trace 36 source rows and 39 numeric bindings](replay/tables/README.md) across the chapter and journal versions. Both implementations reject 15 deliberate parameter changes each.
 
 **Cooperative satellites.** Recompute 1,128 positions per language from per-user data and compare with the journal plots. Six users are confirmed for Figures 4 and 5. The extra comparison on Figures 11 and 12 tests this assumption separately. Figure 13 lists the published timing data.
 
