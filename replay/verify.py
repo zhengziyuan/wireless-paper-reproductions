@@ -1,0 +1,38 @@
+"""Verify file identities before evaluating the compact numerical evidence."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parent
+CASE13 = ROOT / 'strict/validation/hotspot-fig10-case13-20261229'
+
+
+def inspect_files():
+    manifest = json.loads((ROOT / 'MANIFEST.json').read_text('utf8'))
+    if not manifest.get('files') or manifest['schema'] != 'wireless-replay-files-v1':
+        raise ValueError('invalid inventory')
+    for name, item in manifest['files'].items():
+        p = ROOT / name
+        if (ROOT not in p.resolve(strict=True).parents or p.is_symlink()
+                or p.stat().st_size != item['bytes']
+                or hashlib.sha256(p.read_bytes()).hexdigest() != item['sha256']):
+            raise ValueError('file differs from manifest: ' + name)
+    print(f"Checked {len(manifest['files'])} recorded files.", flush=True)
+
+
+def main():
+    arg = argparse.ArgumentParser(description=__doc__)
+    arg.add_argument('--files-only', action='store_true', help='check bytes only, no third-party dependencies')
+    args = arg.parse_args()
+    inspect_files()
+    if args.files_only:
+        return
+    for script in [CASE13 / 'verify_case13.py', CASE13 / 'test_case13.py']:
+        subprocess.run([sys.executable, '-B', str(script)], cwd=ROOT, check=True)
+
+
+if __name__ == '__main__':
+    main()

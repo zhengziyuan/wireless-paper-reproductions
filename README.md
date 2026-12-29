@@ -1,8 +1,10 @@
 # Wireless paper reproductions
 
-> **Strict-reproduction status (2026-10-04): NOT COMPLETE.** The owner now requires the original theoretical algorithms and full published simulation scenarios, without substitute solvers or reduced dimensions/budgets. The previous `papers/` release does **not** meet that requirement and is retained only as a superseded preview. Its 6/6 parity result is not evidence of strict or complete paper reproduction.
->
-> **严格复现状态：尚未完成。** 当前工作位于 [`strict/`](strict/README.md)，以作者提供的 LaTeX 和可获取的作者稿为依据。原文明确规定的模型、算法、场景尺寸与实验预算保留；原文未给出的数值设置按作者授权调试，并在配置中注明来源。最终发表版的一致性尚未核验。之前的 `papers/` 是含替代算法及缩小场景的历史预览，不满足现在的要求。
+**Numerical replay · 2026-12-29** &nbsp; [Run the checks](replay/README.md) · [Hotspot Figure 10](replay/strict/validation/hotspot-fig10-case13-20261229/README.md) · [54 journal figure readings](replay/strict/validation/hotspot-fig10-grid-20261229/README.md)
+
+The new Hotspot release checks the U = 1, 20 dB point with the journal's 0 dB ground factor and +3 dB NHU target. Python and MATLAB independently optimized six starts each. The replay verifies 60 QT steps, 24 phase endpoints and 6,000 fixed-design rate values. All three schemes differ from the published plot. Seven Python solver warnings are retained. These checks cover the stated reconstruction and leave full-paper agreement open.
+
+**中文**　[快速复核](replay/README.md)提供独立复算入口、参数、逐起点终态和原图差异。新版热点卫星图 10 使用期刊所列默认值，保留两种语言全部起点和每个入选设计 1,000 次配对样本。六篇论文尚未全部通过严格复现。旧参数和历史失败另存，`papers/` 中的缩减预览不计入严格结果。
 
 Independent MATLAB and Python implementations associated with selected technical papers by Ziyuan Zheng and collaborators.
 
