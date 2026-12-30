@@ -1,6 +1,6 @@
 # Wireless paper reproductions
 
-[中文进展](#中文进展) · [75 figures and 2 tables](replay/coverage/README.md) · [How to run](replay/README.md) · [MIT for original code](LICENSE)
+[中文进展](#中文进展) · [75 figures and 2 tables](replay/coverage/README.md) · [How to run](replay/README.md) · [MIT for original code](LICENSE) · [Citations](#license-and-citations)
 
 Independent MATLAB and Python implementations for six papers by Ziyuan Zheng and collaborators. The authors’ private simulation files and original hardware measurements are unavailable here. Some experiments use reconstructed geometry, seeds or solver settings. Each package documents the assumptions and records negative findings.
 
@@ -8,7 +8,7 @@ Independent MATLAB and Python implementations for six papers by Ziyuan Zheng and
 
 | Paper and verification files | What you can reproduce here | Important result or limitation |
 |---|---|---|
-| [Hotspot satellites](replay/strict/validation/hotspot-fig10-grid-20261229/README.md) | All 18 journal Figure 10 cases, including [case 13](replay/strict/validation/hotspot-fig10-case13-20261229/README.md). Each language covers 243 starts and 108,000 rates. | One of 54 means per language falls within the reading allowance. The [instantaneous-CSI experiments](replay/strict/validation/hotspot-instantaneous-20261229/README.md) have separate settings. |
+| [Hotspot satellites](replay/strict/validation/hotspot-fig10-grid-20261229/README.md) | All 18 journal Figure 10 cases, including [case 13](replay/strict/validation/hotspot-fig10-case13-20261229/README.md). Each language covers 243 starts and 54,000 selected-design rates. | One of 54 means per language falls within the reading allowance. The [instantaneous-CSI experiments](replay/strict/validation/hotspot-instantaneous-20261229/README.md) have separate settings. |
 | [Movable antennas](replay/strict/validation/two-timescale-ma-20261229/README.md) | Figures 3–20. [Figures 19 and 20](replay/strict/validation/two-timescale-ma-20261229/sets/README.md) cover 2,600 grid and channel configurations per method. | The two languages can select different positions in statistical near ties. [Fixed draws](replay/strict/validation/two-timescale-ma-20261229/finite/README.md) can also distinguish antenna order. |
 | [MIS communications](replay/strict/validation/mis-communications-20261229/README.md) | 75,452 start summaries and 17,033 ordered two-user placement pairs. | All four MIS patterns differ from Figure 8. Some Figure 11 runs are incomplete. |
 | [MIS sensing](replay/strict/validation/mis-sensing-fig3-20261229/README.md) | 6,000 starts per language, [closed forms and power bounds](replay/strict/validation/mis-sensing-closed-20261229/README.md). | The single-PRI interpretation is provisional. Figure 4 checks scheduling at the initial phases. Phase optimization remains open. |
@@ -47,7 +47,7 @@ Use `python -B replay/verify.py --files-only` to check file integrity with the s
 <details>
 <summary>Hotspot</summary>
 
-[Six users at 20 dB](replay/strict/validation/hotspot-instantaneous-20261229/README.md) now have 1,000 instantaneous-CSI solutions per language, including 19 Python and 15 MATLAB phase runs that reached the original limit. [Figures 4 and 8](replay/strict/validation/hotspot-instantaneous-20261229/axes/README.md) include 518 reconstructed draws whose protected users alone need more than 100 W. In 22 settings without these failures, 78 of 110 readings exceed calculated upper bounds. The [rate bounds](replay/strict/validation/hotspot-instantaneous-20261229/BOUNDS.md) fall below the five Figure 4b readings at six users and all 35 Figure 9 readings for this particular reconstruction. Under the [channel law](replay/strict/validation/hotspot-instantaneous-20261229/population/README.md), 58 of 180 means exceed a simultaneous 95% upper bound even with cooperating receivers. [Figure 9](replay/strict/validation/hotspot-fig9-20261229/README.md) has 1,000 Python samples at 4,000 elements and 279 at 8,000. The four original interruptions and their continuations are documented separately. MATLAB rechecks 7,650 saved rate sums. All 18 journal Figure 10 cases have independent Python and MATLAB solutions at 0 dB terrestrial Rician factor and +3 dB protected-user SINR. The checks cover 486 starts, 108,000 rates and 383 solver precision warnings. One of 54 sample means per language falls within the journal reading allowance. The largest mean discrepancy between languages is 0.001814 bit/s/Hz.
+[Six users at 20 dB](replay/strict/validation/hotspot-instantaneous-20261229/README.md) now have 1,000 instantaneous-CSI solutions per language, including 19 Python and 15 MATLAB phase runs that reached the original limit. [Figures 4 and 8](replay/strict/validation/hotspot-instantaneous-20261229/axes/README.md) include 518 reconstructed draws whose protected users alone need more than 100 W. In 22 settings without these failures, 78 of 110 readings exceed calculated upper bounds. The [rate bounds](replay/strict/validation/hotspot-instantaneous-20261229/BOUNDS.md) fall below the five Figure 4b readings at six users and all 35 Figure 9 readings for this particular reconstruction. Under the [channel law](replay/strict/validation/hotspot-instantaneous-20261229/population/README.md), 58 of 180 means exceed a simultaneous 95% upper bound even with cooperating receivers. [Figure 9](replay/strict/validation/hotspot-fig9-20261229/README.md) has 1,000 Python samples at 4,000 elements and 279 at 8,000. The four original interruptions and their continuations are documented separately. MATLAB rechecks 7,650 saved rate sums. All 18 journal Figure 10 cases have independent Python and MATLAB solutions at 0 dB terrestrial Rician factor and +3 dB protected-user SINR. Together the two implementations cover 486 starts, 108,000 rates and 383 solver precision warnings. One of 54 sample means per language falls within the journal reading allowance. The largest mean discrepancy between languages is 0.001814 bit/s/Hz.
 
 </details>
 
@@ -243,12 +243,18 @@ These are newly computed iteration traces, **not published paper figures**. Metr
 
 ## Scientific scope
 
-- MATLAB and Python use the same input fixtures, rather than assuming different language random generators produce the same samples.
+- Same-state MATLAB and Python checks use shared inputs. Independent channel simulations identify their own random streams. Matching seed values alone do not establish identical samples.
 - Tests distinguish model identities, constraint feasibility, numerical gradient checks, optimizer behavior, and cross-language numerical agreement.
 - Original measurement data, hardware controls, manuscript files, reviewer correspondence, and private institutional material are excluded.
 - Neither convergence to a global optimum nor agreement with every published curve is implied.
 
 ## License and citations
+
+[Software citation](CITATION.cff) · [BibTeX for the six papers](references.bib)
+
+For a numerical result, record the commit returned by `git rev-parse HEAD`, the paper and figure, the language and the exact command. The software citation lists the papers as references. The bibliographic details come from Crossref records retrieved by DOI. Use the DOI links above for the journal versions. Several checks document a different preprint or chapter version. Keep that version identifier with any reported discrepancy.
+
+引用计算结果时，请注明提交号、论文版本、图号、计算语言和复核命令。文献条目可直接从 [BibTeX 文件](references.bib) 选用。
 
 The repository owner's original reproduction code is available under the [MIT License](LICENSE) ([SPDX identifier MIT](https://spdx.org/licenses/MIT.html)). This grant covers only code the owner has the right to license. Existing third-party notices and terms continue to apply to their respective material.
 
