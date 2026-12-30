@@ -6,9 +6,9 @@
 
 [图 15、16](models/pair16/README.md) 的 300 个设置已按两种散射模型复核。每种语言分别检查 103,721 个位置，共 207,442,000 个样本速率。图示与复算的相关散射效果在若干设置上方向相反。
 
-[图 19](lattice/README.md) 已逐项核验 Python 700 组、MATLAB 208 组的统计目标排序和最终 1,000 个样本。在共同的 208 组中，MRT 与 ZF 各有 41 组选择了不同阵列。另附一组全 3,024 个有序排列的固定样本对照。
+[图 19、20](sets/README.md) 分别覆盖 16 档和 10 档网格密度。每种语言对全部 2,600 组几何与网格组合分别做 MRT 和 ZF 的统计排序，再在入选阵列上逐一核对 1,000 个信道样本。另在每幅图的 3 × 3 网格、第 0 组几何上[枚举天线的全部有序放置](finite/README.md)，检验直接按固定样本均值排序会怎样改变结果。
 
-[Paper](https://arxiv.org/abs/2410.05912) · [Convergence data](trajectories.json) · [Power comparisons](power-rows.json) · [New checks on Figure 5](fig05/checks.json) · [Figures 7, 8 and 11](#rician-factor-and-number-of-users) · [Motion region](AREA.md) · [Figures 13–20 reference coordinates](models/README.md) · [Position errors](models/POSITIONS.md) · [Figure 19 grid search](lattice/README.md) · [Run the original-size example](#one-geometry)
+[Paper](https://arxiv.org/abs/2410.05912) · [Convergence data](trajectories.json) · [Power comparisons](power-rows.json) · [New checks on Figure 5](fig05/checks.json) · [Figures 7, 8 and 11](#rician-factor-and-number-of-users) · [Motion region](AREA.md) · [Figures 13–20 reference coordinates](models/README.md) · [Position errors](models/POSITIONS.md) · [Figures 19 and 20 grid searches](sets/README.md) · [Fixed draws](finite/README.md) · [Run the original-size example](#one-geometry)
 
 [图 17、18 的完整位置误差扫描](models/POSITIONS.md) 每种语言、每幅图各有 204 个均值。图 17 在估计位置设计并在真实信道上评分。图 18 保留施加偏移后越界或间距不足的 10,990 组阵列。两图都没有通过原文对照。
 

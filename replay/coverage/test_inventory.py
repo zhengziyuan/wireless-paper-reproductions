@@ -21,6 +21,27 @@ class Registry(unittest.TestCase):
             self.assertEqual([original[k] for k in COLUMNS], [row[k] for k in COLUMNS])
             self.assertEqual('' if original['observed'] is None else str(original['observed']), row['observed'])
 
+    def test_local_view(self):
+        import base64,hashlib,json
+        from inventory import DISPLAY
+        from explorer import CODE,render_view
+        data=read(HERE/'ledger.json')
+        raw=render_view(data,DISPLAY)
+        need="<script type=\"application/json\" id=\"source\">"
+        self.assertEqual(json.loads(raw.split(need)[1].split('</script>')[0])['rows'],data)
+        self.assertIn("sha256-"+base64.b64encode(hashlib.sha256(CODE.encode()).digest()).decode(),raw)
+        self.assertNotIn('http://',raw)
+        self.assertNotIn('https://',raw)
+        self.assertNotIn('innerHTML',raw)
+        self.assertEqual(2,raw.count('<script'))
+        trial=copy.deepcopy(data)
+        trial[0]['evidence'].append('../other')
+        with self.assertRaises(ValueError):
+            render_view(trial,DISPLAY)
+        trial=copy.deepcopy(data)
+        trial[0]['finding']='</script><script>throw 1</script>'
+        self.assertEqual(2,render_view(trial,DISPLAY).count('<script'))
+
     def test_no_missing_or_duplicate_entries(self):
         src = read(HERE/'sources.json')
         for mutate in ('edition','remove','identity','lane','counts','illustration'):

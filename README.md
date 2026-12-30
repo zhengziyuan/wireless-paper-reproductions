@@ -1,35 +1,97 @@
 # Wireless paper reproductions
 
-**Numerical replay · 2026-12-30** &nbsp; [MIT for original code](LICENSE) · [75 figures and 2 tables](replay/coverage/README.md) · [Run the checks](replay/README.md) · [Hotspot Figure 10](replay/strict/validation/hotspot-fig10-grid-20261229/README.md) · [MIS sensing](replay/strict/validation/mis-sensing-fig3-20261229/README.md) · [Cooperative satellites](replay/strict/validation/cooperative-figures-20261229/README.md) · [Rotatable ISAC](replay/strict/validation/rotatable-isac-20261229/README.md) · [Movable antennas](replay/strict/validation/two-timescale-ma-20261229/README.md) · [MIS communications](replay/strict/validation/mis-communications-20261229/README.md)
-
-**Hotspot.** [Six users at 20 dB](replay/strict/validation/hotspot-instantaneous-20261229/README.md) now have 1,000 instantaneous-CSI solutions per language, including 19 Python and 15 MATLAB phase runs that reached the original limit. [Figures 4 and 8](replay/strict/validation/hotspot-instantaneous-20261229/axes/README.md) include 518 reconstructed draws whose protected users alone need more than 100 W. In 22 settings without these failures, 78 of 110 readings exceed calculated upper bounds. The [rate bounds](replay/strict/validation/hotspot-instantaneous-20261229/BOUNDS.md) fall below the five Figure 4b readings at six users and all 35 Figure 9 readings for this particular reconstruction. [Figure 9](replay/strict/validation/hotspot-fig9-20261229/README.md) has 1,000 Python samples at 4,000 elements and 279 at 8,000. The four original interruptions and their continuations are documented separately. MATLAB rechecks 7,650 saved rate sums. All 18 journal Figure 10 cases have independent Python and MATLAB solutions at 0 dB terrestrial Rician factor and +3 dB protected-user SINR. The checks cover 486 starts, 108,000 rates and 383 solver precision warnings. One of 54 sample means per language falls within the journal reading allowance. The largest mean discrepancy between languages is 0.001814 bit/s/Hz.
-
-**Movable antennas.** [User and antenna position errors](replay/strict/validation/two-timescale-ma-20261229/models/POSITIONS.md) each cover 204 means and 20.4 million sample rates per language. Their largest differences from the paper are 8.092535 and 7.934270 bit/s/Hz. Both include geometry 41, where nearby MRT designs give measurable sample differences. The [eight-antenna](replay/strict/validation/two-timescale-ma-20261229/models/pair14/README.md) and [six-antenna](replay/strict/validation/two-timescale-ma-20261229/models/pair16/README.md) scattering comparisons cover 474,290,000 rates in each language. The same-state means agree to within 1.2 × 10⁻¹². At three separately optimized ZF terminals, individual draws differ by more than 10⁻⁶. [Figures 9, 10 and 12](replay/strict/validation/two-timescale-ma-20261229/AREA.md) cover 4,800 paired geometries. Their largest plot discrepancies are 4.480447, 2.708725 and 4.881944 bit/s/Hz. At the largest Figure 12 sample discrepancy, both implementations and a separate scalar check stopped after 601 sweeps. [Figure 19](replay/strict/validation/two-timescale-ma-20261229/lattice/README.md) covers 700 Python and 208 MATLAB grid searches, with an exact finite-set check for both methods. In a separate ordered control all 3,024 placements were evaluated on 1,000 fixed draws. Figures 7, 8 and 11 cover 3,400 pairs of geometries. Of the 34 million stored rates, 21.47 million have new independent numerical checks. The largest plot difference is 7.041817 bit/s/Hz at eight antennas and seven users. Figures 3–6 and the [published reference coordinates for Figures 13–20](replay/strict/validation/two-timescale-ma-20261229/models/README.md) are also available.
-
-**MIS communications.** [Two users and all possible offsets](replay/strict/validation/mis-communications-20261229/preprint/README.md) give a way to check the preprint independently. The two implementations agree on 17,033 ordered pairs. With the stated axes, 8 allocation readings and 11 user-count readings exceed power bounds. Check 75,452 start summaries, all 758 configurations and 16,606 same-state field values. Figures 7 and 8 have complete optimization records in both languages. At the Figure 8 extended cap the projected criterion passes, while all four MIS patterns miss the source curves. The 4,000-step failures and the partial Figure 11 index are separate.
-
-**MIS sensing.** [Figure 4 at the initial phases](replay/strict/validation/mis-sensing-closed-20261229/pslr/README.md) includes all 6,000 starts, 25 placements, 14 smoothing levels and 70 derivative checks. The phase optimization remains open. The [first preprint](replay/strict/validation/mis-sensing-closed-20261229/preprint/README.md) has 229 curve coordinates and a different target-count sweep. At equal layer sizes, two readings exceed the four-target interference limit even with no noise. With [one position for each direction](replay/strict/validation/mis-sensing-closed-20261229/pairs/README.md), 145 of 212 readings exceed the conditional limit. [Recompute 27 angular maps and 90 closed forms](replay/strict/validation/mis-sensing-closed-20261229/README.md). Two equal-size settings are singular. With [separate RIS phases per target](replay/strict/validation/mis-sensing-closed-20261229/ris/README.md), all 18 RIS readings exceed the corresponding limits by at least 18.21 dB. All 24 Figure 15 readings exceed the coherent bound by 11.54–19.91 dB under the provisional single-PRI, inverse-watt convention. Recheck 12,000 saved residual sets and account for all 749 Python and 720 MATLAB nonpasses. Inspect the selected trajectories over 30 outer steps, including the inner cap of the MATLAB selection. The field comparisons cover 1,182,636 entries.
-
-**Satellite parameters.** [Trace 36 source rows and 39 numeric bindings](replay/tables/README.md) across the chapter and journal versions. Both implementations reject 15 deliberate parameter changes each.
-
-**Cooperative satellites.** Recompute 1,128 positions per language from per-user data and compare with the journal plots. Six users are confirmed for Figures 4 and 5. The extra comparison on Figures 11 and 12 tests this assumption separately. Figure 13 lists the published timing data.
-
-**Rotatable ISAC.** [When the surface is initially blocked](replay/strict/validation/rotatable-isac-20261229/gates/README.md), 1,127 existing fixed-BS designs also determine 2,254 reflecting-surface outcomes. All 70 comparable Python returns agree to within 1.12 × 10⁻¹⁶. [Figures 2–17](replay/strict/validation/rotatable-isac-20261229/curves/README.md) include 664 readings and markers, with 16 inconsistencies among the 66 utility checks on rotation widths. With the whole reflected path disabled, 18 out of 21 fixed-BS no-RIS sensing readings fall below the conditional NMSE bound. [All 2,000 direct cases per language](replay/strict/validation/rotatable-isac-20261229/fixed/README.md) have terminal states. Each solver passes all stopping tests on 1,886 cases, yet none of 63 displayed means matches. Inspect 27 available endpoints, the 2,005 cold-start outer steps in case 045 and 95 high-precision line-search checks. Failures and missing states remain visible.
-
-**中文**　[逐图核验表](replay/coverage/README.md)区分六篇论文两种语言的已核数量、偏差和缺项。[离线复核](replay/README.md)提供运行方法、数据和误差。[热点卫星六用户 20 dB](replay/strict/validation/hotspot-instantaneous-20261229/README.md) 已各算 1,000 组，原始步数上限内 Python 通过 981 组，MATLAB 通过 985 组。重建信道下图 4b 的六用户点及图 9 共 40 个读数超出计算上界。[图 4、8](replay/strict/validation/hotspot-instantaneous-20261229/axes/README.md) 另有 518 组信道保障受保护用户就超出功率预算。图 9 的首档已补齐 Python 的 1,000 个样本，图 10 的十八个场景均已独立计算。可移动天线图 5、6 各 900 组，图 7、8、11 合计 3,400 组，图 9、10 各 1,800 组，图 12 另有 1,200 组。图 11 与论文最大相差 7.042 bit/s/Hz。图 12 最大相差 4.882 bit/s/Hz。[图 13–16](replay/strict/validation/two-timescale-ma-20261229/models/README.md) 每种语言各核过 474,290,000 个样本速率。[图 19](replay/strict/validation/two-timescale-ma-20261229/lattice/README.md) 已核准 Python 700 组、MATLAB 208 组的统计目标排序，另附完整有序排列的固定样本对照。MIS 通信图 7、8 两种语言的起点记录已核齐，图 8 的四条 MIS 曲线均有偏差。[通信预印本](replay/strict/validation/mis-communications-20261229/preprint/README.md)中，按文中行列坐标，图 9、10 共 19 个读数超出计算上界。MIS 感知已逐起点核算，[预印本](replay/strict/validation/mis-sensing-closed-20261229/preprint/README.md) 另核了 108 个闭式读数。在单 PRI 和共享相位假设下，212 个 SINR 读数中有 145 个超过[位置约束上界](replay/strict/validation/mis-sensing-closed-20261229/pairs/README.md)。多星协作已比对期刊图 2–12，ISAC 已重算关键失败点并核对[图 2 至 17 的读数](replay/strict/validation/rotatable-isac-20261229/curves/README.md)。固定基站且关闭反射时，两种语言的 [2,000 组计算](replay/strict/validation/rotatable-isac-20261229/fixed/README.md)各有 1,886 组满足内外层停止条件。六篇论文尚未全部通过严格复现。旧参数、失败和推测分开记录，`papers/` 中的缩减预览不计入严格结果。
-
-## What this repository contains
+[中文进展](#中文进展) · [75 figures and 2 tables](replay/coverage/README.md) · [How to run](replay/README.md) · [MIT for original code](LICENSE)
 
 Independent MATLAB and Python implementations for six papers by Ziyuan Zheng and collaborators. The authors’ private simulation files and original hardware measurements are unavailable here. Some experiments use reconstructed geometry, seeds or solver settings. Each package documents the assumptions and records negative findings.
 
-To verify all six compact releases locally, run these commands from a checkout with Python 3.12.
+**Evidence through 2026-12-30.** Each paper has separate records for Python and MATLAB. The [figure index](replay/coverage/README.md) distinguishes missing data, solver stops, feasibility, agreement at a common state and agreement with published values. All six papers still have open questions.
+
+| Paper and verification files | What you can reproduce here | Important result or limitation |
+|---|---|---|
+| [Hotspot satellites](replay/strict/validation/hotspot-fig10-grid-20261229/README.md) | All 18 journal Figure 10 cases, including [case 13](replay/strict/validation/hotspot-fig10-case13-20261229/README.md). Each language covers 243 starts and 108,000 rates. | One of 54 means per language falls within the reading allowance. The [instantaneous-CSI experiments](replay/strict/validation/hotspot-instantaneous-20261229/README.md) have separate settings. |
+| [Movable antennas](replay/strict/validation/two-timescale-ma-20261229/README.md) | Figures 3–20. [Figures 19 and 20](replay/strict/validation/two-timescale-ma-20261229/sets/README.md) cover 2,600 grid and channel configurations per method. | The two languages can select different positions in statistical near ties. [Fixed draws](replay/strict/validation/two-timescale-ma-20261229/finite/README.md) can also distinguish antenna order. |
+| [MIS communications](replay/strict/validation/mis-communications-20261229/README.md) | 75,452 start summaries and 17,033 ordered two-user placement pairs. | All four MIS patterns differ from Figure 8. Some Figure 11 runs are incomplete. |
+| [MIS sensing](replay/strict/validation/mis-sensing-fig3-20261229/README.md) | 6,000 starts per language, [closed forms and power bounds](replay/strict/validation/mis-sensing-closed-20261229/README.md). | The single-PRI interpretation is provisional. Figure 4 checks scheduling at the initial phases. Phase optimization remains open. |
+| [Rotatable ISAC](replay/strict/validation/rotatable-isac-20261229/README.md) | 664 reference coordinates and 2,000 fixed-BS direct-link results per language. | Both solvers meet the inner and outer tests on 1,886 cases. The remaining runs retain their iteration limits. |
+| [Cooperative satellites](replay/strict/validation/cooperative-figures-20261229/README.md) | 1,128 values per language recomputed from user outcomes. Figures 4 and 5 use six users. | Figure 13 records published timing. Hardware-specific measurements remain separate. |
+
+## Run a local check
+
+Open `replay/coverage/explore.html` from the local checkout to search the findings and compare Python with MATLAB side by side. On GitHub, use the [same records in table form](replay/coverage/README.md).
+
+Use Python 3.12 from the root of a checkout. After installing the dependencies, the following checks run offline.
 
 ```sh
 python -m pip install -r replay/requirements.txt
+python -B replay/coverage/inventory.py --paper hotspot-satcom --figure 10
 python -B replay/verify.py
 ```
 
 A successful replay checks the released data, constants and calculations. Full optimizer runs require the package-specific inputs and dependencies. Use [the numerical replay guide](replay/README.md) for the latest evidence. The legacy previews are opt-in only.
+
+Use `python -B replay/verify.py --files-only` to check file integrity with the standard library, or add `--paper two-timescale-ma` to the full verification command to focus the numerical checks. MATLAB examples require a separate licensed installation.
+
+## 中文进展
+
+[逐图核验表](replay/coverage/README.md)列出每幅图、每张表在两种语言中的已核数量、退出原因和缺项。[复核指南](replay/README.md)提供命令、输入和误差。六篇论文都保留了与原图不符的结果。部分原始信道、仿真设置和实测数据无法获得，当前没有一篇标为全面严格通过。
+
+<details>
+<summary>展开六篇论文的计算范围与主要偏差</summary>
+
+[热点卫星六用户 20 dB](replay/strict/validation/hotspot-instantaneous-20261229/README.md) 已各算 1,000 组，原始步数上限内 Python 通过 981 组，MATLAB 通过 985 组。重建信道下图 4b 的六用户点及图 9 共 40 个读数超出计算上界。[图 4、8](replay/strict/validation/hotspot-instantaneous-20261229/axes/README.md) 另有 518 组信道保障受保护用户就超出功率预算。图 9 的首档已补齐 Python 的 1,000 个样本，图 10 的十八个场景均已独立计算。可移动天线图 5、6 各 900 组，图 7、8、11 合计 3,400 组，图 9、10 各 1,800 组，图 12 另有 1,200 组。图 11 与论文最大相差 7.042 bit/s/Hz。图 12 最大相差 4.882 bit/s/Hz。[图 13–16](replay/strict/validation/two-timescale-ma-20261229/models/README.md) 每种语言各核过 474,290,000 个样本速率。[图 17、18](replay/strict/validation/two-timescale-ma-20261229/models/POSITIONS.md) 各核对 2,040 万个样本速率。[图 19、20](replay/strict/validation/two-timescale-ma-20261229/sets/README.md) 每种语言各核 2,600 组统计排序，另附 3 × 3 网格上两组完整的有序排列对照。MIS 通信图 7、8 两种语言的起点记录已核齐，图 8 的四条 MIS 曲线均有偏差。[通信预印本](replay/strict/validation/mis-communications-20261229/preprint/README.md)中，按文中行列坐标，图 9、10 共 19 个读数超出计算上界。MIS 感知已逐起点核算，[预印本](replay/strict/validation/mis-sensing-closed-20261229/preprint/README.md) 另核了 108 个闭式读数。在单 PRI 和共享相位假设下，212 个 SINR 读数中有 145 个超过[位置约束上界](replay/strict/validation/mis-sensing-closed-20261229/pairs/README.md)。多星协作已比对期刊图 2–12，ISAC 已重算关键失败点并核对[图 2 至 17 的读数](replay/strict/validation/rotatable-isac-20261229/curves/README.md)。固定基站且关闭反射时，两种语言的 [2,000 组计算](replay/strict/validation/rotatable-isac-20261229/fixed/README.md)各有 1,886 组满足内外层停止条件。六篇论文尚未全部通过严格复现。旧参数、失败和推测分开记录，`papers/` 中的缩减预览不计入严格结果。
+
+</details>
+
+## Numerical findings
+
+<details>
+<summary>Hotspot</summary>
+
+[Six users at 20 dB](replay/strict/validation/hotspot-instantaneous-20261229/README.md) now have 1,000 instantaneous-CSI solutions per language, including 19 Python and 15 MATLAB phase runs that reached the original limit. [Figures 4 and 8](replay/strict/validation/hotspot-instantaneous-20261229/axes/README.md) include 518 reconstructed draws whose protected users alone need more than 100 W. In 22 settings without these failures, 78 of 110 readings exceed calculated upper bounds. The [rate bounds](replay/strict/validation/hotspot-instantaneous-20261229/BOUNDS.md) fall below the five Figure 4b readings at six users and all 35 Figure 9 readings for this particular reconstruction. [Figure 9](replay/strict/validation/hotspot-fig9-20261229/README.md) has 1,000 Python samples at 4,000 elements and 279 at 8,000. The four original interruptions and their continuations are documented separately. MATLAB rechecks 7,650 saved rate sums. All 18 journal Figure 10 cases have independent Python and MATLAB solutions at 0 dB terrestrial Rician factor and +3 dB protected-user SINR. The checks cover 486 starts, 108,000 rates and 383 solver precision warnings. One of 54 sample means per language falls within the journal reading allowance. The largest mean discrepancy between languages is 0.001814 bit/s/Hz.
+
+</details>
+
+<details>
+<summary>Movable antennas</summary>
+
+[User and antenna position errors](replay/strict/validation/two-timescale-ma-20261229/models/POSITIONS.md) each cover 204 means and 20.4 million sample rates per language. Their largest differences from the paper are 8.092535 and 7.934270 bit/s/Hz. Both include geometry 41, where nearby MRT designs give measurable sample differences. The [eight-antenna](replay/strict/validation/two-timescale-ma-20261229/models/pair14/README.md) and [six-antenna](replay/strict/validation/two-timescale-ma-20261229/models/pair16/README.md) scattering comparisons cover 474,290,000 rates in each language. The same-state means agree to within 1.2 × 10⁻¹². At three separately optimized ZF terminals, individual draws differ by more than 10⁻⁶. [Figures 9, 10 and 12](replay/strict/validation/two-timescale-ma-20261229/AREA.md) cover 4,800 paired geometries. Their largest plot discrepancies are 4.480447, 2.708725 and 4.881944 bit/s/Hz. At the largest Figure 12 sample discrepancy, both implementations and a separate scalar check stopped after 601 sweeps. [Figures 19 and 20](replay/strict/validation/two-timescale-ma-20261229/sets/README.md) include 2,600 statistical searches per scheme in each language. On one grid and geometry for each array, the [fixed-draw comparison](replay/strict/validation/two-timescale-ma-20261229/finite/README.md) ranks 3,024 and 60,480 ordered placements. Figures 7, 8 and 11 cover 3,400 pairs of geometries. Of the 34 million stored rates, 21.47 million have new independent numerical checks. The largest plot difference is 7.041817 bit/s/Hz at eight antennas and seven users. Figures 3–6 and the [published reference coordinates for Figures 13–20](replay/strict/validation/two-timescale-ma-20261229/models/README.md) are also available.
+
+</details>
+
+<details>
+<summary>MIS communications</summary>
+
+[Two users and all possible offsets](replay/strict/validation/mis-communications-20261229/preprint/README.md) give a way to check the preprint independently. The two implementations agree on 17,033 ordered pairs. With the stated axes, 8 allocation readings and 11 user-count readings exceed power bounds. Check 75,452 start summaries, all 758 configurations and 16,606 same-state field values. Figures 7 and 8 have complete optimization records in both languages. At the Figure 8 extended cap the projected criterion passes, while all four MIS patterns miss the source curves. The 4,000-step failures and the partial Figure 11 index are separate.
+
+</details>
+
+<details>
+<summary>MIS sensing</summary>
+
+[Figure 4 at the initial phases](replay/strict/validation/mis-sensing-closed-20261229/pslr/README.md) includes all 6,000 starts, 25 placements, 14 smoothing levels and 70 derivative checks. The phase optimization remains open. The [first preprint](replay/strict/validation/mis-sensing-closed-20261229/preprint/README.md) has 229 curve coordinates and a different target-count sweep. At equal layer sizes, two readings exceed the four-target interference limit even with no noise. With [one position for each direction](replay/strict/validation/mis-sensing-closed-20261229/pairs/README.md), 145 of 212 readings exceed the conditional limit. [Recompute 27 angular maps and 90 closed forms](replay/strict/validation/mis-sensing-closed-20261229/README.md). Two equal-size settings are singular. With [separate RIS phases per target](replay/strict/validation/mis-sensing-closed-20261229/ris/README.md), all 18 RIS readings exceed the corresponding limits by at least 18.21 dB. All 24 Figure 15 readings exceed the coherent bound by 11.54–19.91 dB under the provisional single-PRI, inverse-watt convention. Recheck 12,000 saved residual sets and account for all 749 Python and 720 MATLAB nonpasses. Inspect the selected trajectories over 30 outer steps, including the inner cap of the MATLAB selection. The field comparisons cover 1,182,636 entries.
+
+</details>
+
+<details>
+<summary>Satellite parameters</summary>
+
+[Trace 36 source rows and 39 numeric bindings](replay/tables/README.md) across the chapter and journal versions. Both implementations reject 15 deliberate parameter changes each.
+
+</details>
+
+<details>
+<summary>Cooperative satellites</summary>
+
+Recompute 1,128 positions per language from per-user data and compare with the journal plots. Six users are confirmed for Figures 4 and 5. The extra comparison on Figures 11 and 12 tests this assumption separately. Figure 13 lists the published timing data.
+
+</details>
+
+<details>
+<summary>Rotatable ISAC</summary>
+
+[When the surface is initially blocked](replay/strict/validation/rotatable-isac-20261229/gates/README.md), 1,127 existing fixed-BS designs also determine 2,254 reflecting-surface outcomes. All 70 comparable Python returns agree to within 1.12 × 10⁻¹⁶. [Figures 2–17](replay/strict/validation/rotatable-isac-20261229/curves/README.md) include 664 readings and markers, with 16 inconsistencies among the 66 utility checks on rotation widths. With the whole reflected path disabled, 18 out of 21 fixed-BS no-RIS sensing readings fall below the conditional NMSE bound. [All 2,000 direct cases per language](replay/strict/validation/rotatable-isac-20261229/fixed/README.md) have terminal states. Each solver passes all stopping tests on 1,886 cases, yet none of 63 displayed means matches. Inspect 27 available endpoints, the 2,005 cold-start outer steps in case 045 and 95 high-precision line-search checks. Failures and missing states remain visible.
+
+</details>
 
 ## Earlier audits and scope
 

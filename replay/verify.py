@@ -53,6 +53,8 @@ CHECKS = {
         MA / 'models' / 'gap_example.py', MA / 'models' / 'test_models.py', MA / 'models' / 'differences.py',
         MA / 'models' / 'test_users.py', MA / 'models' / 'test_stress.py',
         MA / 'lattice' / 'test_lattice.py', MA / 'lattice' / 'chart.py',
+        MA / 'six-antenna' / 'test_six.py', MA / 'sets' / 'test_sets.py',
+        MA / 'finite' / 'test_order.py', MA / 'sets' / 'symmetries.py',
     ],
     'mis-communications': [
         COMM / 'test_communications.py', COMM / 'charts.py', COMM / 'preprint' / 'test_panels.py',

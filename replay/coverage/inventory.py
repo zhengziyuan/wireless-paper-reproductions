@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from ledger import Evidence
+from explorer import render_view
 from scope import HERE, PAPERS, need
 
 ROOT = HERE.parent
@@ -33,7 +34,7 @@ def as_csv(rows):
 def explain():
     return """# Evidence by paper and language
 
-[All 154 records in CSV](ledger.csv) · [JSON](ledger.json) · [Figure and table identities](sources.json) · [ISAC budget](isac-plan.json) · [Verification](../README.md)
+[Offline figure explorer](explore.html) · [All 154 records in CSV](ledger.csv) · [JSON](ledger.json) · [Figure and table identities](sources.json) · [ISAC budget](isac-plan.json) · [Verification](../README.md)
 
 **六篇论文共 75 张数值图和 2 张参数表，分别列出 Python 与 MATLAB 的证据。** 分母是本行工作量。分子是已有记录数，含失败和警告。问号表示公开证据不足以计数。读图坐标、同状态代入和重新求解分别标明。即使分子与分母相同，也要看停止条件和原图误差。共用实验的多张图不能相加。
 
@@ -42,6 +43,8 @@ A row describes the named population. Counts include failures. A question mark m
 The original catalogue has 150 language entries. Journal Figures 12 and 13 of the cooperative-satellite paper add four entries. Twelve additional illustrations and experimental figures are listed individually in the source index, including the unrecovered hardware measurements. The hardware data cannot be replaced by a numerical model.
 
 The tables show the reported population, stopping evidence and comparison to the original. Read two different labels in Python / MATLAB order. A difference can be an unmet test, a numerical mismatch or an unconfirmed requirement in retained data. The CSV and JSON records additionally cover the model, numerical tests, physical feasibility and cross-language checks. Each record states the remaining work.
+
+Open `replay/coverage/explore.html` in a local checkout to search by paper, figure, finding or test. The self-contained page compares both languages side by side. Its evidence links use the local checkout. No server is needed.
 
 Run from the repository root.
 
@@ -83,7 +86,8 @@ def render(rows):
 
 def products(rows):
     return {'ledger.json':json.dumps(rows, ensure_ascii=False, allow_nan=False, indent=2)+'\n',
-            'ledger.csv':as_csv(rows), 'README.md':render(rows)}
+            'ledger.csv':as_csv(rows), 'README.md':render(rows),
+            'explore.html':render_view(rows, DISPLAY)}
 
 
 def verify(root=ROOT):

@@ -1,6 +1,8 @@
 
 # Figure 19 · Statistical design on a finite grid
 
+This page documents the first set of recovered results. The [complete statistical rankings](../sets/README.md) include these cases, the remaining four-antenna grids and Figure 20. The [ordered comparisons](../finite/README.md) now cover both array sizes in both languages.
+
 [Checks and source differences](summary.json) · [Why the bounds work](INTEGER.md) · [Ordered sample control](ordered.json) · [Reference axes](../models/README.md) · [Coverage](../../../../coverage/README.md)
 
 **原文的搜索目标未能还原。** 这里先按统计公式排名，选定阵列后用固定的 1,000 个样本评价。Python 的 D = 3–9 共 700 组已核验，MATLAB 在 D = 3、4 各 100 组，D = 5 仅有前 8 组。每组都能复算所有可行四点集的排序。另用已有的 D = 3 第 0 组实验核对全部 3,024 种有序排列，证实按统计目标选出的阵列与按固定样本均值选出的阵列有差异。

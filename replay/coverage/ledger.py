@@ -480,19 +480,47 @@ class Evidence:
         files = [('coverage','sources.json')]
         if (self.root/location('ma', 'models/vectors.json')).is_file():
             files.insert(0,('ma','models/vectors.json'))
-        if n == 19:
-            grid = self.read('ma','lattice/summary')
-            stats = grid[l]
-            need(grid['full_target_per_language'] == count and not grid['paper_pass'], 'N4 statistical ranking')
-            need(grid['paired']['MRT']['different_sets'] == grid['paired']['ZF']['different_sets'] == 41,
-                 'N4 model choices')
-            need(stats['geometries'] == (700 if l == 'python' else 208) and stats['maximum_sample_error'] < 1e-8,
-                 'grid controls')
-            return ('statistical ranking','geometries',stats['geometries'],count,'CPPPDD',
-                    f"{stats['full_settings']} complete D settings. On 208 shared geometries each method selects "
-                    "different sets 41 times. Ordered sample control only at D = 3, geometry 0 in Python.",
-                    'Complete the missing grids. The original selection target is unknown. Separate statistical and fixed-sample optima.',
-                    [('ma','lattice/summary.json'),('ma','lattice/README.md'),('ma','lattice/ordered.json')]+files)
+        if n in (19,20):
+            folder = f'sets/fig{n}'
+            grid = self.read('ma',folder+'/summary')
+            antennas = 4 if n == 19 else 6
+            control = f'finite/summary-{antennas}'
+            bank = self.read('ma',control)['comparison']
+            axes = list(range(3,19 if n == 19 else 13))
+            modes = ('MRT','ZF')
+            need(grid['N'] == bank['N'] == antennas and grid['axes'] == axes and
+                 grid['geometries'] == count == len(axes)*100 and grid['draws_per_lane'] == count*2000
+                 and grid['covered_per_mode'] == 100*sum(grid['feasible']), 'grid coverage')
+            need(bank['geometry'] == 0 and bank['grid'] == 3 and bank['maximum_mean_gap'] < 1e-8 and
+                 bank['permutations'] == (3024 if n == 19 else 60480)
+                 and bank['draws'] == bank['permutations']*2000, 'ordered sample comparison')
+            kinds = self.read('ma','sets/symmetries')[str(antennas)]
+            if n == 20:
+                six = self.read('ma','six-antenna/summary')
+                need(six['continuous_samples_per_lane'] == 2*100*1000 and
+                     six[l]['movement'] == grid['continuous'][l], 'six-antenna continuous benchmark')
+                files.append(('ma','six-antenna/summary.json'))
+            choices = []
+            for m in modes:
+                both = grid['comparison'][m]
+                row = grid[l][m]
+                agree = sum(both['matches'])
+                need(sum(kinds[m]['counts'].values()) == count and kinds[m]['counts']['same'] == agree,
+                     'grid symmetry classification')
+                need(len(row['points']) == len(both['matches']) == len(axes) and
+                     0 < agree < count and 0 <= both['max_aligned_gap'] < 1e-8 and
+                     0 <= both['max_statistical_cost'] < 1e-8 and 0 <= row['maximum_sample_error'] < 1e-8
+                     and (n == 20 or grid['continuous'][l][m]['geometries'] == 100) and
+                     row['maximum_plot_gap'] > .1, 'grid comparison')
+                choices.append(f"{m} {agree}/{count} sets agree, largest grid discrepancy "
+                               f"{row['maximum_plot_gap']:.6f} bit/s/Hz")
+            return ('statistical ranking','geometries',count,count,'CKKKDD',
+                    '. '.join(choices) + f". At D = 3, geometry 0, {bank['permutations']:,} "
+                    "ordered placements are also ranked by their mean on the same 1,000 realized draws.",
+                    'Identify the original selection objective, tie policy and input bank. Only one grid and geometry '
+                    'have a complete ordered sample comparison.',
+                    [('ma',folder+'/summary.json'),('ma','sets/README.md'),('ma','sets/PROOF.md'),
+                     ('ma',control+'.json'),('ma','finite/README.md'),('ma','sets/symmetries.json')]+files)
         if n <= 16:
             base = n + n % 2
             folder = f'models/pair{base}'
@@ -568,8 +596,6 @@ class Evidence:
             return (kind, 'geometries', count, count, gates,
                     note + f'{draws:,} rates including shared zero. Largest reference difference {peak:.6f} bit/s/Hz.',
                     todo, [('ma','models/'+name+'.json'), ('ma','models/POSITIONS.md')]+files)
-        else:
-            item = 'Separate the statistical ordering from the fixed-ensemble search with all grid sizes.'
         return ('source record', 'geometries', None, count, 'CUUUUU',
                 'The full numerical population is unverified here.', item, files)
 

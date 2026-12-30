@@ -1,12 +1,14 @@
 # Numerical replay · 数值复核
 
-[图表逐项进度 · 75 figures and 2 tables](coverage/README.md) · [Python and MATLAB status CSV](coverage/ledger.csv) · [Machine-readable records](coverage/ledger.json)
+[图表逐项进度 · 75 figures and 2 tables](coverage/README.md) · [Offline explorer](coverage/explore.html) · [Python and MATLAB status CSV](coverage/ledger.csv) · [Machine-readable records](coverage/ledger.json)
 
 The checks below work offline with this directory and its listed dependencies. Fresh optimizer runs may also use the original implementations at the root of this repository. Each reported check has a stated numerical population and scope.
 
-**当前可复算**　热点卫星的瞬时信道实验给出逐信道速率上界。在重建的信道样本上，图 4b 六用户的 5 个读数和图 9 的 35 个读数均超出上界。图 9 首档已补齐 Python 的 1,000 个样本，第二档保留 279 个。图 10 的 18 个场景已全部独立求解。每种语言 243 个起点，合计 108,000 个速率。每种语言只有 10 dB、U＝2 的无 RIS 均值在读图容差内。可移动天线图 5、6 各 900 组已有核验依据，图 7、8、11 的 3,400 组全部核对，图 9、10、12 的 4,800 组已双语言核验。图 12 中有一组的 687 个 ZF 样本差异超过 10⁻⁶，另附标量求解对照。图 13 至 16 每种语言核过 474,290,000 个逐样速率。多星图 2 至 12 的 1,128 个坐标均从两种语言的逐用户结果复算。ISAC 核过 95 次线搜索试探和 27 个终态，另核了图 2 至 17 的 664 个读数和标记。关闭反射的固定基站各有 2,000 个终态，1,886 个满足内外层停止条件。MIS 通信已核对 75,452 个起点摘要，并求出两用户的最优相位。MIS 感知保留了两种语言各 6,000 个起点及所有失败分类。另附 90 组闭式解和两处公式奇点。若采用单 PRI 和共享相位，首版预印本有 145 个 SINR 读数超过上界。
+**当前可复算**　热点卫星的瞬时信道实验给出逐信道速率上界。在重建的信道样本上，图 4b 六用户的 5 个读数和图 9 的 35 个读数均超出上界。图 9 首档已补齐 Python 的 1,000 个样本，第二档保留 279 个。图 10 的 18 个场景已全部独立求解。每种语言 243 个起点，合计 108,000 个速率。每种语言只有 10 dB、U＝2 的无 RIS 均值在读图容差内。可移动天线图 5、6 各 900 组已有核验依据，图 7、8、11 的 3,400 组全部核对，图 9、10、12 的 4,800 组已双语言核验。图 12 中有一组的 687 个 ZF 样本差异超过 10⁻⁶，另附标量求解对照。图 13 至 16 每种语言核过 474,290,000 个逐样速率。图 17、18 各有 204 个平均值。图 19、20 的统计排序覆盖 26 档网格，每档各有 100 组几何。3 × 3 网格的第一组几何另做有序穷举。多星图 2 至 12 的 1,128 个坐标均从两种语言的逐用户结果复算。ISAC 核过 95 次线搜索试探和 27 个终态，另核了图 2 至 17 的 664 个读数和标记。关闭反射的固定基站各有 2,000 个终态，1,886 个满足内外层停止条件。MIS 通信已核对 75,452 个起点摘要，并求出两用户的最优相位。MIS 感知保留了两种语言各 6,000 个起点及所有失败分类。另附 90 组闭式解和两处公式奇点。若采用单 PRI 和共享相位，首版预印本有 145 个 SINR 读数超过上界。
 
 ## Quick start
+
+从本地检出目录打开 `replay/coverage/explore.html`，即可逐图筛选证据，同时查看 Python 与 MATLAB 的记录、限制和本地文件。网页离线运行。GitHub 上可直接阅读[同一组数据生成的表格](coverage/README.md)。
 
 Use Python 3.12 from the repository root. These commands run offline after dependencies are installed.
 
@@ -27,7 +29,7 @@ For a single paper use `python -B replay/verify.py --paper hotspot-satcom`. The 
 | [Movable antennas, Figures 13 and 14](strict/validation/two-timescale-ma-20261229/models/pair14/README.md) | Eight antennas, 133,424 accepted states per language and all 266,848,000 sample rates. Independent scalar checks preserve three ZF discrepancies. |
 | [Movable antennas, Figures 15 and 16](strict/validation/two-timescale-ma-20261229/models/pair16/README.md) | Both scattering models on all 103,721 states in each language, 207,442,000 draw-level rates per language and two tick conventions |
 | [Movable antennas, Figures 17 and 18](strict/validation/two-timescale-ma-20261229/models/POSITIONS.md) | Each figure has 204 means and 20,400,000 sample rates per language. Includes the nominal designs, the error sweeps, both paired discrepancies and 10,990 arrays that exceed a mechanical limit |
-| [Movable antennas, Figure 19](strict/validation/two-timescale-ma-20261229/lattice/README.md) | Statistical ranking and independent receiver checks for 700 Python and 208 MATLAB geometries. One ordered control evaluates all 3,024 placements on fixed draws |
+| [Movable antennas, Figures 19 and 20](strict/validation/two-timescale-ma-20261229/sets/README.md) | Each language covers 2,600 grid and geometry combinations for both MRT and ZF. [Two ordered comparisons](strict/validation/two-timescale-ma-20261229/finite/README.md) rank 3,024 and 60,480 placements on fixed draws. |
 | [Movable antennas, Figures 13–20 reference](strict/validation/two-timescale-ma-20261229/models/README.md) | 14,864 vector readings with the original configuration labels. These reference points are separate from the simulation counts |
 | [RIS phase optima for sensing](strict/validation/mis-sensing-closed-20261229/ris/README.md) | Every discrete optimum for the two target grids, 45 continuous controls and all 18 RIS readings in Figure 15. Assumes independent phases per target |
 | [MIS sensing, Figure 4](strict/validation/mis-sensing-closed-20261229/pslr/README.md) | Each language evaluates 6,000 initial phase pairs at 25 placements and 14 smoothing levels. Includes the optimal placement for each fixed pair and separate gradient controls |
