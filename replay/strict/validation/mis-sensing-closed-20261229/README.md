@@ -2,7 +2,7 @@
 
 **图 2 的完整角域已复算。** 两种语言分别运行了 92 组输入，90 组闭式解有定义。图 11 和图 12 的第 3 个配置两层尺寸相等，位移公式分母为零。图 15 的 24 个读图值全部高于当前单位约定下的相干上界。结论取决于单个脉冲重复间隔（PRI）、以瓦计的功率和参考回波增益。没有借助读图值调参。
 
-[First preprint, Figures 2–11](preprint/README.md) · [Settings](settings.json) · [All 189 labels](index.csv) · [Numerical results](verification.json) · [Figure 15 ordinates](figure15.json) · [Optimized designs and stopping tests](../mis-sensing-fig3-20261229/README.md)
+[Independent RIS phase optima](ris/README.md) · [Common placement limits and 145 preprint discrepancies](pairs/README.md) · [First preprint, Figures 2–11](preprint/README.md) · [Settings](settings.json) · [All 189 labels](index.csv) · [Numerical results](verification.json) · [Figure 15 ordinates](figure15.json) · [Optimized designs and stopping tests](../mis-sensing-fig3-20261229/README.md)
 
 ![Figure 2. Nine independently recomputed SINR maps](panel-closed.svg)
 

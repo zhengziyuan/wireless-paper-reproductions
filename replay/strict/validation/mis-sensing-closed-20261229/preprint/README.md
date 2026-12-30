@@ -8,6 +8,8 @@
 
 All other bounds in this chart use one pulse repetition interval (PRI), the reference factor −73.88 dB per watt and the stated transmit powers. The green markers also use information printed in each beam panel. The dark points are different designs with their own normalized gains. They have their own bounds.
 
+[A sharper bound using common positions](../pairs/README.md) adds five discrepancies to the 140 identified below. It uses the same single-PRI reference.
+
 ## A version-specific comparison
 
 The [first public version](https://arxiv.org/abs/2509.15627v1) has eleven figures. The revised catalogue has sixteen. The numbers below come from v1. A matching input is useful for testing the code. It does not transfer a reading from one version to another.

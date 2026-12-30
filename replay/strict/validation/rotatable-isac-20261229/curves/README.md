@@ -2,7 +2,7 @@
 
 **图 14 至 16 有 16 组读数不满足同一效用恒等式。** 旋转范围为 72°、另一阵列范围为 90° 时，图 14 的效用比图 15 的速率减去图 16 的十倍 NMSE 高约 0.090。其他四组图的 120 个对应点都在读图余量内。这项检验只涉及预印本里的坐标，无需假设随机种子。复现还受另一项条件影响。若同时关闭通信和感知反射路径，固定基站的 21 项无 RIS 读数中有 18 项低于重建感知网格能达到的最低误差。若只关闭 RIS 到用户的链路，原下界不再通用。
 
-[Preprint v2, pp. 12–16](https://arxiv.org/pdf/2512.20987v2#page=12) · [Numerical readings](readings.json) · [Panel comparisons](relationships.json) · [Sensing witnesses](witnesses.json) · [MATLAB checks](matlab.json) · [Algorithm diagnostics](../README.md)
+[Preprint v2, pp. 12–16](https://arxiv.org/pdf/2512.20987v2#page=12) · [Numerical readings](readings.json) · [Panel comparisons](relationships.json) · [Sensing witnesses](witnesses.json) · [MATLAB checks](matlab.json) · [Algorithm diagnostics](../README.md) · [All 2,000 direct cases per language](../fixed/README.md)
 
 ## Is the displayed utility consistent with the other two quantities?
 

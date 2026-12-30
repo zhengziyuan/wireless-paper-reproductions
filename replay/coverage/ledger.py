@@ -122,7 +122,11 @@ class Evidence:
         ok = sum(bool(sc['jobs'][i]['defined']) for i in group)
         closed = [('sc', 'verification.json'), ('sc', 'settings.json'), ('sc', 'README.md')]
         edition = self.read('sc','preprint/check')
+        pairs = self.read('sc','pairs/summary')
+        need(sum(t['now'] for t in pairs['panels'].values())==145 and pairs['revised']['coupled']==77,
+             'sensing assignment checks')
         supplement = [('sc','preprint/README.md'),('sc','preprint/check.json')]
+        position_files = [('sc','pairs/README.md'),('sc','pairs/summary.json')]
         need(len(edition['rows']) == 212 and len(edition['lower_envelopes']) == 17, 'v1 coordinates')
         text = ''
         if n in (2,3) or 7 <= n <= 14:
@@ -133,7 +137,10 @@ class Evidence:
                 text = f" Against preprint v1, {z['sinr_matches']} of 9 SINR labels match and the maximum gap is {z['max_sinr']:.4f} dB."
             else:
                 v1 = edition['summary'][str(n-3)]
-                text = f" Preprint v1 Fig. {n-3} shares {v1['matched_designs']} settings. Its readings are version-specific."
+                chart = pairs['panels'][str(n-3)]
+                closed += position_files
+                text = (f" Preprint v1 Fig. {n-3} shares {v1['matched_designs']} settings. "
+                        f"{chart['now']} of its {chart['count']} readings exceed the single-PRI limit with common positions.")
                 if n in (11,12):
                     text += ' Its equal-size point exceeds the single-pattern interference bound.'
         if n == 2:
@@ -167,12 +174,21 @@ class Evidence:
                                            'The geometry permits the closed form.') + text,
                     'Complete the optimized baseline and compare the original figure.', closed)
         note = 'The closed-form comparator is available at '+str(ok)+' of '+str(len(group))+' labels.'
+        if n>=15:
+            controls = self.read('sc','ris/summary')
+            target_rows=[v for v in controls['rows'] if v['figure']==n]
+            need(len(target_rows)==18 and controls['fine_error']<1.e-9, 'quantized RIS controls')
+            closed += [('sc','ris/README.md'), ('sc','ris/bounds.csv')]
+            note += ' Independent per-target phase bounds cover 18 RIS labels including finite 1-bit and 2-bit optima.'
         if n == 15:
+            need(min(x['excess']for x in target_rows)>18.21, 'RIS readings')
             note += ' The 24 readouts exceed the conditional coherent bound by 11.54 to 19.91 dB.'
+            note += ' The MIS limit also accounts for common positions. Static RIS limits only apply to a single shared vector.'
             closed.insert(0, ('sc','figure15.json'))
+            closed += position_files
         return ('conditional calculation', 'optimized configurations', None, len(group),
                 'CPPUKC' if n == 15 else 'CPPUKU', note+text,
-                ('Confirm noise and echo conventions and run the quantized RIS baselines.' if n >= 15 else
+                ('Confirm normalization and check the original RALM starts and their direct quantization.' if n >= 15 else
                  'Verify all optimization starts and their individual stopping records.'), closed)
 
 
@@ -210,19 +226,39 @@ class Evidence:
                 flag = 'D'
                 if n == 10:
                     note += ' The 7-antenna fixed BS with rotating RIS is also below a bank-specific lower bound.'
-        if n not in (3,5,7):
+        if n==17:
             return ('chart and physical bounds', 'scheme-channel solutions', None, total, 'CPPUP'+flag, note,
-                    'Bind the intended sensing sectors and reflected paths. Check every original solve before averaging.', refs)
-        states = self.read('is','diagnostics')['endpoints']
-        need(len(states) == 30 and sum(not r['returned'] for r in states) == 3, 'ISAC missing vectors')
-        states = [r for r in states if r['returned']]
-        own = [r for r in states if r['lane'] == l]
-        passes = sum(r['stored_full_stop'] is True for r in own)
-        need(len(states) == 27 and len(own) == (21 if l == 'python' else 6), 'ISAC state count')
-        return ('selected states', 'scheme-channel solutions', len(own), total, 'CPPDP'+flag,
-                f'{passes} of the {len(own)} inspected designs have a stored full stop. Earlier checks overlap this set. '+note,
-                'Resolve unavailable vectors, SINR violations and the missing block histories before computing the mean.',
-                [('is','diagnostics.json'),('is','matlab-check.json'),('is','README.md')]+refs)
+                    'Check the weight scans under the same sectors and reflected paths.', refs)
+        fx = self.read('is','fixed/summary')
+        refs += [('is','fixed/README.md'),('is','fixed/comparisons.csv'),('is','fixed/summary.json')]
+        scores = [t for t in fx['scores'] if t['figure']==n]
+        need(len(scores)==(1 if n>=14 else 5) and total in (3000,33000), 'fixed series coverage')
+        passed=sum(t[l]['full'] for t in scores)
+        matches=sum(t[l]['within'] for t in scores)
+        note+=f' Fixed BS without reflection has {passed} full stops in {100*len(scores)} returns and {matches} of {len(scores)} means match.'
+        if n>=14:
+            return ('bounds and repeated setting', 'scheme-channel solutions', None, total, 'CPPDPD',
+                    note+' The 0 degree entry reuses 30 dBm channels from the b=2 sweep.',
+                    'Run the nonzero rotation widths. Keep the extra BS/no RIS label separate from the five original sweep axes.', refs)
+        observed={(i,6)for i in range(500)}
+        if n in (3,5,7):
+            states = self.read('is','diagnostics')['endpoints']
+            need(len(states)==30 and sum(not r['returned']for r in states)==3,'unavailable states')
+            if l=='python':
+                earlier=self.read('is','earlier/summary')
+                saved={(t['index'],i) for start in range(0,60,3)
+                       for t in self.read('is',f'earlier/prefix-{start:02d}')
+                       for i,v in enumerate(t['schemes'],1)if v['returned']}
+                need(len(saved)==earlier['available_states']==285,'earlier records')
+                observed.update(saved)
+                refs.append(('is','earlier/summary.json'))
+            observed.update((int(t['case']),t['ordinal'])for t in states if t['returned']and t['lane']==l)
+            need(len(observed)==(737 if l=='python'else 505),'de-duplicate states')
+            note+=f' Also includes {len(observed)-500} unique returns in the other five schemes, including retained discrepancies.'
+            refs+=[('is','diagnostics.json'),('is','matlab-check.json'),('is','README.md')]
+        return ('returned states', 'scheme-channel solutions', len(observed), total,
+                'CPPDP'+('D' if matches<len(scores) else flag), note,
+                'Resolve reflected paths and sectors. Verify the five remaining schemes including failed and unavailable states.', refs)
 
     def table(self, p, l):
         records = [r for r in self.read('tables','parameters')['source_rows'] if r['paper'] == p]

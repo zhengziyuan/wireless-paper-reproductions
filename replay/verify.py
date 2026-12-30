@@ -34,6 +34,8 @@ CHECKS = {
         SENSING / 'profiles.py', SENSING / 'test_sensing.py',
         CLOSED / 'test_closed.py', CLOSED / 'panels.py',
         CLOSED / 'preprint/test_v1.py', CLOSED / 'preprint/show_readings.py',
+        CLOSED / 'pairs/test_pairs.py', CLOSED / 'pairs/placements.py',
+        CLOSED / 'ris/test_ris.py',
     ],
     'cooperative-satcom': [
         ROOT / 'tables' / 'satellite.py', COOPERATIVE / 'identities.py', COOPERATIVE / 'compare.py',
@@ -41,7 +43,7 @@ CHECKS = {
     ],
     'rotatable-isac': [
         ISAC / 'fields.py', ISAC / 'stops.py', ISAC / 'test_isac.py',
-        ISAC / 'curves' / 'test_panels.py',
+        ISAC / 'curves' / 'test_panels.py', ISAC / 'fixed' / 'test_controls.py',
     ],
     'two-timescale-ma': [
         MA / 'test_ma.py', MA / 'charts.py', MA / 'test_regimes.py', MA / 'regime_charts.py',
