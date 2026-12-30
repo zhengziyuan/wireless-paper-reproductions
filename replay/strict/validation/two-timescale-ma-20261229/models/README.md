@@ -1,6 +1,6 @@
 # Scattering, position errors and grid comparisons
 
-[Figures 13 and 14 · Eight antennas](pair14/README.md) · [Figures 15 and 16 · Six antennas](pair16/README.md) · [Scattering model and replay](SCATTERING.md) · [Figure 19 · Four-antenna grid search](../lattice/README.md)
+[Figures 13 and 14 · Eight antennas](pair14/README.md) · [Figures 15 and 16 · Six antennas](pair16/README.md) · [Scattering model and replay](SCATTERING.md) · [Figures 17 and 18 · Location errors](POSITIONS.md) · [Figure 19 · Four-antenna grid search](../lattice/README.md)
 
 ## Reference axes for Figures 13–20
 

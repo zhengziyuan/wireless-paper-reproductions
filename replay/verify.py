@@ -36,6 +36,7 @@ CHECKS = {
         CLOSED / 'preprint/test_v1.py', CLOSED / 'preprint/show_readings.py',
         CLOSED / 'pairs/test_pairs.py', CLOSED / 'pairs/placements.py',
         CLOSED / 'ris/test_ris.py',
+        CLOSED / 'pslr/test_sidelobes.py', CLOSED / 'pslr/plot_schedule.py',
     ],
     'cooperative-satcom': [
         ROOT / 'tables' / 'satellite.py', COOPERATIVE / 'identities.py', COOPERATIVE / 'compare.py',
@@ -44,11 +45,13 @@ CHECKS = {
     'rotatable-isac': [
         ISAC / 'fields.py', ISAC / 'stops.py', ISAC / 'test_isac.py',
         ISAC / 'curves' / 'test_panels.py', ISAC / 'fixed' / 'test_controls.py',
+        ISAC / 'gates' / 'test_gates.py',
     ],
     'two-timescale-ma': [
         MA / 'test_ma.py', MA / 'charts.py', MA / 'test_regimes.py', MA / 'regime_charts.py',
         MA / 'test_area.py', MA / 'area_charts.py', MA / 'models' / 'test_reference.py',
         MA / 'models' / 'gap_example.py', MA / 'models' / 'test_models.py', MA / 'models' / 'differences.py',
+        MA / 'models' / 'test_users.py', MA / 'models' / 'test_stress.py',
         MA / 'lattice' / 'test_lattice.py', MA / 'lattice' / 'chart.py',
     ],
     'mis-communications': [

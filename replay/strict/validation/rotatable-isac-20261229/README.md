@@ -6,6 +6,8 @@
 
 **复核结论**　图 3、5、7 对应的 b = 2 功率扫描中，新复核了 014、045、145、159 的 27 个可用终态。014 和 045 的 95 次线搜索试探全部用 80 位和 100 位十进制精度复算。045 原来的 80 次拒绝中有 69 次满足原 Armijo 判据，但沿原剩余预算继续的历史记录仍未收敛。先前的 60 个输入另列，共 285 个返回状态和 75 个缺失状态。数据集有交集，不可相加成新样本数。
 
+**[Blocked paths and equivalent settings](gates/README.md).** An initially blocked two-path bridge keeps the phases and free RIS angles stationary when the BS is fixed. The earlier direct solutions therefore also determine 2,254 reflecting-surface slots across the power, aperture and user sweeps. The same reasoning applies to repeated settings in the rotation and weight scans.
+
 ## Three questions with different answers
 
 1. **Can the fixed physical states be checked?** Yes. [The Python implementation](fields.py) rotates path directions into each array frame. [The MATLAB check](check_isac.m) uses elemental rotations and separate user, bridge and sensing sums. Both exclude each user's desired stream before adding interference. The 27 available states were checked for power, phase modulus, angular limits, both SINRs, 66 pattern entries, rate, amplitude, NMSE and utility. The largest scaled difference across stored and recomputed fields was below 1.7 × 10⁻¹² using the scale `max(1, |stored|)`.

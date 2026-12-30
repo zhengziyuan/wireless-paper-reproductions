@@ -8,7 +8,9 @@
 
 [图 19](lattice/README.md) 已逐项核验 Python 700 组、MATLAB 208 组的统计目标排序和最终 1,000 个样本。在共同的 208 组中，MRT 与 ZF 各有 41 组选择了不同阵列。另附一组全 3,024 个有序排列的固定样本对照。
 
-[Paper](https://arxiv.org/abs/2410.05912) · [Convergence data](trajectories.json) · [Power comparisons](power-rows.json) · [New checks on Figure 5](fig05/checks.json) · [Figures 7, 8 and 11](#rician-factor-and-number-of-users) · [Motion region](AREA.md) · [Figures 13–20 reference coordinates](models/README.md) · [Figure 19 grid search](lattice/README.md) · [Run the original-size example](#one-geometry)
+[Paper](https://arxiv.org/abs/2410.05912) · [Convergence data](trajectories.json) · [Power comparisons](power-rows.json) · [New checks on Figure 5](fig05/checks.json) · [Figures 7, 8 and 11](#rician-factor-and-number-of-users) · [Motion region](AREA.md) · [Figures 13–20 reference coordinates](models/README.md) · [Position errors](models/POSITIONS.md) · [Figure 19 grid search](lattice/README.md) · [Run the original-size example](#one-geometry)
+
+[图 17、18 的完整位置误差扫描](models/POSITIONS.md) 每种语言、每幅图各有 204 个均值。图 17 在估计位置设计并在真实信道上评分。图 18 保留施加偏移后越界或间距不足的 10,990 组阵列。两图都没有通过原文对照。
 
 [Figures 13–20 in the preprint](models/README.md) have separate numerical readings. The error sweeps contain 51 abscissas per line. The two grid-search plots end at 18 and 12, respectively.
 

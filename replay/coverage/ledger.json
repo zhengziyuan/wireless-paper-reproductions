@@ -386,7 +386,7 @@
     "number": 4,
     "title": "Peak-to-sidelobe pattern",
     "language": "python",
-    "evidence_type": "objective check",
+    "evidence_type": "fixed-phase schedules",
     "unit": "optimized patterns",
     "observed": null,
     "target": 9,
@@ -396,12 +396,14 @@
     "stopping": "unverified",
     "cross_language": "checked",
     "reference": "unverified",
-    "finding": "The 60 by 60 grid evaluates the closed-form design.",
-    "remaining": "Evaluate all PSLR optimization starts with their exclusion region and regularization.",
+    "finding": "All 6,000 initial phase pairs, 25 positions and 14 smoothing levels. 70 gradient controls. Placement is optimal for each fixed input.",
+    "remaining": "Run the full phase and scheduling updates with their exclusion region and regularization.",
     "evidence": [
       "strict/validation/mis-sensing-closed-20261229/verification.json",
       "strict/validation/mis-sensing-closed-20261229/settings.json",
-      "strict/validation/mis-sensing-closed-20261229/README.md"
+      "strict/validation/mis-sensing-closed-20261229/README.md",
+      "strict/validation/mis-sensing-closed-20261229/pslr/summary.json",
+      "strict/validation/mis-sensing-closed-20261229/pslr/README.md"
     ]
   },
   {
@@ -411,7 +413,7 @@
     "number": 4,
     "title": "Peak-to-sidelobe pattern",
     "language": "matlab",
-    "evidence_type": "objective check",
+    "evidence_type": "fixed-phase schedules",
     "unit": "optimized patterns",
     "observed": null,
     "target": 9,
@@ -421,12 +423,14 @@
     "stopping": "unverified",
     "cross_language": "checked",
     "reference": "unverified",
-    "finding": "The 60 by 60 grid evaluates the closed-form design.",
-    "remaining": "Evaluate all PSLR optimization starts with their exclusion region and regularization.",
+    "finding": "All 6,000 initial phase pairs, 25 positions and 14 smoothing levels. 70 gradient controls. Placement is optimal for each fixed input.",
+    "remaining": "Run the full phase and scheduling updates with their exclusion region and regularization.",
     "evidence": [
       "strict/validation/mis-sensing-closed-20261229/verification.json",
       "strict/validation/mis-sensing-closed-20261229/settings.json",
-      "strict/validation/mis-sensing-closed-20261229/README.md"
+      "strict/validation/mis-sensing-closed-20261229/README.md",
+      "strict/validation/mis-sensing-closed-20261229/pslr/summary.json",
+      "strict/validation/mis-sensing-closed-20261229/pslr/README.md"
     ]
   },
   {
@@ -1118,9 +1122,9 @@
     "number": 2,
     "title": "Power, utility, b = 0",
     "language": "python",
-    "evidence_type": "returned states",
+    "evidence_type": "returned or linked states",
     "unit": "scheme-channel solutions",
-    "observed": 500,
+    "observed": 1060,
     "target": 3000,
     "model": "conditional",
     "numerics": "partial",
@@ -1128,7 +1132,7 @@
     "stopping": "difference",
     "cross_language": "partial",
     "reference": "difference",
-    "finding": "All 30 v2 utility identities hold within chart precision. Fixed BS without reflection has 495 full stops in 500 returns and 0 of 5 means match.",
+    "finding": "All 30 v2 utility identities hold within chart precision. Fixed BS without reflection has 495 full stops in 500 returns and 0 of 5 means match. The blocked paths imply 560 more slots from fixed BS designs. These share earlier beam solves.",
     "remaining": "Resolve reflected paths and sectors. Verify the five remaining schemes including failed and unavailable states.",
     "evidence": [
       "strict/validation/rotatable-isac-20261229/curves/README.md",
@@ -1137,9 +1141,11 @@
       "strict/validation/rotatable-isac-20261229/curves/limits.json",
       "strict/validation/rotatable-isac-20261229/curves/matlab.json",
       "coverage/isac-plan.json",
+      "strict/validation/rotatable-isac-20261229/gates/README.md",
+      "strict/validation/rotatable-isac-20261229/gates/summary.json",
+      "strict/validation/rotatable-isac-20261229/fixed/summary.json",
       "strict/validation/rotatable-isac-20261229/fixed/README.md",
-      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv",
-      "strict/validation/rotatable-isac-20261229/fixed/summary.json"
+      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv"
     ]
   },
   {
@@ -1149,9 +1155,9 @@
     "number": 2,
     "title": "Power, utility, b = 0",
     "language": "matlab",
-    "evidence_type": "returned states",
+    "evidence_type": "returned or linked states",
     "unit": "scheme-channel solutions",
-    "observed": 500,
+    "observed": 1060,
     "target": 3000,
     "model": "conditional",
     "numerics": "partial",
@@ -1159,7 +1165,7 @@
     "stopping": "difference",
     "cross_language": "partial",
     "reference": "difference",
-    "finding": "All 30 v2 utility identities hold within chart precision. Fixed BS without reflection has 495 full stops in 500 returns and 0 of 5 means match.",
+    "finding": "All 30 v2 utility identities hold within chart precision. Fixed BS without reflection has 495 full stops in 500 returns and 0 of 5 means match. The blocked paths imply 560 more slots from fixed BS designs. These share earlier beam solves.",
     "remaining": "Resolve reflected paths and sectors. Verify the five remaining schemes including failed and unavailable states.",
     "evidence": [
       "strict/validation/rotatable-isac-20261229/curves/README.md",
@@ -1168,9 +1174,11 @@
       "strict/validation/rotatable-isac-20261229/curves/limits.json",
       "strict/validation/rotatable-isac-20261229/curves/matlab.json",
       "coverage/isac-plan.json",
+      "strict/validation/rotatable-isac-20261229/gates/README.md",
+      "strict/validation/rotatable-isac-20261229/gates/summary.json",
+      "strict/validation/rotatable-isac-20261229/fixed/summary.json",
       "strict/validation/rotatable-isac-20261229/fixed/README.md",
-      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv",
-      "strict/validation/rotatable-isac-20261229/fixed/summary.json"
+      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv"
     ]
   },
   {
@@ -1180,9 +1188,9 @@
     "number": 3,
     "title": "Power, utility, b = 2",
     "language": "python",
-    "evidence_type": "returned states",
+    "evidence_type": "returned or linked states",
     "unit": "scheme-channel solutions",
-    "observed": 737,
+    "observed": 1227,
     "target": 3000,
     "model": "conditional",
     "numerics": "partial",
@@ -1190,7 +1198,7 @@
     "stopping": "difference",
     "cross_language": "partial",
     "reference": "difference",
-    "finding": "All 30 v2 utility identities hold within chart precision. Fixed BS without reflection has 472 full stops in 500 returns and 0 of 5 means match. Also includes 237 unique returns in the other five schemes, including retained discrepancies.",
+    "finding": "All 30 v2 utility identities hold within chart precision. Fixed BS without reflection has 472 full stops in 500 returns and 0 of 5 means match. Also includes 237 unique returns in the other five schemes, including retained discrepancies. The blocked paths imply 490 more slots from fixed BS designs. These share earlier beam solves.",
     "remaining": "Resolve reflected paths and sectors. Verify the five remaining schemes including failed and unavailable states.",
     "evidence": [
       "strict/validation/rotatable-isac-20261229/curves/README.md",
@@ -1199,9 +1207,11 @@
       "strict/validation/rotatable-isac-20261229/curves/limits.json",
       "strict/validation/rotatable-isac-20261229/curves/matlab.json",
       "coverage/isac-plan.json",
+      "strict/validation/rotatable-isac-20261229/gates/README.md",
+      "strict/validation/rotatable-isac-20261229/gates/summary.json",
+      "strict/validation/rotatable-isac-20261229/fixed/summary.json",
       "strict/validation/rotatable-isac-20261229/fixed/README.md",
       "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv",
-      "strict/validation/rotatable-isac-20261229/fixed/summary.json",
       "strict/validation/rotatable-isac-20261229/earlier/summary.json",
       "strict/validation/rotatable-isac-20261229/diagnostics.json",
       "strict/validation/rotatable-isac-20261229/matlab-check.json",
@@ -1215,9 +1225,9 @@
     "number": 3,
     "title": "Power, utility, b = 2",
     "language": "matlab",
-    "evidence_type": "returned states",
+    "evidence_type": "returned or linked states",
     "unit": "scheme-channel solutions",
-    "observed": 505,
+    "observed": 1065,
     "target": 3000,
     "model": "conditional",
     "numerics": "partial",
@@ -1225,7 +1235,7 @@
     "stopping": "difference",
     "cross_language": "partial",
     "reference": "difference",
-    "finding": "All 30 v2 utility identities hold within chart precision. Fixed BS without reflection has 472 full stops in 500 returns and 0 of 5 means match. Also includes 5 unique returns in the other five schemes, including retained discrepancies.",
+    "finding": "All 30 v2 utility identities hold within chart precision. Fixed BS without reflection has 472 full stops in 500 returns and 0 of 5 means match. Also includes 5 unique returns in the other five schemes, including retained discrepancies. The blocked paths imply 560 more slots from fixed BS designs. These share earlier beam solves.",
     "remaining": "Resolve reflected paths and sectors. Verify the five remaining schemes including failed and unavailable states.",
     "evidence": [
       "strict/validation/rotatable-isac-20261229/curves/README.md",
@@ -1234,9 +1244,11 @@
       "strict/validation/rotatable-isac-20261229/curves/limits.json",
       "strict/validation/rotatable-isac-20261229/curves/matlab.json",
       "coverage/isac-plan.json",
+      "strict/validation/rotatable-isac-20261229/gates/README.md",
+      "strict/validation/rotatable-isac-20261229/gates/summary.json",
+      "strict/validation/rotatable-isac-20261229/fixed/summary.json",
       "strict/validation/rotatable-isac-20261229/fixed/README.md",
       "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv",
-      "strict/validation/rotatable-isac-20261229/fixed/summary.json",
       "strict/validation/rotatable-isac-20261229/diagnostics.json",
       "strict/validation/rotatable-isac-20261229/matlab-check.json",
       "strict/validation/rotatable-isac-20261229/README.md"
@@ -1249,9 +1261,9 @@
     "number": 4,
     "title": "Power, rate, b = 0",
     "language": "python",
-    "evidence_type": "returned states",
+    "evidence_type": "returned or linked states",
     "unit": "scheme-channel solutions",
-    "observed": 500,
+    "observed": 1060,
     "target": 3000,
     "model": "conditional",
     "numerics": "partial",
@@ -1259,7 +1271,7 @@
     "stopping": "difference",
     "cross_language": "partial",
     "reference": "difference",
-    "finding": "All 30 v2 utility identities hold within chart precision. Fixed BS without reflection has 495 full stops in 500 returns and 0 of 5 means match.",
+    "finding": "All 30 v2 utility identities hold within chart precision. Fixed BS without reflection has 495 full stops in 500 returns and 0 of 5 means match. The blocked paths imply 560 more slots from fixed BS designs. These share earlier beam solves.",
     "remaining": "Resolve reflected paths and sectors. Verify the five remaining schemes including failed and unavailable states.",
     "evidence": [
       "strict/validation/rotatable-isac-20261229/curves/README.md",
@@ -1268,9 +1280,11 @@
       "strict/validation/rotatable-isac-20261229/curves/limits.json",
       "strict/validation/rotatable-isac-20261229/curves/matlab.json",
       "coverage/isac-plan.json",
+      "strict/validation/rotatable-isac-20261229/gates/README.md",
+      "strict/validation/rotatable-isac-20261229/gates/summary.json",
+      "strict/validation/rotatable-isac-20261229/fixed/summary.json",
       "strict/validation/rotatable-isac-20261229/fixed/README.md",
-      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv",
-      "strict/validation/rotatable-isac-20261229/fixed/summary.json"
+      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv"
     ]
   },
   {
@@ -1280,9 +1294,9 @@
     "number": 4,
     "title": "Power, rate, b = 0",
     "language": "matlab",
-    "evidence_type": "returned states",
+    "evidence_type": "returned or linked states",
     "unit": "scheme-channel solutions",
-    "observed": 500,
+    "observed": 1060,
     "target": 3000,
     "model": "conditional",
     "numerics": "partial",
@@ -1290,7 +1304,7 @@
     "stopping": "difference",
     "cross_language": "partial",
     "reference": "difference",
-    "finding": "All 30 v2 utility identities hold within chart precision. Fixed BS without reflection has 495 full stops in 500 returns and 0 of 5 means match.",
+    "finding": "All 30 v2 utility identities hold within chart precision. Fixed BS without reflection has 495 full stops in 500 returns and 0 of 5 means match. The blocked paths imply 560 more slots from fixed BS designs. These share earlier beam solves.",
     "remaining": "Resolve reflected paths and sectors. Verify the five remaining schemes including failed and unavailable states.",
     "evidence": [
       "strict/validation/rotatable-isac-20261229/curves/README.md",
@@ -1299,9 +1313,11 @@
       "strict/validation/rotatable-isac-20261229/curves/limits.json",
       "strict/validation/rotatable-isac-20261229/curves/matlab.json",
       "coverage/isac-plan.json",
+      "strict/validation/rotatable-isac-20261229/gates/README.md",
+      "strict/validation/rotatable-isac-20261229/gates/summary.json",
+      "strict/validation/rotatable-isac-20261229/fixed/summary.json",
       "strict/validation/rotatable-isac-20261229/fixed/README.md",
-      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv",
-      "strict/validation/rotatable-isac-20261229/fixed/summary.json"
+      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv"
     ]
   },
   {
@@ -1311,9 +1327,9 @@
     "number": 5,
     "title": "Power, rate, b = 2",
     "language": "python",
-    "evidence_type": "returned states",
+    "evidence_type": "returned or linked states",
     "unit": "scheme-channel solutions",
-    "observed": 737,
+    "observed": 1227,
     "target": 3000,
     "model": "conditional",
     "numerics": "partial",
@@ -1321,7 +1337,7 @@
     "stopping": "difference",
     "cross_language": "partial",
     "reference": "difference",
-    "finding": "All 30 v2 utility identities hold within chart precision. Fixed BS without reflection has 472 full stops in 500 returns and 0 of 5 means match. Also includes 237 unique returns in the other five schemes, including retained discrepancies.",
+    "finding": "All 30 v2 utility identities hold within chart precision. Fixed BS without reflection has 472 full stops in 500 returns and 0 of 5 means match. Also includes 237 unique returns in the other five schemes, including retained discrepancies. The blocked paths imply 490 more slots from fixed BS designs. These share earlier beam solves.",
     "remaining": "Resolve reflected paths and sectors. Verify the five remaining schemes including failed and unavailable states.",
     "evidence": [
       "strict/validation/rotatable-isac-20261229/curves/README.md",
@@ -1330,9 +1346,11 @@
       "strict/validation/rotatable-isac-20261229/curves/limits.json",
       "strict/validation/rotatable-isac-20261229/curves/matlab.json",
       "coverage/isac-plan.json",
+      "strict/validation/rotatable-isac-20261229/gates/README.md",
+      "strict/validation/rotatable-isac-20261229/gates/summary.json",
+      "strict/validation/rotatable-isac-20261229/fixed/summary.json",
       "strict/validation/rotatable-isac-20261229/fixed/README.md",
       "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv",
-      "strict/validation/rotatable-isac-20261229/fixed/summary.json",
       "strict/validation/rotatable-isac-20261229/earlier/summary.json",
       "strict/validation/rotatable-isac-20261229/diagnostics.json",
       "strict/validation/rotatable-isac-20261229/matlab-check.json",
@@ -1346,9 +1364,9 @@
     "number": 5,
     "title": "Power, rate, b = 2",
     "language": "matlab",
-    "evidence_type": "returned states",
+    "evidence_type": "returned or linked states",
     "unit": "scheme-channel solutions",
-    "observed": 505,
+    "observed": 1065,
     "target": 3000,
     "model": "conditional",
     "numerics": "partial",
@@ -1356,7 +1374,7 @@
     "stopping": "difference",
     "cross_language": "partial",
     "reference": "difference",
-    "finding": "All 30 v2 utility identities hold within chart precision. Fixed BS without reflection has 472 full stops in 500 returns and 0 of 5 means match. Also includes 5 unique returns in the other five schemes, including retained discrepancies.",
+    "finding": "All 30 v2 utility identities hold within chart precision. Fixed BS without reflection has 472 full stops in 500 returns and 0 of 5 means match. Also includes 5 unique returns in the other five schemes, including retained discrepancies. The blocked paths imply 560 more slots from fixed BS designs. These share earlier beam solves.",
     "remaining": "Resolve reflected paths and sectors. Verify the five remaining schemes including failed and unavailable states.",
     "evidence": [
       "strict/validation/rotatable-isac-20261229/curves/README.md",
@@ -1365,9 +1383,11 @@
       "strict/validation/rotatable-isac-20261229/curves/limits.json",
       "strict/validation/rotatable-isac-20261229/curves/matlab.json",
       "coverage/isac-plan.json",
+      "strict/validation/rotatable-isac-20261229/gates/README.md",
+      "strict/validation/rotatable-isac-20261229/gates/summary.json",
+      "strict/validation/rotatable-isac-20261229/fixed/summary.json",
       "strict/validation/rotatable-isac-20261229/fixed/README.md",
       "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv",
-      "strict/validation/rotatable-isac-20261229/fixed/summary.json",
       "strict/validation/rotatable-isac-20261229/diagnostics.json",
       "strict/validation/rotatable-isac-20261229/matlab-check.json",
       "strict/validation/rotatable-isac-20261229/README.md"
@@ -1380,9 +1400,9 @@
     "number": 6,
     "title": "Power, NMSE, b = 0",
     "language": "python",
-    "evidence_type": "returned states",
+    "evidence_type": "returned or linked states",
     "unit": "scheme-channel solutions",
-    "observed": 500,
+    "observed": 1060,
     "target": 3000,
     "model": "conditional",
     "numerics": "partial",
@@ -1390,7 +1410,7 @@
     "stopping": "difference",
     "cross_language": "partial",
     "reference": "difference",
-    "finding": "All 30 v2 utility identities hold within chart precision. 5 of five fixed-BS No-RIS readings fall below the reconstructed bridge-off NMSE bound. Fixed BS without reflection has 495 full stops in 500 returns and 0 of 5 means match.",
+    "finding": "All 30 v2 utility identities hold within chart precision. 5 of five fixed-BS No-RIS readings fall below the reconstructed bridge-off NMSE bound. Fixed BS without reflection has 495 full stops in 500 returns and 0 of 5 means match. The blocked paths imply 560 more slots from fixed BS designs. These share earlier beam solves.",
     "remaining": "Resolve reflected paths and sectors. Verify the five remaining schemes including failed and unavailable states.",
     "evidence": [
       "strict/validation/rotatable-isac-20261229/curves/README.md",
@@ -1399,9 +1419,11 @@
       "strict/validation/rotatable-isac-20261229/curves/limits.json",
       "strict/validation/rotatable-isac-20261229/curves/matlab.json",
       "coverage/isac-plan.json",
+      "strict/validation/rotatable-isac-20261229/gates/README.md",
+      "strict/validation/rotatable-isac-20261229/gates/summary.json",
+      "strict/validation/rotatable-isac-20261229/fixed/summary.json",
       "strict/validation/rotatable-isac-20261229/fixed/README.md",
-      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv",
-      "strict/validation/rotatable-isac-20261229/fixed/summary.json"
+      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv"
     ]
   },
   {
@@ -1411,9 +1433,9 @@
     "number": 6,
     "title": "Power, NMSE, b = 0",
     "language": "matlab",
-    "evidence_type": "returned states",
+    "evidence_type": "returned or linked states",
     "unit": "scheme-channel solutions",
-    "observed": 500,
+    "observed": 1060,
     "target": 3000,
     "model": "conditional",
     "numerics": "partial",
@@ -1421,7 +1443,7 @@
     "stopping": "difference",
     "cross_language": "partial",
     "reference": "difference",
-    "finding": "All 30 v2 utility identities hold within chart precision. 5 of five fixed-BS No-RIS readings fall below the reconstructed bridge-off NMSE bound. Fixed BS without reflection has 495 full stops in 500 returns and 0 of 5 means match.",
+    "finding": "All 30 v2 utility identities hold within chart precision. 5 of five fixed-BS No-RIS readings fall below the reconstructed bridge-off NMSE bound. Fixed BS without reflection has 495 full stops in 500 returns and 0 of 5 means match. The blocked paths imply 560 more slots from fixed BS designs. These share earlier beam solves.",
     "remaining": "Resolve reflected paths and sectors. Verify the five remaining schemes including failed and unavailable states.",
     "evidence": [
       "strict/validation/rotatable-isac-20261229/curves/README.md",
@@ -1430,9 +1452,11 @@
       "strict/validation/rotatable-isac-20261229/curves/limits.json",
       "strict/validation/rotatable-isac-20261229/curves/matlab.json",
       "coverage/isac-plan.json",
+      "strict/validation/rotatable-isac-20261229/gates/README.md",
+      "strict/validation/rotatable-isac-20261229/gates/summary.json",
+      "strict/validation/rotatable-isac-20261229/fixed/summary.json",
       "strict/validation/rotatable-isac-20261229/fixed/README.md",
-      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv",
-      "strict/validation/rotatable-isac-20261229/fixed/summary.json"
+      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv"
     ]
   },
   {
@@ -1442,9 +1466,9 @@
     "number": 7,
     "title": "Power, NMSE, b = 2",
     "language": "python",
-    "evidence_type": "returned states",
+    "evidence_type": "returned or linked states",
     "unit": "scheme-channel solutions",
-    "observed": 737,
+    "observed": 1227,
     "target": 3000,
     "model": "conditional",
     "numerics": "partial",
@@ -1452,7 +1476,7 @@
     "stopping": "difference",
     "cross_language": "partial",
     "reference": "difference",
-    "finding": "All 30 v2 utility identities hold within chart precision. 5 of five fixed-BS No-RIS readings fall below the reconstructed bridge-off NMSE bound. Fixed BS without reflection has 472 full stops in 500 returns and 0 of 5 means match. Also includes 237 unique returns in the other five schemes, including retained discrepancies.",
+    "finding": "All 30 v2 utility identities hold within chart precision. 5 of five fixed-BS No-RIS readings fall below the reconstructed bridge-off NMSE bound. Fixed BS without reflection has 472 full stops in 500 returns and 0 of 5 means match. Also includes 237 unique returns in the other five schemes, including retained discrepancies. The blocked paths imply 490 more slots from fixed BS designs. These share earlier beam solves.",
     "remaining": "Resolve reflected paths and sectors. Verify the five remaining schemes including failed and unavailable states.",
     "evidence": [
       "strict/validation/rotatable-isac-20261229/curves/README.md",
@@ -1461,9 +1485,11 @@
       "strict/validation/rotatable-isac-20261229/curves/limits.json",
       "strict/validation/rotatable-isac-20261229/curves/matlab.json",
       "coverage/isac-plan.json",
+      "strict/validation/rotatable-isac-20261229/gates/README.md",
+      "strict/validation/rotatable-isac-20261229/gates/summary.json",
+      "strict/validation/rotatable-isac-20261229/fixed/summary.json",
       "strict/validation/rotatable-isac-20261229/fixed/README.md",
       "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv",
-      "strict/validation/rotatable-isac-20261229/fixed/summary.json",
       "strict/validation/rotatable-isac-20261229/earlier/summary.json",
       "strict/validation/rotatable-isac-20261229/diagnostics.json",
       "strict/validation/rotatable-isac-20261229/matlab-check.json",
@@ -1477,9 +1503,9 @@
     "number": 7,
     "title": "Power, NMSE, b = 2",
     "language": "matlab",
-    "evidence_type": "returned states",
+    "evidence_type": "returned or linked states",
     "unit": "scheme-channel solutions",
-    "observed": 505,
+    "observed": 1065,
     "target": 3000,
     "model": "conditional",
     "numerics": "partial",
@@ -1487,7 +1513,7 @@
     "stopping": "difference",
     "cross_language": "partial",
     "reference": "difference",
-    "finding": "All 30 v2 utility identities hold within chart precision. 5 of five fixed-BS No-RIS readings fall below the reconstructed bridge-off NMSE bound. Fixed BS without reflection has 472 full stops in 500 returns and 0 of 5 means match. Also includes 5 unique returns in the other five schemes, including retained discrepancies.",
+    "finding": "All 30 v2 utility identities hold within chart precision. 5 of five fixed-BS No-RIS readings fall below the reconstructed bridge-off NMSE bound. Fixed BS without reflection has 472 full stops in 500 returns and 0 of 5 means match. Also includes 5 unique returns in the other five schemes, including retained discrepancies. The blocked paths imply 560 more slots from fixed BS designs. These share earlier beam solves.",
     "remaining": "Resolve reflected paths and sectors. Verify the five remaining schemes including failed and unavailable states.",
     "evidence": [
       "strict/validation/rotatable-isac-20261229/curves/README.md",
@@ -1496,9 +1522,11 @@
       "strict/validation/rotatable-isac-20261229/curves/limits.json",
       "strict/validation/rotatable-isac-20261229/curves/matlab.json",
       "coverage/isac-plan.json",
+      "strict/validation/rotatable-isac-20261229/gates/README.md",
+      "strict/validation/rotatable-isac-20261229/gates/summary.json",
+      "strict/validation/rotatable-isac-20261229/fixed/summary.json",
       "strict/validation/rotatable-isac-20261229/fixed/README.md",
       "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv",
-      "strict/validation/rotatable-isac-20261229/fixed/summary.json",
       "strict/validation/rotatable-isac-20261229/diagnostics.json",
       "strict/validation/rotatable-isac-20261229/matlab-check.json",
       "strict/validation/rotatable-isac-20261229/README.md"
@@ -1511,9 +1539,9 @@
     "number": 8,
     "title": "BS antennas, utility",
     "language": "python",
-    "evidence_type": "returned states",
+    "evidence_type": "returned or linked states",
     "unit": "scheme-channel solutions",
-    "observed": 500,
+    "observed": 1078,
     "target": 3000,
     "model": "conditional",
     "numerics": "partial",
@@ -1521,7 +1549,7 @@
     "stopping": "difference",
     "cross_language": "partial",
     "reference": "difference",
-    "finding": "All 30 v2 utility identities hold within chart precision. Fixed BS without reflection has 479 full stops in 500 returns and 0 of 5 means match.",
+    "finding": "All 30 v2 utility identities hold within chart precision. Fixed BS without reflection has 479 full stops in 500 returns and 0 of 5 means match. The blocked paths imply 578 more slots from fixed BS designs. These share earlier beam solves.",
     "remaining": "Resolve reflected paths and sectors. Verify the five remaining schemes including failed and unavailable states.",
     "evidence": [
       "strict/validation/rotatable-isac-20261229/curves/README.md",
@@ -1530,9 +1558,11 @@
       "strict/validation/rotatable-isac-20261229/curves/limits.json",
       "strict/validation/rotatable-isac-20261229/curves/matlab.json",
       "coverage/isac-plan.json",
+      "strict/validation/rotatable-isac-20261229/gates/README.md",
+      "strict/validation/rotatable-isac-20261229/gates/summary.json",
+      "strict/validation/rotatable-isac-20261229/fixed/summary.json",
       "strict/validation/rotatable-isac-20261229/fixed/README.md",
-      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv",
-      "strict/validation/rotatable-isac-20261229/fixed/summary.json"
+      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv"
     ]
   },
   {
@@ -1542,9 +1572,9 @@
     "number": 8,
     "title": "BS antennas, utility",
     "language": "matlab",
-    "evidence_type": "returned states",
+    "evidence_type": "returned or linked states",
     "unit": "scheme-channel solutions",
-    "observed": 500,
+    "observed": 1078,
     "target": 3000,
     "model": "conditional",
     "numerics": "partial",
@@ -1552,7 +1582,7 @@
     "stopping": "difference",
     "cross_language": "partial",
     "reference": "difference",
-    "finding": "All 30 v2 utility identities hold within chart precision. Fixed BS without reflection has 479 full stops in 500 returns and 0 of 5 means match.",
+    "finding": "All 30 v2 utility identities hold within chart precision. Fixed BS without reflection has 479 full stops in 500 returns and 0 of 5 means match. The blocked paths imply 578 more slots from fixed BS designs. These share earlier beam solves.",
     "remaining": "Resolve reflected paths and sectors. Verify the five remaining schemes including failed and unavailable states.",
     "evidence": [
       "strict/validation/rotatable-isac-20261229/curves/README.md",
@@ -1561,9 +1591,11 @@
       "strict/validation/rotatable-isac-20261229/curves/limits.json",
       "strict/validation/rotatable-isac-20261229/curves/matlab.json",
       "coverage/isac-plan.json",
+      "strict/validation/rotatable-isac-20261229/gates/README.md",
+      "strict/validation/rotatable-isac-20261229/gates/summary.json",
+      "strict/validation/rotatable-isac-20261229/fixed/summary.json",
       "strict/validation/rotatable-isac-20261229/fixed/README.md",
-      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv",
-      "strict/validation/rotatable-isac-20261229/fixed/summary.json"
+      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv"
     ]
   },
   {
@@ -1573,9 +1605,9 @@
     "number": 9,
     "title": "BS antennas, rate",
     "language": "python",
-    "evidence_type": "returned states",
+    "evidence_type": "returned or linked states",
     "unit": "scheme-channel solutions",
-    "observed": 500,
+    "observed": 1078,
     "target": 3000,
     "model": "conditional",
     "numerics": "partial",
@@ -1583,7 +1615,7 @@
     "stopping": "difference",
     "cross_language": "partial",
     "reference": "difference",
-    "finding": "All 30 v2 utility identities hold within chart precision. Fixed BS without reflection has 479 full stops in 500 returns and 0 of 5 means match.",
+    "finding": "All 30 v2 utility identities hold within chart precision. Fixed BS without reflection has 479 full stops in 500 returns and 0 of 5 means match. The blocked paths imply 578 more slots from fixed BS designs. These share earlier beam solves.",
     "remaining": "Resolve reflected paths and sectors. Verify the five remaining schemes including failed and unavailable states.",
     "evidence": [
       "strict/validation/rotatable-isac-20261229/curves/README.md",
@@ -1592,9 +1624,11 @@
       "strict/validation/rotatable-isac-20261229/curves/limits.json",
       "strict/validation/rotatable-isac-20261229/curves/matlab.json",
       "coverage/isac-plan.json",
+      "strict/validation/rotatable-isac-20261229/gates/README.md",
+      "strict/validation/rotatable-isac-20261229/gates/summary.json",
+      "strict/validation/rotatable-isac-20261229/fixed/summary.json",
       "strict/validation/rotatable-isac-20261229/fixed/README.md",
-      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv",
-      "strict/validation/rotatable-isac-20261229/fixed/summary.json"
+      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv"
     ]
   },
   {
@@ -1604,9 +1638,9 @@
     "number": 9,
     "title": "BS antennas, rate",
     "language": "matlab",
-    "evidence_type": "returned states",
+    "evidence_type": "returned or linked states",
     "unit": "scheme-channel solutions",
-    "observed": 500,
+    "observed": 1078,
     "target": 3000,
     "model": "conditional",
     "numerics": "partial",
@@ -1614,7 +1648,7 @@
     "stopping": "difference",
     "cross_language": "partial",
     "reference": "difference",
-    "finding": "All 30 v2 utility identities hold within chart precision. Fixed BS without reflection has 479 full stops in 500 returns and 0 of 5 means match.",
+    "finding": "All 30 v2 utility identities hold within chart precision. Fixed BS without reflection has 479 full stops in 500 returns and 0 of 5 means match. The blocked paths imply 578 more slots from fixed BS designs. These share earlier beam solves.",
     "remaining": "Resolve reflected paths and sectors. Verify the five remaining schemes including failed and unavailable states.",
     "evidence": [
       "strict/validation/rotatable-isac-20261229/curves/README.md",
@@ -1623,9 +1657,11 @@
       "strict/validation/rotatable-isac-20261229/curves/limits.json",
       "strict/validation/rotatable-isac-20261229/curves/matlab.json",
       "coverage/isac-plan.json",
+      "strict/validation/rotatable-isac-20261229/gates/README.md",
+      "strict/validation/rotatable-isac-20261229/gates/summary.json",
+      "strict/validation/rotatable-isac-20261229/fixed/summary.json",
       "strict/validation/rotatable-isac-20261229/fixed/README.md",
-      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv",
-      "strict/validation/rotatable-isac-20261229/fixed/summary.json"
+      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv"
     ]
   },
   {
@@ -1635,9 +1671,9 @@
     "number": 10,
     "title": "BS antennas, NMSE",
     "language": "python",
-    "evidence_type": "returned states",
+    "evidence_type": "returned or linked states",
     "unit": "scheme-channel solutions",
-    "observed": 500,
+    "observed": 1078,
     "target": 3000,
     "model": "conditional",
     "numerics": "partial",
@@ -1645,7 +1681,7 @@
     "stopping": "difference",
     "cross_language": "partial",
     "reference": "difference",
-    "finding": "All 30 v2 utility identities hold within chart precision. 3 of five fixed-BS No-RIS readings fall below the reconstructed bridge-off NMSE bound. The 7-antenna fixed BS with rotating RIS is also below a bank-specific lower bound. Fixed BS without reflection has 479 full stops in 500 returns and 0 of 5 means match.",
+    "finding": "All 30 v2 utility identities hold within chart precision. 3 of five fixed-BS No-RIS readings fall below the reconstructed bridge-off NMSE bound. The 7-antenna fixed BS with rotating RIS is also below a bank-specific lower bound. Fixed BS without reflection has 479 full stops in 500 returns and 0 of 5 means match. The blocked paths imply 578 more slots from fixed BS designs. These share earlier beam solves.",
     "remaining": "Resolve reflected paths and sectors. Verify the five remaining schemes including failed and unavailable states.",
     "evidence": [
       "strict/validation/rotatable-isac-20261229/curves/README.md",
@@ -1654,9 +1690,11 @@
       "strict/validation/rotatable-isac-20261229/curves/limits.json",
       "strict/validation/rotatable-isac-20261229/curves/matlab.json",
       "coverage/isac-plan.json",
+      "strict/validation/rotatable-isac-20261229/gates/README.md",
+      "strict/validation/rotatable-isac-20261229/gates/summary.json",
+      "strict/validation/rotatable-isac-20261229/fixed/summary.json",
       "strict/validation/rotatable-isac-20261229/fixed/README.md",
-      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv",
-      "strict/validation/rotatable-isac-20261229/fixed/summary.json"
+      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv"
     ]
   },
   {
@@ -1666,9 +1704,9 @@
     "number": 10,
     "title": "BS antennas, NMSE",
     "language": "matlab",
-    "evidence_type": "returned states",
+    "evidence_type": "returned or linked states",
     "unit": "scheme-channel solutions",
-    "observed": 500,
+    "observed": 1078,
     "target": 3000,
     "model": "conditional",
     "numerics": "partial",
@@ -1676,7 +1714,7 @@
     "stopping": "difference",
     "cross_language": "partial",
     "reference": "difference",
-    "finding": "All 30 v2 utility identities hold within chart precision. 3 of five fixed-BS No-RIS readings fall below the reconstructed bridge-off NMSE bound. The 7-antenna fixed BS with rotating RIS is also below a bank-specific lower bound. Fixed BS without reflection has 479 full stops in 500 returns and 0 of 5 means match.",
+    "finding": "All 30 v2 utility identities hold within chart precision. 3 of five fixed-BS No-RIS readings fall below the reconstructed bridge-off NMSE bound. The 7-antenna fixed BS with rotating RIS is also below a bank-specific lower bound. Fixed BS without reflection has 479 full stops in 500 returns and 0 of 5 means match. The blocked paths imply 578 more slots from fixed BS designs. These share earlier beam solves.",
     "remaining": "Resolve reflected paths and sectors. Verify the five remaining schemes including failed and unavailable states.",
     "evidence": [
       "strict/validation/rotatable-isac-20261229/curves/README.md",
@@ -1685,9 +1723,11 @@
       "strict/validation/rotatable-isac-20261229/curves/limits.json",
       "strict/validation/rotatable-isac-20261229/curves/matlab.json",
       "coverage/isac-plan.json",
+      "strict/validation/rotatable-isac-20261229/gates/README.md",
+      "strict/validation/rotatable-isac-20261229/gates/summary.json",
+      "strict/validation/rotatable-isac-20261229/fixed/summary.json",
       "strict/validation/rotatable-isac-20261229/fixed/README.md",
-      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv",
-      "strict/validation/rotatable-isac-20261229/fixed/summary.json"
+      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv"
     ]
   },
   {
@@ -1697,9 +1737,9 @@
     "number": 11,
     "title": "Users, utility",
     "language": "python",
-    "evidence_type": "returned states",
+    "evidence_type": "returned or linked states",
     "unit": "scheme-channel solutions",
-    "observed": 500,
+    "observed": 1056,
     "target": 3000,
     "model": "conditional",
     "numerics": "partial",
@@ -1707,7 +1747,7 @@
     "stopping": "difference",
     "cross_language": "partial",
     "reference": "difference",
-    "finding": "All 30 v2 utility identities hold within chart precision. Fixed BS without reflection has 440 full stops in 500 returns and 0 of 5 means match.",
+    "finding": "All 30 v2 utility identities hold within chart precision. Fixed BS without reflection has 440 full stops in 500 returns and 0 of 5 means match. The blocked paths imply 556 more slots from fixed BS designs. These share earlier beam solves.",
     "remaining": "Resolve reflected paths and sectors. Verify the five remaining schemes including failed and unavailable states.",
     "evidence": [
       "strict/validation/rotatable-isac-20261229/curves/README.md",
@@ -1716,9 +1756,11 @@
       "strict/validation/rotatable-isac-20261229/curves/limits.json",
       "strict/validation/rotatable-isac-20261229/curves/matlab.json",
       "coverage/isac-plan.json",
+      "strict/validation/rotatable-isac-20261229/gates/README.md",
+      "strict/validation/rotatable-isac-20261229/gates/summary.json",
+      "strict/validation/rotatable-isac-20261229/fixed/summary.json",
       "strict/validation/rotatable-isac-20261229/fixed/README.md",
-      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv",
-      "strict/validation/rotatable-isac-20261229/fixed/summary.json"
+      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv"
     ]
   },
   {
@@ -1728,9 +1770,9 @@
     "number": 11,
     "title": "Users, utility",
     "language": "matlab",
-    "evidence_type": "returned states",
+    "evidence_type": "returned or linked states",
     "unit": "scheme-channel solutions",
-    "observed": 500,
+    "observed": 1056,
     "target": 3000,
     "model": "conditional",
     "numerics": "partial",
@@ -1738,7 +1780,7 @@
     "stopping": "difference",
     "cross_language": "partial",
     "reference": "difference",
-    "finding": "All 30 v2 utility identities hold within chart precision. Fixed BS without reflection has 440 full stops in 500 returns and 0 of 5 means match.",
+    "finding": "All 30 v2 utility identities hold within chart precision. Fixed BS without reflection has 440 full stops in 500 returns and 0 of 5 means match. The blocked paths imply 556 more slots from fixed BS designs. These share earlier beam solves.",
     "remaining": "Resolve reflected paths and sectors. Verify the five remaining schemes including failed and unavailable states.",
     "evidence": [
       "strict/validation/rotatable-isac-20261229/curves/README.md",
@@ -1747,9 +1789,11 @@
       "strict/validation/rotatable-isac-20261229/curves/limits.json",
       "strict/validation/rotatable-isac-20261229/curves/matlab.json",
       "coverage/isac-plan.json",
+      "strict/validation/rotatable-isac-20261229/gates/README.md",
+      "strict/validation/rotatable-isac-20261229/gates/summary.json",
+      "strict/validation/rotatable-isac-20261229/fixed/summary.json",
       "strict/validation/rotatable-isac-20261229/fixed/README.md",
-      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv",
-      "strict/validation/rotatable-isac-20261229/fixed/summary.json"
+      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv"
     ]
   },
   {
@@ -1759,9 +1803,9 @@
     "number": 12,
     "title": "Users, rate",
     "language": "python",
-    "evidence_type": "returned states",
+    "evidence_type": "returned or linked states",
     "unit": "scheme-channel solutions",
-    "observed": 500,
+    "observed": 1056,
     "target": 3000,
     "model": "conditional",
     "numerics": "partial",
@@ -1769,7 +1813,7 @@
     "stopping": "difference",
     "cross_language": "partial",
     "reference": "difference",
-    "finding": "All 30 v2 utility identities hold within chart precision. Fixed BS without reflection has 440 full stops in 500 returns and 0 of 5 means match.",
+    "finding": "All 30 v2 utility identities hold within chart precision. Fixed BS without reflection has 440 full stops in 500 returns and 0 of 5 means match. The blocked paths imply 556 more slots from fixed BS designs. These share earlier beam solves.",
     "remaining": "Resolve reflected paths and sectors. Verify the five remaining schemes including failed and unavailable states.",
     "evidence": [
       "strict/validation/rotatable-isac-20261229/curves/README.md",
@@ -1778,9 +1822,11 @@
       "strict/validation/rotatable-isac-20261229/curves/limits.json",
       "strict/validation/rotatable-isac-20261229/curves/matlab.json",
       "coverage/isac-plan.json",
+      "strict/validation/rotatable-isac-20261229/gates/README.md",
+      "strict/validation/rotatable-isac-20261229/gates/summary.json",
+      "strict/validation/rotatable-isac-20261229/fixed/summary.json",
       "strict/validation/rotatable-isac-20261229/fixed/README.md",
-      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv",
-      "strict/validation/rotatable-isac-20261229/fixed/summary.json"
+      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv"
     ]
   },
   {
@@ -1790,9 +1836,9 @@
     "number": 12,
     "title": "Users, rate",
     "language": "matlab",
-    "evidence_type": "returned states",
+    "evidence_type": "returned or linked states",
     "unit": "scheme-channel solutions",
-    "observed": 500,
+    "observed": 1056,
     "target": 3000,
     "model": "conditional",
     "numerics": "partial",
@@ -1800,7 +1846,7 @@
     "stopping": "difference",
     "cross_language": "partial",
     "reference": "difference",
-    "finding": "All 30 v2 utility identities hold within chart precision. Fixed BS without reflection has 440 full stops in 500 returns and 0 of 5 means match.",
+    "finding": "All 30 v2 utility identities hold within chart precision. Fixed BS without reflection has 440 full stops in 500 returns and 0 of 5 means match. The blocked paths imply 556 more slots from fixed BS designs. These share earlier beam solves.",
     "remaining": "Resolve reflected paths and sectors. Verify the five remaining schemes including failed and unavailable states.",
     "evidence": [
       "strict/validation/rotatable-isac-20261229/curves/README.md",
@@ -1809,9 +1855,11 @@
       "strict/validation/rotatable-isac-20261229/curves/limits.json",
       "strict/validation/rotatable-isac-20261229/curves/matlab.json",
       "coverage/isac-plan.json",
+      "strict/validation/rotatable-isac-20261229/gates/README.md",
+      "strict/validation/rotatable-isac-20261229/gates/summary.json",
+      "strict/validation/rotatable-isac-20261229/fixed/summary.json",
       "strict/validation/rotatable-isac-20261229/fixed/README.md",
-      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv",
-      "strict/validation/rotatable-isac-20261229/fixed/summary.json"
+      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv"
     ]
   },
   {
@@ -1821,9 +1869,9 @@
     "number": 13,
     "title": "Users, NMSE",
     "language": "python",
-    "evidence_type": "returned states",
+    "evidence_type": "returned or linked states",
     "unit": "scheme-channel solutions",
-    "observed": 500,
+    "observed": 1056,
     "target": 3000,
     "model": "conditional",
     "numerics": "partial",
@@ -1831,7 +1879,7 @@
     "stopping": "difference",
     "cross_language": "partial",
     "reference": "difference",
-    "finding": "All 30 v2 utility identities hold within chart precision. 4 of five fixed-BS No-RIS readings fall below the reconstructed bridge-off NMSE bound. Fixed BS without reflection has 440 full stops in 500 returns and 0 of 5 means match.",
+    "finding": "All 30 v2 utility identities hold within chart precision. 4 of five fixed-BS No-RIS readings fall below the reconstructed bridge-off NMSE bound. Fixed BS without reflection has 440 full stops in 500 returns and 0 of 5 means match. The blocked paths imply 556 more slots from fixed BS designs. These share earlier beam solves.",
     "remaining": "Resolve reflected paths and sectors. Verify the five remaining schemes including failed and unavailable states.",
     "evidence": [
       "strict/validation/rotatable-isac-20261229/curves/README.md",
@@ -1840,9 +1888,11 @@
       "strict/validation/rotatable-isac-20261229/curves/limits.json",
       "strict/validation/rotatable-isac-20261229/curves/matlab.json",
       "coverage/isac-plan.json",
+      "strict/validation/rotatable-isac-20261229/gates/README.md",
+      "strict/validation/rotatable-isac-20261229/gates/summary.json",
+      "strict/validation/rotatable-isac-20261229/fixed/summary.json",
       "strict/validation/rotatable-isac-20261229/fixed/README.md",
-      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv",
-      "strict/validation/rotatable-isac-20261229/fixed/summary.json"
+      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv"
     ]
   },
   {
@@ -1852,9 +1902,9 @@
     "number": 13,
     "title": "Users, NMSE",
     "language": "matlab",
-    "evidence_type": "returned states",
+    "evidence_type": "returned or linked states",
     "unit": "scheme-channel solutions",
-    "observed": 500,
+    "observed": 1056,
     "target": 3000,
     "model": "conditional",
     "numerics": "partial",
@@ -1862,7 +1912,7 @@
     "stopping": "difference",
     "cross_language": "partial",
     "reference": "difference",
-    "finding": "All 30 v2 utility identities hold within chart precision. 4 of five fixed-BS No-RIS readings fall below the reconstructed bridge-off NMSE bound. Fixed BS without reflection has 440 full stops in 500 returns and 0 of 5 means match.",
+    "finding": "All 30 v2 utility identities hold within chart precision. 4 of five fixed-BS No-RIS readings fall below the reconstructed bridge-off NMSE bound. Fixed BS without reflection has 440 full stops in 500 returns and 0 of 5 means match. The blocked paths imply 556 more slots from fixed BS designs. These share earlier beam solves.",
     "remaining": "Resolve reflected paths and sectors. Verify the five remaining schemes including failed and unavailable states.",
     "evidence": [
       "strict/validation/rotatable-isac-20261229/curves/README.md",
@@ -1871,9 +1921,11 @@
       "strict/validation/rotatable-isac-20261229/curves/limits.json",
       "strict/validation/rotatable-isac-20261229/curves/matlab.json",
       "coverage/isac-plan.json",
+      "strict/validation/rotatable-isac-20261229/gates/README.md",
+      "strict/validation/rotatable-isac-20261229/gates/summary.json",
+      "strict/validation/rotatable-isac-20261229/fixed/summary.json",
       "strict/validation/rotatable-isac-20261229/fixed/README.md",
-      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv",
-      "strict/validation/rotatable-isac-20261229/fixed/summary.json"
+      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv"
     ]
   },
   {
@@ -1883,9 +1935,9 @@
     "number": 14,
     "title": "Rotation, utility",
     "language": "python",
-    "evidence_type": "bounds and repeated setting",
+    "evidence_type": "linked settings",
     "unit": "scheme-channel solutions",
-    "observed": null,
+    "observed": 14628,
     "target": 33000,
     "model": "conditional",
     "numerics": "partial",
@@ -1893,8 +1945,8 @@
     "stopping": "difference",
     "cross_language": "partial",
     "reference": "difference",
-    "finding": "16 of 66 v2 rotation triples miss the utility identity. Three shared settings also differ in utility. Fixed BS without reflection has 97 full stops in 100 returns and 0 of 1 means match. The 0 degree entry reuses 30 dBm channels from the b=2 sweep.",
-    "remaining": "Run the nonzero rotation widths. Keep the extra BS/no RIS label separate from the five original sweep axes.",
+    "finding": "16 of 66 v2 rotation triples miss the utility identity. Three shared settings also differ in utility. Fixed BS without reflection has 97 full stops in 100 returns and 0 of 1 means match. Including equivalent settings, 14628 slots trace to 100 direct-link endpoints, of which 97 have all stopping flags. Empty links leave the free RIS at its initial angles.",
+    "remaining": "Solve the remaining rotation settings. Keep the extra BS/no RIS label separate from the five original sweep axes.",
     "evidence": [
       "strict/validation/rotatable-isac-20261229/curves/README.md",
       "strict/validation/rotatable-isac-20261229/curves/readings.json",
@@ -1902,9 +1954,11 @@
       "strict/validation/rotatable-isac-20261229/curves/limits.json",
       "strict/validation/rotatable-isac-20261229/curves/matlab.json",
       "coverage/isac-plan.json",
+      "strict/validation/rotatable-isac-20261229/gates/README.md",
+      "strict/validation/rotatable-isac-20261229/gates/summary.json",
+      "strict/validation/rotatable-isac-20261229/fixed/summary.json",
       "strict/validation/rotatable-isac-20261229/fixed/README.md",
-      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv",
-      "strict/validation/rotatable-isac-20261229/fixed/summary.json"
+      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv"
     ]
   },
   {
@@ -1914,9 +1968,9 @@
     "number": 14,
     "title": "Rotation, utility",
     "language": "matlab",
-    "evidence_type": "bounds and repeated setting",
+    "evidence_type": "linked settings",
     "unit": "scheme-channel solutions",
-    "observed": null,
+    "observed": 14628,
     "target": 33000,
     "model": "conditional",
     "numerics": "partial",
@@ -1924,8 +1978,8 @@
     "stopping": "difference",
     "cross_language": "partial",
     "reference": "difference",
-    "finding": "16 of 66 v2 rotation triples miss the utility identity. Three shared settings also differ in utility. Fixed BS without reflection has 97 full stops in 100 returns and 0 of 1 means match. The 0 degree entry reuses 30 dBm channels from the b=2 sweep.",
-    "remaining": "Run the nonzero rotation widths. Keep the extra BS/no RIS label separate from the five original sweep axes.",
+    "finding": "16 of 66 v2 rotation triples miss the utility identity. Three shared settings also differ in utility. Fixed BS without reflection has 97 full stops in 100 returns and 0 of 1 means match. Including equivalent settings, 14628 slots trace to 100 direct-link endpoints, of which 97 have all stopping flags. Empty links leave the free RIS at its initial angles.",
+    "remaining": "Solve the remaining rotation settings. Keep the extra BS/no RIS label separate from the five original sweep axes.",
     "evidence": [
       "strict/validation/rotatable-isac-20261229/curves/README.md",
       "strict/validation/rotatable-isac-20261229/curves/readings.json",
@@ -1933,9 +1987,11 @@
       "strict/validation/rotatable-isac-20261229/curves/limits.json",
       "strict/validation/rotatable-isac-20261229/curves/matlab.json",
       "coverage/isac-plan.json",
+      "strict/validation/rotatable-isac-20261229/gates/README.md",
+      "strict/validation/rotatable-isac-20261229/gates/summary.json",
+      "strict/validation/rotatable-isac-20261229/fixed/summary.json",
       "strict/validation/rotatable-isac-20261229/fixed/README.md",
-      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv",
-      "strict/validation/rotatable-isac-20261229/fixed/summary.json"
+      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv"
     ]
   },
   {
@@ -1945,9 +2001,9 @@
     "number": 15,
     "title": "Rotation, rate",
     "language": "python",
-    "evidence_type": "bounds and repeated setting",
+    "evidence_type": "linked settings",
     "unit": "scheme-channel solutions",
-    "observed": null,
+    "observed": 14628,
     "target": 33000,
     "model": "conditional",
     "numerics": "partial",
@@ -1955,8 +2011,8 @@
     "stopping": "difference",
     "cross_language": "partial",
     "reference": "difference",
-    "finding": "16 of 66 v2 rotation triples miss the utility identity. Three shared settings also differ in utility. Fixed BS without reflection has 97 full stops in 100 returns and 0 of 1 means match. The 0 degree entry reuses 30 dBm channels from the b=2 sweep.",
-    "remaining": "Run the nonzero rotation widths. Keep the extra BS/no RIS label separate from the five original sweep axes.",
+    "finding": "16 of 66 v2 rotation triples miss the utility identity. Three shared settings also differ in utility. Fixed BS without reflection has 97 full stops in 100 returns and 0 of 1 means match. Including equivalent settings, 14628 slots trace to 100 direct-link endpoints, of which 97 have all stopping flags. Empty links leave the free RIS at its initial angles.",
+    "remaining": "Solve the remaining rotation settings. Keep the extra BS/no RIS label separate from the five original sweep axes.",
     "evidence": [
       "strict/validation/rotatable-isac-20261229/curves/README.md",
       "strict/validation/rotatable-isac-20261229/curves/readings.json",
@@ -1964,9 +2020,11 @@
       "strict/validation/rotatable-isac-20261229/curves/limits.json",
       "strict/validation/rotatable-isac-20261229/curves/matlab.json",
       "coverage/isac-plan.json",
+      "strict/validation/rotatable-isac-20261229/gates/README.md",
+      "strict/validation/rotatable-isac-20261229/gates/summary.json",
+      "strict/validation/rotatable-isac-20261229/fixed/summary.json",
       "strict/validation/rotatable-isac-20261229/fixed/README.md",
-      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv",
-      "strict/validation/rotatable-isac-20261229/fixed/summary.json"
+      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv"
     ]
   },
   {
@@ -1976,9 +2034,9 @@
     "number": 15,
     "title": "Rotation, rate",
     "language": "matlab",
-    "evidence_type": "bounds and repeated setting",
+    "evidence_type": "linked settings",
     "unit": "scheme-channel solutions",
-    "observed": null,
+    "observed": 14628,
     "target": 33000,
     "model": "conditional",
     "numerics": "partial",
@@ -1986,8 +2044,8 @@
     "stopping": "difference",
     "cross_language": "partial",
     "reference": "difference",
-    "finding": "16 of 66 v2 rotation triples miss the utility identity. Three shared settings also differ in utility. Fixed BS without reflection has 97 full stops in 100 returns and 0 of 1 means match. The 0 degree entry reuses 30 dBm channels from the b=2 sweep.",
-    "remaining": "Run the nonzero rotation widths. Keep the extra BS/no RIS label separate from the five original sweep axes.",
+    "finding": "16 of 66 v2 rotation triples miss the utility identity. Three shared settings also differ in utility. Fixed BS without reflection has 97 full stops in 100 returns and 0 of 1 means match. Including equivalent settings, 14628 slots trace to 100 direct-link endpoints, of which 97 have all stopping flags. Empty links leave the free RIS at its initial angles.",
+    "remaining": "Solve the remaining rotation settings. Keep the extra BS/no RIS label separate from the five original sweep axes.",
     "evidence": [
       "strict/validation/rotatable-isac-20261229/curves/README.md",
       "strict/validation/rotatable-isac-20261229/curves/readings.json",
@@ -1995,9 +2053,11 @@
       "strict/validation/rotatable-isac-20261229/curves/limits.json",
       "strict/validation/rotatable-isac-20261229/curves/matlab.json",
       "coverage/isac-plan.json",
+      "strict/validation/rotatable-isac-20261229/gates/README.md",
+      "strict/validation/rotatable-isac-20261229/gates/summary.json",
+      "strict/validation/rotatable-isac-20261229/fixed/summary.json",
       "strict/validation/rotatable-isac-20261229/fixed/README.md",
-      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv",
-      "strict/validation/rotatable-isac-20261229/fixed/summary.json"
+      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv"
     ]
   },
   {
@@ -2007,9 +2067,9 @@
     "number": 16,
     "title": "Rotation, NMSE",
     "language": "python",
-    "evidence_type": "bounds and repeated setting",
+    "evidence_type": "linked settings",
     "unit": "scheme-channel solutions",
-    "observed": null,
+    "observed": 14628,
     "target": 33000,
     "model": "conditional",
     "numerics": "partial",
@@ -2017,8 +2077,8 @@
     "stopping": "difference",
     "cross_language": "partial",
     "reference": "difference",
-    "finding": "16 of 66 v2 rotation triples miss the utility identity. Three shared settings also differ in utility. Fixed BS without reflection has 97 full stops in 100 returns and 0 of 1 means match. The 0 degree entry reuses 30 dBm channels from the b=2 sweep.",
-    "remaining": "Run the nonzero rotation widths. Keep the extra BS/no RIS label separate from the five original sweep axes.",
+    "finding": "16 of 66 v2 rotation triples miss the utility identity. Three shared settings also differ in utility. Fixed BS without reflection has 97 full stops in 100 returns and 0 of 1 means match. Including equivalent settings, 14628 slots trace to 100 direct-link endpoints, of which 97 have all stopping flags. Empty links leave the free RIS at its initial angles.",
+    "remaining": "Solve the remaining rotation settings. Keep the extra BS/no RIS label separate from the five original sweep axes.",
     "evidence": [
       "strict/validation/rotatable-isac-20261229/curves/README.md",
       "strict/validation/rotatable-isac-20261229/curves/readings.json",
@@ -2026,9 +2086,11 @@
       "strict/validation/rotatable-isac-20261229/curves/limits.json",
       "strict/validation/rotatable-isac-20261229/curves/matlab.json",
       "coverage/isac-plan.json",
+      "strict/validation/rotatable-isac-20261229/gates/README.md",
+      "strict/validation/rotatable-isac-20261229/gates/summary.json",
+      "strict/validation/rotatable-isac-20261229/fixed/summary.json",
       "strict/validation/rotatable-isac-20261229/fixed/README.md",
-      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv",
-      "strict/validation/rotatable-isac-20261229/fixed/summary.json"
+      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv"
     ]
   },
   {
@@ -2038,9 +2100,9 @@
     "number": 16,
     "title": "Rotation, NMSE",
     "language": "matlab",
-    "evidence_type": "bounds and repeated setting",
+    "evidence_type": "linked settings",
     "unit": "scheme-channel solutions",
-    "observed": null,
+    "observed": 14628,
     "target": 33000,
     "model": "conditional",
     "numerics": "partial",
@@ -2048,8 +2110,8 @@
     "stopping": "difference",
     "cross_language": "partial",
     "reference": "difference",
-    "finding": "16 of 66 v2 rotation triples miss the utility identity. Three shared settings also differ in utility. Fixed BS without reflection has 97 full stops in 100 returns and 0 of 1 means match. The 0 degree entry reuses 30 dBm channels from the b=2 sweep.",
-    "remaining": "Run the nonzero rotation widths. Keep the extra BS/no RIS label separate from the five original sweep axes.",
+    "finding": "16 of 66 v2 rotation triples miss the utility identity. Three shared settings also differ in utility. Fixed BS without reflection has 97 full stops in 100 returns and 0 of 1 means match. Including equivalent settings, 14628 slots trace to 100 direct-link endpoints, of which 97 have all stopping flags. Empty links leave the free RIS at its initial angles.",
+    "remaining": "Solve the remaining rotation settings. Keep the extra BS/no RIS label separate from the five original sweep axes.",
     "evidence": [
       "strict/validation/rotatable-isac-20261229/curves/README.md",
       "strict/validation/rotatable-isac-20261229/curves/readings.json",
@@ -2057,9 +2119,11 @@
       "strict/validation/rotatable-isac-20261229/curves/limits.json",
       "strict/validation/rotatable-isac-20261229/curves/matlab.json",
       "coverage/isac-plan.json",
+      "strict/validation/rotatable-isac-20261229/gates/README.md",
+      "strict/validation/rotatable-isac-20261229/gates/summary.json",
+      "strict/validation/rotatable-isac-20261229/fixed/summary.json",
       "strict/validation/rotatable-isac-20261229/fixed/README.md",
-      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv",
-      "strict/validation/rotatable-isac-20261229/fixed/summary.json"
+      "strict/validation/rotatable-isac-20261229/fixed/comparisons.csv"
     ]
   },
   {
@@ -2069,25 +2133,28 @@
     "number": 17,
     "title": "Rate and pattern error",
     "language": "python",
-    "evidence_type": "chart and physical bounds",
+    "evidence_type": "linked settings",
     "unit": "scheme-channel solutions",
-    "observed": null,
+    "observed": 212,
     "target": 22200,
     "model": "conditional",
     "numerics": "partial",
     "physical": "partial",
-    "stopping": "unverified",
+    "stopping": "difference",
     "cross_language": "partial",
     "reference": "partial",
-    "finding": "106 v2 markers on four curves. Under a common feasible set, 63 cannot be global maxima at any of the 37 weights among the observed points. Local optima remain possible.",
-    "remaining": "Check the weight scans under the same sectors and reflected paths.",
+    "finding": "106 v2 markers on four curves. Under a common feasible set, 63 cannot be global maxima at any of the 37 weights among the observed points. Local optima remain possible. Including equivalent settings, 212 slots trace to 100 direct-link endpoints, of which 97 have all stopping flags.",
+    "remaining": "Check all remaining weight settings and distinguish the original 37 weights from the v2 chart.",
     "evidence": [
       "strict/validation/rotatable-isac-20261229/curves/README.md",
       "strict/validation/rotatable-isac-20261229/curves/readings.json",
       "strict/validation/rotatable-isac-20261229/curves/relationships.json",
       "strict/validation/rotatable-isac-20261229/curves/limits.json",
       "strict/validation/rotatable-isac-20261229/curves/matlab.json",
-      "coverage/isac-plan.json"
+      "coverage/isac-plan.json",
+      "strict/validation/rotatable-isac-20261229/gates/README.md",
+      "strict/validation/rotatable-isac-20261229/gates/summary.json",
+      "strict/validation/rotatable-isac-20261229/fixed/summary.json"
     ]
   },
   {
@@ -2097,25 +2164,28 @@
     "number": 17,
     "title": "Rate and pattern error",
     "language": "matlab",
-    "evidence_type": "chart and physical bounds",
+    "evidence_type": "linked settings",
     "unit": "scheme-channel solutions",
-    "observed": null,
+    "observed": 212,
     "target": 22200,
     "model": "conditional",
     "numerics": "partial",
     "physical": "partial",
-    "stopping": "unverified",
+    "stopping": "difference",
     "cross_language": "partial",
     "reference": "partial",
-    "finding": "106 v2 markers on four curves. Under a common feasible set, 63 cannot be global maxima at any of the 37 weights among the observed points. Local optima remain possible.",
-    "remaining": "Check the weight scans under the same sectors and reflected paths.",
+    "finding": "106 v2 markers on four curves. Under a common feasible set, 63 cannot be global maxima at any of the 37 weights among the observed points. Local optima remain possible. Including equivalent settings, 212 slots trace to 100 direct-link endpoints, of which 97 have all stopping flags.",
+    "remaining": "Check all remaining weight settings and distinguish the original 37 weights from the v2 chart.",
     "evidence": [
       "strict/validation/rotatable-isac-20261229/curves/README.md",
       "strict/validation/rotatable-isac-20261229/curves/readings.json",
       "strict/validation/rotatable-isac-20261229/curves/relationships.json",
       "strict/validation/rotatable-isac-20261229/curves/limits.json",
       "strict/validation/rotatable-isac-20261229/curves/matlab.json",
-      "coverage/isac-plan.json"
+      "coverage/isac-plan.json",
+      "strict/validation/rotatable-isac-20261229/gates/README.md",
+      "strict/validation/rotatable-isac-20261229/gates/summary.json",
+      "strict/validation/rotatable-isac-20261229/fixed/summary.json"
     ]
   },
   {
@@ -2832,21 +2902,25 @@
     "number": 17,
     "title": "User location errors",
     "language": "python",
-    "evidence_type": "source record",
+    "evidence_type": "estimated user positions",
     "unit": "geometries",
-    "observed": null,
+    "observed": 10200,
     "target": 10200,
     "model": "conditional",
-    "numerics": "unverified",
-    "physical": "unverified",
-    "stopping": "unverified",
-    "cross_language": "unverified",
-    "reference": "unverified",
-    "finding": "The full numerical population is unverified here.",
-    "remaining": "Distinguish nominal and actual geometry across the full 51-point axes.",
+    "numerics": "checked",
+    "physical": "checked",
+    "stopping": "checked",
+    "cross_language": "difference",
+    "reference": "difference",
+    "finding": "22,088,588 coordinate updates for positive levels, evaluated on true channels. 28 paired draws exceed 1e-6 across 1 independently optimized terminal pairs. 20,400,000 rates including shared zero. Largest reference difference 8.092535 bit/s/Hz.",
+    "remaining": "Check the original location-error distribution and geometry bank.",
     "evidence": [
+      "strict/validation/two-timescale-ma-20261229/models/users.json",
+      "strict/validation/two-timescale-ma-20261229/models/POSITIONS.md",
       "strict/validation/two-timescale-ma-20261229/models/vectors.json",
-      "coverage/sources.json"
+      "coverage/sources.json",
+      "strict/validation/two-timescale-ma-20261229/models/user-gaps.json",
+      "strict/validation/two-timescale-ma-20261229/models/user_gap.py"
     ]
   },
   {
@@ -2856,21 +2930,25 @@
     "number": 17,
     "title": "User location errors",
     "language": "matlab",
-    "evidence_type": "source record",
+    "evidence_type": "estimated user positions",
     "unit": "geometries",
-    "observed": null,
+    "observed": 10200,
     "target": 10200,
     "model": "conditional",
-    "numerics": "unverified",
-    "physical": "unverified",
-    "stopping": "unverified",
-    "cross_language": "unverified",
-    "reference": "unverified",
-    "finding": "The full numerical population is unverified here.",
-    "remaining": "Distinguish nominal and actual geometry across the full 51-point axes.",
+    "numerics": "checked",
+    "physical": "checked",
+    "stopping": "checked",
+    "cross_language": "difference",
+    "reference": "difference",
+    "finding": "22,088,588 coordinate updates for positive levels, evaluated on true channels. 28 paired draws exceed 1e-6 across 1 independently optimized terminal pairs. 20,400,000 rates including shared zero. Largest reference difference 8.092535 bit/s/Hz.",
+    "remaining": "Check the original location-error distribution and geometry bank.",
     "evidence": [
+      "strict/validation/two-timescale-ma-20261229/models/users.json",
+      "strict/validation/two-timescale-ma-20261229/models/POSITIONS.md",
       "strict/validation/two-timescale-ma-20261229/models/vectors.json",
-      "coverage/sources.json"
+      "coverage/sources.json",
+      "strict/validation/two-timescale-ma-20261229/models/user-gaps.json",
+      "strict/validation/two-timescale-ma-20261229/models/user_gap.py"
     ]
   },
   {
@@ -2880,21 +2958,25 @@
     "number": 18,
     "title": "Antenna position errors",
     "language": "python",
-    "evidence_type": "source record",
+    "evidence_type": "antenna offsets",
     "unit": "geometries",
-    "observed": null,
+    "observed": 10200,
     "target": 10200,
     "model": "conditional",
-    "numerics": "unverified",
-    "physical": "unverified",
-    "stopping": "unverified",
-    "cross_language": "unverified",
-    "reference": "unverified",
-    "finding": "The full numerical population is unverified here.",
-    "remaining": "Distinguish nominal and actual geometry across the full 51-point axes.",
+    "numerics": "checked",
+    "physical": "difference",
+    "stopping": "not applicable",
+    "cross_language": "difference",
+    "reference": "difference",
+    "finding": "10,990 of 20,400 realized arrays violate a box or separation limit. No clipping. 36964 paired draw differences exceed 1e-6. 20,400,000 rates including shared zero. Largest reference difference 7.934270 bit/s/Hz.",
+    "remaining": "Check the original handling of boundary violations and the commanded versus realized positions.",
     "evidence": [
+      "strict/validation/two-timescale-ma-20261229/models/stress.json",
+      "strict/validation/two-timescale-ma-20261229/models/POSITIONS.md",
       "strict/validation/two-timescale-ma-20261229/models/vectors.json",
-      "coverage/sources.json"
+      "coverage/sources.json",
+      "strict/validation/two-timescale-ma-20261229/models/motion-gaps.json",
+      "strict/validation/two-timescale-ma-20261229/models/motion_gap.py"
     ]
   },
   {
@@ -2904,21 +2986,25 @@
     "number": 18,
     "title": "Antenna position errors",
     "language": "matlab",
-    "evidence_type": "source record",
+    "evidence_type": "antenna offsets",
     "unit": "geometries",
-    "observed": null,
+    "observed": 10200,
     "target": 10200,
     "model": "conditional",
-    "numerics": "unverified",
-    "physical": "unverified",
-    "stopping": "unverified",
-    "cross_language": "unverified",
-    "reference": "unverified",
-    "finding": "The full numerical population is unverified here.",
-    "remaining": "Distinguish nominal and actual geometry across the full 51-point axes.",
+    "numerics": "checked",
+    "physical": "difference",
+    "stopping": "not applicable",
+    "cross_language": "difference",
+    "reference": "difference",
+    "finding": "10,990 of 20,400 realized arrays violate a box or separation limit. No clipping. 36964 paired draw differences exceed 1e-6. 20,400,000 rates including shared zero. Largest reference difference 7.934270 bit/s/Hz.",
+    "remaining": "Check the original handling of boundary violations and the commanded versus realized positions.",
     "evidence": [
+      "strict/validation/two-timescale-ma-20261229/models/stress.json",
+      "strict/validation/two-timescale-ma-20261229/models/POSITIONS.md",
       "strict/validation/two-timescale-ma-20261229/models/vectors.json",
-      "coverage/sources.json"
+      "coverage/sources.json",
+      "strict/validation/two-timescale-ma-20261229/models/motion-gaps.json",
+      "strict/validation/two-timescale-ma-20261229/models/motion_gap.py"
     ]
   },
   {

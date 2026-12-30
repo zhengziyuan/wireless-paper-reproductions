@@ -163,9 +163,14 @@ class Evidence:
                     + (supplement if n == 3 else []))
         if n == 4:
             need(len(sc['pslr'][l]['peak']) == 9, 'sidelobes')
-            return ('objective check', 'optimized patterns', None, 9, 'CPPUKU',
-                    'The 60 by 60 grid evaluates the closed-form design.',
-                    'Evaluate all PSLR optimization starts with their exclusion region and regularization.', closed)
+            x = self.read('sc','pslr/summary')
+            need(x['starts'] == 6000 and x['probes'] == 70 and x['placement_scores_per_language'] == 18900000 and
+                 x['largest_difference'] < 1e-8 and x['optimized_starts_claimed'] == 0, 'placement certificate')
+            return ('fixed-phase schedules', 'optimized patterns', None, 9, 'CPPUKU',
+                    'All 6,000 initial phase pairs, 25 positions and 14 smoothing levels. '
+                    '70 gradient controls. Placement is optimal for each fixed input.',
+                    'Run the full phase and scheduling updates with their exclusion region and regularization.',
+                    closed+[('sc','pslr/summary.json'),('sc','pslr/README.md')])
         if n in (8, 10, 12, 14):
             need(len(group)-ok == int(n == 12), 'equal apertures')
             return ('closed form', 'defined closed forms', ok, len(group),
@@ -226,20 +231,30 @@ class Evidence:
                 flag = 'D'
                 if n == 10:
                     note += ' The 7-antenna fixed BS with rotating RIS is also below a bank-specific lower bound.'
+        gates = self.read('is','gates/summary')
+        family_key=family['family']
+        data=gates['panel'][family_key]
+        indexed={(100*v['setting']+g,int(s)) for v in gates['indices'][family_key]
+                 for s,grid in v['ids'].items() for g in grid}
+        need(len(indexed)==data['slots'] and gates['new_beam_optimizations']==0 and
+             max(gates['matrix_errors'])<1e-8 and gates['terminal_error']<1e-7,'equivalent designs')
+        refs += [('is','gates/README.md'),('is','gates/summary.json'),('is','fixed/summary.json')]
+        reused=(f" Including equivalent settings, {data['slots']} slots trace to {data['unique_states']} "
+                f"direct-link endpoints, of which {data['full_distinct_states'][l]} have all stopping flags.")
         if n==17:
-            return ('chart and physical bounds', 'scheme-channel solutions', None, total, 'CPPUP'+flag, note,
-                    'Check the weight scans under the same sectors and reflected paths.', refs)
+            return ('linked settings', 'scheme-channel solutions', len(indexed), total, 'CPPDPP', note+reused,
+                    'Check all remaining weight settings and distinguish the original 37 weights from the v2 chart.', refs)
         fx = self.read('is','fixed/summary')
-        refs += [('is','fixed/README.md'),('is','fixed/comparisons.csv'),('is','fixed/summary.json')]
+        refs += [('is','fixed/README.md'),('is','fixed/comparisons.csv')]
         scores = [t for t in fx['scores'] if t['figure']==n]
         need(len(scores)==(1 if n>=14 else 5) and total in (3000,33000), 'fixed series coverage')
         passed=sum(t[l]['full'] for t in scores)
         matches=sum(t[l]['within'] for t in scores)
         note+=f' Fixed BS without reflection has {passed} full stops in {100*len(scores)} returns and {matches} of {len(scores)} means match.'
         if n>=14:
-            return ('bounds and repeated setting', 'scheme-channel solutions', None, total, 'CPPDPD',
-                    note+' The 0 degree entry reuses 30 dBm channels from the b=2 sweep.',
-                    'Run the nonzero rotation widths. Keep the extra BS/no RIS label separate from the five original sweep axes.', refs)
+            return ('linked settings', 'scheme-channel solutions', len(indexed), total, 'CPPDPD',
+                    note+reused+' Empty links leave the free RIS at its initial angles.',
+                    'Solve the remaining rotation settings. Keep the extra BS/no RIS label separate from the five original sweep axes.', refs)
         observed={(i,6)for i in range(500)}
         if n in (3,5,7):
             states = self.read('is','diagnostics')['endpoints']
@@ -256,7 +271,10 @@ class Evidence:
             need(len(observed)==(737 if l=='python'else 505),'de-duplicate states')
             note+=f' Also includes {len(observed)-500} unique returns in the other five schemes, including retained discrepancies.'
             refs+=[('is','diagnostics.json'),('is','matlab-check.json'),('is','README.md')]
-        return ('returned states', 'scheme-channel solutions', len(observed), total,
+        additional=len(indexed-observed)
+        observed.update(indexed)
+        note+=f' The blocked paths imply {additional} more slots from fixed BS designs. These share earlier beam solves.'
+        return ('returned or linked states', 'scheme-channel solutions', len(observed), total,
                 'CPPDP'+('D' if matches<len(scores) else flag), note,
                 'Resolve reflected paths and sectors. Verify the five remaining schemes including failed and unavailable states.', refs)
 
@@ -508,7 +526,48 @@ class Evidence:
                          ('ma','models/SCATTERING.md')]+files+extra)
             item = 'Evaluate both channel models on every accepted position.'
         elif n <= 18:
-            item = 'Distinguish nominal and actual geometry across the full 51-point axes.'
+            name = 'users' if n == 17 else 'stress'
+            data = self.read('ma', 'models/'+name)
+            groups = data['arrays']
+            need(data['figure'] == n and [t['N'] for t in groups] == [4,6] and len(data['levels']) == 51 and
+                 sum(t['coordinates'] for t in groups) == count and not data['paper_pass'], 'position error coverage')
+            rows = [r for t in groups for r in t['curves'][l].values()]
+            draws = sum(t['draws_per_language'] for t in groups)
+            need(draws == 20400000 and len(rows) == 4 and all(len(r['mean']) == 51 for r in rows), 'rate samples')
+            peak = max(r['largest_difference'] for r in rows)
+            need(peak > 0.1, 'reference comparison')
+            if n == 17:
+                checks = [r['checks_over_positive_levels'] for r in rows]
+                need(all(c['max_gap_ratio'] <= 1 and c['max_primal_ratio'] <= 1 and
+                         c['sample_error'] < 1e-8 and c['sweeps'] <= 10000 for c in checks), 'redesign audit')
+                moves = sum(c['total_moves'] for c in checks)
+                paired = max(t['positive_level_draw_gap_bound'] for t in groups)
+                kind = 'estimated user positions'
+                gaps = self.read('ma','models/user-gaps')['rows']
+                need(all(t['maximum_same_position'] < 1e-8 for t in gaps), 'matched terminal controls')
+                changed = [t for t in gaps if t['between'] > 1e-6]
+                gates = 'CKKK' + ('D' if changed else 'K' if paired <= 1e-6 else 'P') + 'D'
+                note = (f'{moves:,} coordinate updates for positive levels, evaluated on true channels. '
+                        f'{sum(t["count"] for t in changed)} paired draws exceed 1e-6 across '
+                        f'{len(changed)} independently optimized terminal pairs. ')
+                files.extend([('ma','models/user-gaps.json'),('ma','models/user_gap.py')])
+                todo = 'Check the original location-error distribution and geometry bank.'
+            else:
+                need(all(t['same_position_rate_error'] < 1e-8 for t in groups), 'disturbed receivers')
+                paired = max(t['paired_draw_gap'] for t in groups)
+                outside = sum(sum(r['either']) for r in rows)
+                need(outside > 0, 'post-motion stress')
+                kind = 'antenna offsets'
+                gaps = self.read('ma','models/motion-gaps')['rows']
+                need(all(t['same_location']<1e-8 for t in gaps), 'same disturbed position')
+                gates = 'CKD-' + ('D' if gaps else 'K' if paired <= 1e-6 else 'P') + 'D'
+                note = (f'{outside:,} of 20,400 realized arrays violate a box or separation limit. No clipping. '
+                        f'{sum(t["count"] for t in gaps)} paired draw differences exceed 1e-6. ')
+                files.extend([('ma','models/motion-gaps.json'),('ma','models/motion_gap.py')])
+                todo = 'Check the original handling of boundary violations and the commanded versus realized positions.'
+            return (kind, 'geometries', count, count, gates,
+                    note + f'{draws:,} rates including shared zero. Largest reference difference {peak:.6f} bit/s/Hz.',
+                    todo, [('ma','models/'+name+'.json'), ('ma','models/POSITIONS.md')]+files)
         else:
             item = 'Separate the statistical ordering from the fixed-ensemble search with all grid sizes.'
         return ('source record', 'geometries', None, count, 'CUUUUU',

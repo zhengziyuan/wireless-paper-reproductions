@@ -174,7 +174,7 @@ def improvement(x,g,rho,a):
     return value,grad
 
 
-def solve_row(t,k,extent,stats):
+def solve_row(t,k,extent,stats,vertices=False):
     val,g,rho,a=stats
     A,h,tol=faces(t,k,extent)
     x=g/rho[:,None] if a is None else unconstrained(g,rho,a)
@@ -201,6 +201,39 @@ def solve_row(t,k,extent,stats):
     primal=((A@x[:,:,None])[:,:,0]-h).max(axis=1)
     limit=1e-10*np.maximum(1,abs(val))
     valid=np.isfinite(inc+gap+primal)&(primal<=tol)&(gap<=.15*limit)&(inc>=-1e-13)
+    # A vertex can be certified by two nonnegative multipliers. Try only
+    # the first face and the largest remaining violation, then fall back to
+    # the complete scalar routine for anything still unresolved.
+    corner=np.flatnonzero(~valid&take&(primal>tol))
+    if vertices and len(corner):
+        b=(A[corner]@x[corner,:,None])[:,:,0]-h[corner]
+        other=b.argmax(axis=1)
+        one=normal[corner]
+        two=A[corner,other]
+        cross=one[:,0]*two[:,1]-two[:,0]*one[:,1]
+        eligible=abs(cross)>1e-8
+        r=corner[eligible]
+        if len(r):
+            u=one[eligible];v=two[eligible];det=cross[eligible]
+            first=bound[r];second=h[r,other[eligible]]
+            point=np.column_stack(((first*v[:,1]-second*u[:,1])/det,
+                                   (second*u[:,0]-first*v[:,0])/det))
+            cert=(A[r]@point[:,:,None])[:,:,0]-h[r]
+            viol=cert.max(axis=1)
+            with np.errstate(invalid='ignore',divide='ignore'):
+                value,w=improvement(point,g[r],rho[r],None if a is None else a[r])
+                la=np.maximum(0.,(w[:,0]*v[:,1]-w[:,1]*v[:,0])/det)
+                lb=np.maximum(0.,(w[:,1]*u[:,0]-w[:,0]*u[:,1])/det)
+                res=w-la[:,None]*u-lb[:,None]*v
+                room=la*abs(first-(u*point).sum(1))+lb*abs(second-(v*point).sum(1))
+                rem=room+(abs(res)*(extent+abs(t[r,k]+point))).sum(axis=1)
+            use=np.isfinite(value+rem+viol)&(viol<=tol[r])&(rem<=.15*limit[r])&(value>=-1e-13)
+            winners=r[use]
+            valid[winners]=True
+            x[winners]=point[use]
+            inc[winners]=value[use]
+            gap[winners]=rem[use]
+            primal[winners]=viol[use]
     misses=np.flatnonzero(~valid)
     if len(misses):
         from coordinate_exact import solve
@@ -218,7 +251,7 @@ def solve_row(t,k,extent,stats):
 
 
 
-def run_group(scenes,n,mode,cap=10000):
+def run_group(scenes,n,mode,cap=10000,vertices=False):
     """Preserve sequential coordinates and compact only the finished rows."""
     from physics import STOP,fixed_positions
     check(cap==10000 and STOP==5e-5,'published search contract')
@@ -250,7 +283,7 @@ def run_group(scenes,n,mode,cap=10000):
             else:
                 check(np.max(abs(last-stage[0]))<=1e-8,'first update objective')
             previous=stage[0]
-            delta,increment,rare,gap,primal=solve_row(t,k,extent,stage)
+            delta,increment,rare,gap,primal=solve_row(t,k,extent,stage,vertices)
             fallback[ids]+=rare
             certificate[ids,0]=np.maximum(certificate[ids,0],gap)
             certificate[ids,1]=np.maximum(certificate[ids,1],primal)
