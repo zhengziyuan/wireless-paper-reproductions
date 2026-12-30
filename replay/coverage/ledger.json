@@ -3894,7 +3894,7 @@
     "stopping": "difference",
     "cross_language": "partial",
     "reference": "difference",
-    "finding": "Original RGD caps at 19 of 1000 channels. The longer runs are separate. Panel b at six users. On shared PCG64 inputs 39 of 55 comparable readings exceed bounds. One 10 dB draw at U=3 is infeasible.",
+    "finding": "Original RGD caps at 19 of 1000 channels. The longer runs are separate. Panel b at six users. On shared PCG64 inputs 39 of 55 comparable readings exceed bounds. One 10 dB draw at U=3 is infeasible. Under the reconstructed law 13 of 60 marks exceed the joint 95% ceilings for full means of 1000 independent draws, even with cooperating receivers.",
     "remaining": "Resolve the infeasible point and complete the other user settings.",
     "evidence": [
       "strict/validation/hotspot-instantaneous-20261229/comparison.json",
@@ -3903,7 +3903,10 @@
       "strict/validation/hotspot-instantaneous-20261229/bounds.json",
       "strict/validation/hotspot-instantaneous-20261229/BOUNDS.md",
       "strict/validation/hotspot-instantaneous-20261229/axes/results.json",
-      "strict/validation/hotspot-instantaneous-20261229/axes/README.md"
+      "strict/validation/hotspot-instantaneous-20261229/axes/README.md",
+      "strict/validation/hotspot-instantaneous-20261229/population/README.md",
+      "strict/validation/hotspot-instantaneous-20261229/population/report.json",
+      "strict/validation/hotspot-instantaneous-20261229/population/PROOF.md"
     ]
   },
   {
@@ -3923,7 +3926,7 @@
     "stopping": "difference",
     "cross_language": "partial",
     "reference": "difference",
-    "finding": "Original RGD caps at 15 of 1000 channels. The longer runs are separate. Panel b at six users. On shared PCG64 inputs 39 of 55 comparable readings exceed bounds. One 10 dB draw at U=3 is infeasible.",
+    "finding": "Original RGD caps at 15 of 1000 channels. The longer runs are separate. Panel b at six users. On shared PCG64 inputs 39 of 55 comparable readings exceed bounds. One 10 dB draw at U=3 is infeasible. Under the reconstructed law 13 of 60 marks exceed the joint 95% ceilings for full means of 1000 independent draws, even with cooperating receivers.",
     "remaining": "Resolve the infeasible point and complete the other user settings.",
     "evidence": [
       "strict/validation/hotspot-instantaneous-20261229/native-comparison.json",
@@ -3932,7 +3935,10 @@
       "strict/validation/hotspot-instantaneous-20261229/bounds.json",
       "strict/validation/hotspot-instantaneous-20261229/BOUNDS.md",
       "strict/validation/hotspot-instantaneous-20261229/axes/results.json",
-      "strict/validation/hotspot-instantaneous-20261229/axes/README.md"
+      "strict/validation/hotspot-instantaneous-20261229/axes/README.md",
+      "strict/validation/hotspot-instantaneous-20261229/population/README.md",
+      "strict/validation/hotspot-instantaneous-20261229/population/report.json",
+      "strict/validation/hotspot-instantaneous-20261229/population/PROOF.md"
     ]
   },
   {
@@ -4110,12 +4116,15 @@
     "stopping": "unverified",
     "cross_language": "checked",
     "reference": "difference",
-    "finding": "517 shared draws exceed the protected power budget. 39 of 55 comparable readings exceed upper bounds. Panel b repeats AO20.",
+    "finding": "517 shared draws exceed the protected power budget. 39 of 55 comparable readings exceed upper bounds. Panel b repeats AO20. Under the reconstructed law 35 of 85 marks exceed the joint 95% ceilings for full means of 1000 independent draws, even with cooperating receivers.",
     "remaining": "Resolve infeasible samples, then run the actual optimizer sweeps.",
     "evidence": [
       "strict/validation/hotspot-instantaneous-20261229/axes/results.json",
       "strict/validation/hotspot-instantaneous-20261229/axes/README.md",
-      "strict/validation/hotspot-instantaneous-20261229/reference.json"
+      "strict/validation/hotspot-instantaneous-20261229/reference.json",
+      "strict/validation/hotspot-instantaneous-20261229/population/README.md",
+      "strict/validation/hotspot-instantaneous-20261229/population/report.json",
+      "strict/validation/hotspot-instantaneous-20261229/population/PROOF.md"
     ]
   },
   {
@@ -4135,12 +4144,15 @@
     "stopping": "unverified",
     "cross_language": "checked",
     "reference": "difference",
-    "finding": "517 shared draws exceed the protected power budget. 39 of 55 comparable readings exceed upper bounds. Panel b repeats AO20.",
+    "finding": "517 shared draws exceed the protected power budget. 39 of 55 comparable readings exceed upper bounds. Panel b repeats AO20. Under the reconstructed law 35 of 85 marks exceed the joint 95% ceilings for full means of 1000 independent draws, even with cooperating receivers.",
     "remaining": "Resolve infeasible samples, then run the actual optimizer sweeps.",
     "evidence": [
       "strict/validation/hotspot-instantaneous-20261229/axes/results.json",
       "strict/validation/hotspot-instantaneous-20261229/axes/README.md",
-      "strict/validation/hotspot-instantaneous-20261229/reference.json"
+      "strict/validation/hotspot-instantaneous-20261229/reference.json",
+      "strict/validation/hotspot-instantaneous-20261229/population/README.md",
+      "strict/validation/hotspot-instantaneous-20261229/population/report.json",
+      "strict/validation/hotspot-instantaneous-20261229/population/PROOF.md"
     ]
   },
   {
@@ -4160,14 +4172,17 @@
     "stopping": "partial",
     "cross_language": "checked",
     "reference": "difference",
-    "finding": "The first aperture has four separately documented continuations. Only 279 states are available at the second. Both implementations check ceilings below all 35 readings on the reconstructed channel bank.",
+    "finding": "The first aperture has four separately documented continuations. Only 279 states are available at the second. Both implementations check ceilings below all 35 readings on the reconstructed channel bank. Under the reconstructed law 10 of 35 marks exceed the joint 95% ceilings for full means of 1000 independent draws, even with cooperating receivers.",
     "remaining": "Complete the remaining independent trials at all seven apertures.",
     "evidence": [
       "strict/validation/hotspot-fig9-20261229/completed.json",
       "strict/validation/hotspot-fig9-20261229/matlab-replay.json",
       "strict/validation/hotspot-fig9-20261229/README.md",
       "strict/validation/hotspot-instantaneous-20261229/BOUNDS.md",
-      "strict/validation/hotspot-instantaneous-20261229/bounds.json"
+      "strict/validation/hotspot-instantaneous-20261229/bounds.json",
+      "strict/validation/hotspot-instantaneous-20261229/population/README.md",
+      "strict/validation/hotspot-instantaneous-20261229/population/report.json",
+      "strict/validation/hotspot-instantaneous-20261229/population/PROOF.md"
     ]
   },
   {
@@ -4187,14 +4202,17 @@
     "stopping": "unverified",
     "cross_language": "partial",
     "reference": "difference",
-    "finding": "MATLAB rechecks 7,650 saved rate sums and four lifted steps. Both implementations check ceilings below all 35 readings on the reconstructed channel bank.",
+    "finding": "MATLAB rechecks 7,650 saved rate sums and four lifted steps. Both implementations check ceilings below all 35 readings on the reconstructed channel bank. Under the reconstructed law 10 of 35 marks exceed the joint 95% ceilings for full means of 1000 independent draws, even with cooperating receivers.",
     "remaining": "Complete the remaining independent trials at all seven apertures.",
     "evidence": [
       "strict/validation/hotspot-fig9-20261229/completed.json",
       "strict/validation/hotspot-fig9-20261229/matlab-replay.json",
       "strict/validation/hotspot-fig9-20261229/README.md",
       "strict/validation/hotspot-instantaneous-20261229/BOUNDS.md",
-      "strict/validation/hotspot-instantaneous-20261229/bounds.json"
+      "strict/validation/hotspot-instantaneous-20261229/bounds.json",
+      "strict/validation/hotspot-instantaneous-20261229/population/README.md",
+      "strict/validation/hotspot-instantaneous-20261229/population/report.json",
+      "strict/validation/hotspot-instantaneous-20261229/population/PROOF.md"
     ]
   },
   {

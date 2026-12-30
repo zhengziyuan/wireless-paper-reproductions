@@ -310,6 +310,23 @@ class Evidence:
                 [('cp','per-user.json'), *base])
 
     def hotspot(self, n, l):
+        prior = self.hotspot_records(n, l)
+        if n not in (4,8,9):
+            return prior
+        population = self.read('hi','population/report')
+        labels = {4: ('4a','4b'), 8: ('8a','8b'), 9: ('9',)}[n]
+        scope = [r for r in population['rows'] if r['panel'] in labels]
+        count = len(scope)
+        exceptions = sum(r['above']['simultaneous_95'] for r in scope)
+        need(count == {4:60,8:85,9:35}[n] and exceptions == {4:13,8:35,9:10}[n]
+             and sum(r['above']['simultaneous_95'] for r in population['rows']) == 58,
+             'channel-law simultaneous bound')
+        text = (f" Under the reconstructed law {exceptions} of {count} marks exceed the joint 95% "
+                "ceilings for full means of 1000 independent draws, even with cooperating receivers.")
+        proof = [('hi','population/README.md'),('hi','population/report.json'),('hi','population/PROOF.md')]
+        return (*prior[:5],prior[5]+text,prior[6],prior[7]+proof)
+
+    def hotspot_records(self, n, l):
         if 2 <= n <= 7:
             h = 'comparison' if l == 'python' else 'native-comparison'
             q = self.read('hi', h)

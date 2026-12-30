@@ -1,6 +1,6 @@
 # Feasible sum rates on the reconstructed channels
 
-[All numerical certificates](bounds.json) · [Python check](bound_summary.py) · [MATLAB fixed phases](check_ceiling.m) · [MATLAB arbitrary phases](check_upper.m)
+[All numerical certificates](bounds.json) · [Python check](bound_summary.py) · [MATLAB fixed phases](check_ceiling.m) · [MATLAB arbitrary phases](check_upper.m) · [From fixed samples to the channel distribution](population/README.md)
 
 **For these particular 1,000 draws per setting, an optimizer change alone cannot close 40 mean-rate discrepancies.** After allowing four image pixels of reading error, the smallest remaining difference is 0.45669 bit/s/Hz at six users in Figure 4b, and 5.14258 bit/s/Hz in Figure 9. The inequalities below use the declared six-user geometry, finite Rician model and common 100 W budget. They say nothing conclusive about a different channel draw, different channel normalization or the unrecovered historical geometry.
 

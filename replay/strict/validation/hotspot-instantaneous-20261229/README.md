@@ -1,6 +1,6 @@
 # Hotspot satellite downlink with instantaneous CSI
 
-[Run a case](REPLAY.md) · [Data and assumptions](EVIDENCE.md) · [Optimization methods](SOLVERS.md) · [Power and rate bounds](BOUNDS.md) · [User and Rician sweeps](axes/README.md) · [Python results](comparison.json) · [MATLAB results](native-comparison.json)
+[Run a case](REPLAY.md) · [Data and assumptions](EVIDENCE.md) · [Optimization methods](SOLVERS.md) · [Power and rate bounds](BOUNDS.md) · [User and Rician sweeps](axes/README.md) · [Bounds independent of the seed](population/README.md) · [Python results](comparison.json) · [MATLAB results](native-comparison.json)
 
 The two independent simulations give nearly the same average rates for six hotspot users at 20 dB. Both give **lower rates than the five Figure 4b readings**. Each language ran 1,000 channels, with common inputs across the methods in that language. Phase descent reached its original iteration limit on 19 Python channels and 15 MATLAB channels. All those endpoints are in the comparisons. Neither bank passes the full stopping requirement.
 

@@ -26,6 +26,7 @@ CHECKS = {
         CHAPTER / 'test_native.py', CHAPTER / 'native_figure.py',
         CHAPTER / 'test_bounds.py', CHAPTER / 'draw_bound.py',
         CHAPTER / 'axes/test_axis.py', CHAPTER / 'axes/axis_figure.py',
+        CHAPTER / 'population/test_population.py', CHAPTER / 'population/plot_evidence.py',
         CASE13 / 'verify_case13.py', CASE13 / 'test_case13.py',
         GRID / 'verify_grid.py', GRID / 'grid_totals.py', GRID / 'test_grid.py',
     ],
