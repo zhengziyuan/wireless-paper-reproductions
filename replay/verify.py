@@ -25,6 +25,7 @@ CHECKS = {
         CHAPTER / 'test_chapter.py', CHAPTER / 'figures.py',
         CHAPTER / 'test_native.py', CHAPTER / 'native_figure.py',
         CHAPTER / 'test_bounds.py', CHAPTER / 'draw_bound.py',
+        CHAPTER / 'axes/test_axis.py', CHAPTER / 'axes/axis_figure.py',
         CASE13 / 'verify_case13.py', CASE13 / 'test_case13.py',
         GRID / 'verify_grid.py', GRID / 'grid_totals.py', GRID / 'test_grid.py',
     ],
@@ -32,6 +33,7 @@ CHECKS = {
         SENSING / 'census.py', SENSING / 'subgates.py', SENSING / 'measure.py',
         SENSING / 'profiles.py', SENSING / 'test_sensing.py',
         CLOSED / 'test_closed.py', CLOSED / 'panels.py',
+        CLOSED / 'preprint/test_v1.py', CLOSED / 'preprint/show_readings.py',
     ],
     'cooperative-satcom': [
         ROOT / 'tables' / 'satellite.py', COOPERATIVE / 'identities.py', COOPERATIVE / 'compare.py',

@@ -1,6 +1,6 @@
 # Hotspot satellite downlink with instantaneous CSI
 
-[Run a case](REPLAY.md) · [Data and assumptions](EVIDENCE.md) · [Optimization methods](SOLVERS.md) · [Power and rate bounds](BOUNDS.md) · [Python results](comparison.json) · [MATLAB results](native-comparison.json)
+[Run a case](REPLAY.md) · [Data and assumptions](EVIDENCE.md) · [Optimization methods](SOLVERS.md) · [Power and rate bounds](BOUNDS.md) · [User and Rician sweeps](axes/README.md) · [Python results](comparison.json) · [MATLAB results](native-comparison.json)
 
 The two independent simulations give nearly the same average rates for six hotspot users at 20 dB. Both give **lower rates than the five Figure 4b readings**. Each language ran 1,000 channels, with common inputs across the methods in that language. Phase descent reached its original iteration limit on 19 Python channels and 15 MATLAB channels. All those endpoints are in the comparisons. Neither bank passes the full stopping requirement.
 
@@ -31,7 +31,7 @@ These conclusions depend on the reconstructed coordinates, propagation model, po
 | 5 | [Sum-rate CDFs](sum-cdf.svg) from 1,000 observations per method | All 15 calculated quantiles fall below the plotted intervals in each language. Fourteen are bounded below the readings on the Python bank even without the solver outputs. |
 | 6 | Thirty per-user bars in each results file | None match within the image allowances. |
 | 7 | [Per-user CDFs](hu-cdf.svg) over 6,000 values per method | Both languages overlap 5 of 12 readings in 7a and 2 of 12 in 7b. The filenames and captions disagree on the satellite factors. Both assignments remain visible. |
-| 4 and 8 | [Source coordinates](reference.json) and [plot calibrations](source_marks.py) | Only the six-user Figure 4b point above has both complete optimizer banks here. |
+| 4 and 8 | [Power and rate checks on all 29 settings](axes/README.md) | Seven settings include infeasible channels. Of 110 comparable readings, 78 exceed conditional upper bounds. Only the six-user Figure 4b point above has both complete optimizer banks here. |
 ## What stopped and what was checked
 
 The [Python pages](observed-0000.json) retain 330 early returns, 23 recovered interruptions and 647 new realizations. The [MATLAB pages](native-0000.json) use an independent Twister stream. MATLAB also checks 6,020 observations from the Python stream, including sensitivity records, and can reconstruct the received powers from 4,038 retained precoder matrices. The two older AO20 summaries at indices 148 and 334 have no saved precoders. The [solver log summary](EVIDENCE.md) retains 19,684 Python precision warnings.

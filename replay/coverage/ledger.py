@@ -109,9 +109,24 @@ class Evidence:
         need(len(sc['jobs']) == len(plan['points']) == 92, 'closed forms')
         ok = sum(bool(sc['jobs'][i]['defined']) for i in group)
         closed = [('sc', 'verification.json'), ('sc', 'settings.json'), ('sc', 'README.md')]
+        edition = self.read('sc','preprint/check')
+        supplement = [('sc','preprint/README.md'),('sc','preprint/check.json')]
+        need(len(edition['rows']) == 212 and len(edition['lower_envelopes']) == 17, 'v1 coordinates')
+        text = ''
+        if n in (2,3) or 7 <= n <= 14:
+            closed += supplement
+            if n in (2,3):
+                beam = edition['beams']
+                z = beam['closed'] if n == 2 else beam['selected']['851' if l == 'python' else '3072']
+                text = f" Against preprint v1, {z['sinr_matches']} of 9 SINR labels match and the maximum gap is {z['max_sinr']:.4f} dB."
+            else:
+                v1 = edition['summary'][str(n-3)]
+                text = f" Preprint v1 Fig. {n-3} shares {v1['matched_designs']} settings. Its readings are version-specific."
+                if n in (11,12):
+                    text += ' Its equal-size point exceeds the single-pattern interference bound.'
         if n == 2:
-            return ('field evaluation', 'angular maps', 9, 9, 'CKK-KU',
-                    'Nine closed-form patterns use provisional single-PRI noise.',
+            return ('field evaluation', 'angular maps', 9, 9, 'CKK-KP',
+                    'Nine closed-form patterns use provisional single-PRI noise.'+text,
                     'Bind the original angular surface and confirm receiver units.', closed)
         if n in (3, 5, 6):
             counts = self.read('sf', 'summary')[l]
@@ -123,9 +138,10 @@ class Evidence:
                     'The selected Python run passes its stored tests.'))
             if n in (5, 6):
                 msg += ' The shared Figure 3 run is counted once.'
-            return ('stored residuals', 'starts', total, 6000, 'CPPDPU', msg,
+            return ('stored residuals', 'starts', total, 6000, 'CPPDPP' if n == 3 else 'CPPDPU', msg+text,
                     'Verify unarchived intermediate states and the original plotted values.',
-                    [('sf','summary.json'), ('sf','subgates.json'), ('sf','averages.json'), ('sf','README.md')])
+                    [('sf','summary.json'), ('sf','subgates.json'), ('sf','averages.json'), ('sf','README.md')]
+                    + (supplement if n == 3 else []))
         if n == 4:
             need(len(sc['pslr'][l]['peak']) == 9, 'sidelobes')
             return ('objective check', 'optimized patterns', None, 9, 'CPPUKU',
@@ -136,14 +152,14 @@ class Evidence:
             return ('closed form', 'defined closed forms', ok, len(group),
                     'CKK-KU' if n != 12 else 'CDP-KU',
                     'Single-PRI noise. ' + ('One equal-size setting is singular.' if n == 12 else
-                                           'The geometry permits the closed form.'),
+                                           'The geometry permits the closed form.') + text,
                     'Complete the optimized baseline and compare the original figure.', closed)
         note = 'The closed-form comparator is available at '+str(ok)+' of '+str(len(group))+' labels.'
         if n == 15:
             note += ' The 24 readouts exceed the conditional coherent bound by 11.54 to 19.91 dB.'
             closed.insert(0, ('sc','figure15.json'))
         return ('conditional calculation', 'optimized configurations', None, len(group),
-                'CPPUKC' if n == 15 else 'CPPUKU', note,
+                'CPPUKC' if n == 15 else 'CPPUKU', note+text,
                 ('Confirm noise and echo conventions and run the quantized RIS baselines.' if n >= 15 else
                  'Verify all optimization starts and their individual stopping records.'), closed)
 
@@ -225,8 +241,16 @@ class Evidence:
             note = f'Original RGD caps at {limits} of {count} channels. The longer runs are separate. '
             ep = q['endpoints']
             if n == 4:
-                return (mode,'channel realizations',count,12000,'CPPPPD',note+'Panel b at six users. All five readings exceed the bounds on the reconstructed Python bank.',
-                        'Complete both full user sweeps and address plotted differences.',src)
+                z = self.read('hi','axes/results')['axes']
+                panels = [z[k] for k in ('4a','4b')]
+                ruled = sum(t['infeasible'] for v in panels for t in v['points'])
+                matched = sum(v['comparable']for v in panels)
+                above = sum(v['above']for v in panels)
+                need(ruled == 1 and matched == 55, 'Figure 4 power constraints')
+                return (mode,'channel realizations',count,12000,'CPPDPD',
+                        note+f'Panel b at six users. On shared PCG64 inputs {above} of {matched} comparable readings exceed bounds. One 10 dB draw at U=3 is infeasible.',
+                        'Resolve the infeasible point and complete the other user settings.',
+                        src+[('hi','axes/results.json'),('hi','axes/README.md')])
             if n == 5:
                 matches = sum(z['decision']=='overlap' for t in ep['figure5'].values() for z in t)
                 return (mode,'channel realizations',count,1000,'CKKDKD',
@@ -237,11 +261,19 @@ class Evidence:
                         note+f'{nbar} of 30 HU means within plot intervals.',todo,src)
             return (mode,'channel realizations',count,2000,'CPPPPD',
                     note+'Six users pooled at 20 dB. Files and captions give opposite Rician factors.',
-                    'Add 10 dB and resolve the panel labels.',src+[('hi','user-readings.json')])
+                    'Add 10 dB and resolve the panel labels.',src+[('hi','user-readings.json'),('hi','axes/results.json')])
         if n == 8:
-            return ('reference readings','channel realizations',None,17000,'CUUUUP',
-                    'Nine six-user and eight single-user Rician factors have source ordinates. Panel b repeats AO20 in its legend.',
-                    'Bind the two complete sweeps at their stated satellite factors.',[('hi','reference.json')])
+            z = self.read('hi','axes/results')['axes']
+            panels = [z[k] for k in ('8a','8b')]
+            count = sum(len(v['points'])for v in panels)*1000
+            ruled = sum(t['infeasible']for v in panels for t in v['points'])
+            above = sum(v['above']for v in panels)
+            eligible = sum(v['comparable']for v in panels)
+            need(ruled==517 and eligible==55, 'Figure 8 power constraints')
+            return ('rate bounds','shared channels tested',count,17000,'CKDUKD',
+                    f'{ruled} shared draws exceed the protected power budget. {above} of {eligible} comparable readings exceed upper bounds. Panel b repeats AO20.',
+                    'Resolve infeasible samples, then run the actual optimizer sweeps.',
+                    [('hi','axes/results.json'),('hi','axes/README.md'),('hi','reference.json')])
         if n == 10:
             rows = self.read('h10','totals')
             item = rows[l]
