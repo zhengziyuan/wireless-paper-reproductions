@@ -64,6 +64,10 @@ class Evidence:
         native = l == 'matlab'
         counts = self.read('cm', 'checks')['groups']
         historical = self.read('cm', 'record-checks')
+        other = self.read('cm','preprint/assessment')
+        pages = [('cm','preprint/README.md'), ('cm','preprint/assessment.json')]
+        need(len(other['rows']) == 756 and len(other['two_users']) == 9
+             and sum(q['pairs'] for q in other['two_users']) == 17033, 'preprint scan')
         if n in (7, 8):
             group = str(n) + ('mat' if native else 'py')
             parts = [counts[group+'-'+method] for method in ('MIS', 'SMS')]
@@ -81,10 +85,17 @@ class Evidence:
                 note += 'The maximum EPS difference is below 2.58e-7.'
             else:
                 note += 'Same-input field checks do not establish original orientation.'
+            measured = other['angles'][str(n-1)][l]
+            note += f" Preprint v1 Fig. {n-1}, {measured['above']} of {measured['count']} angular values miss 1e-5."
             return ('start records', 'starts', starts, 12000, 'CKP'+('D' if native else 'C')+'K'+
                     ('D' if n == 8 else 'P'), note,
-                    'Resolve the printed stopping rule and identify the original scene and element ordering.', evidence)
+                    'Resolve the printed stopping rule and identify the original scene and element ordering.', evidence+pages)
         dims = self.read('cm','dimensions')[str(n)]
+        subset = [v for v in other['rows'] if v['v1']==n-1]
+        need(len(subset)==dims['configurations'], 'cross-version mapping')
+        exceeded = sum(t.get('model',{}).get('excluded',False) for t in subset)
+        note = (f" Preprint v1 Fig. {n-1}, {exceeded} of {len(subset)} readings exceed bounds under the stated axes."
+                if n != 9 else ' Preprint v1 has 600 normalized gains. The six ratios inferred from two other plots fall outside their label intervals.')
         todo = 'Evaluate all starts per configuration and compare the published ordinate.'
         if n == 11:
             status = historical['paused']
@@ -92,15 +103,16 @@ class Evidence:
             return ('partial results' if not native else 'selected replay', 'starts', None if native else status['recorded_count'],
                     status['expected'], 'CPPPPU' if not native else 'CPPU'+'PU',
                     ('MATLAB re-evaluates selected designs only.' if native else
-                     'One complete configuration and the prefix of the next are recorded. Processing remains paused.'),
+                     'One complete configuration and the prefix of the next are recorded. Processing remains paused.')
+                    + note + ' Exact two-user controls are separate from the start count.',
                     'Preserve all 29 placements. Resolve the interruption before considering continuation.',
-                    [('cm','record-checks.json'),('cm','matlab-f11.json'),('cm','README.md')])
+                    [('cm','record-checks.json'),('cm','matlab-f11.json'),('cm','README.md')]+pages)
         number = {9: 600, 10: 108}[n]
         need(dims['configurations'] == number and dims['starts_per_language'] == 12000*number,
              'MIS configuration budget')
-        return ('input plan', 'configurations with complete optimization', None, number,
-                'CPPUUU', 'The aperture dimensions and index mapping are checked.', todo,
-                [('cm','dimensions.json'),('cm','configurations.json'),('cm','README.md')])
+        return ('configuration and bound checks', 'configurations with complete optimization', None, number,
+                'CPPUKU', 'The aperture dimensions and index mapping are checked.'+note, todo,
+                [('cm','dimensions.json'),('cm','configurations.json'),('cm','README.md')]+pages)
 
     def sensing(self, n, l):
         sc = self.read('sc', 'verification')
@@ -167,21 +179,50 @@ class Evidence:
     def rotatable(self, n, l):
         family, = (g for g in read(HERE/'isac-plan.json') if n in g['source_figures'])
         total = family['original_full_AO_jobs_per_language']
-        if n not in (3, 5, 7):
-            return ('input plan', 'scheme-channel solutions', None, total, 'CUUUUU',
-                    f"{family['original_points']} settings with 100 channels each and six designs per channel.",
-                    'Bind all original returns and block-level stopping tests before averaging.',
-                    [('coverage','isac-plan.json'), ('is','README.md')])
+        tests = self.read('is','curves/relationships')
+        limits = self.read('is','curves/limits')
+        native = self.read('is','curves/matlab')
+        groups = self.read('is','curves/arrays')
+        need(groups['total'] == 11200 and groups['matched'] == 500 and native['geometry']['rate_count'] == 2000,
+             'ISAC regenerated plan')
+        need(native['identity']['misses'] == [t['misses'] for t in tests['totals']] == [0,0,0,0,16],
+             'utility comparisons')
+        refs = [('is','curves/README.md'), ('is','curves/readings.json'), ('is','curves/relationships.json'),
+                ('is','curves/limits.json'), ('is','curves/matlab.json'), ('coverage','isac-plan.json')]
+        flag = 'P'
+        if n == 17:
+            profiles = list(tests['tradeoff'].values())
+            need(sum(t['vertices'] for t in profiles) == 106 and
+                 sum(t['unsupported'] for t in profiles) == 63, 'tradeoff support')
+            note = ('106 v2 markers on four curves. Under a common feasible set, 63 cannot be global maxima '
+                    'at any of the 37 weights among the observed points. Local optima remain possible.')
+        elif n >= 14:
+            note = '16 of 66 v2 rotation triples miss the utility identity. Three shared settings also differ in utility.'
+            flag = 'D'
+        else:
+            first = family['source_figures'][0]
+            pts = [t for t in limits['fixed'] if t['first'] == first]
+            need(len(pts) == 5, 'fixed BS power/size sweep')
+            note = 'All 30 v2 utility identities hold within chart precision.'
+            if n in (6,7,10,13):
+                misses = sum(t['bridge_off_shortfall'] > 0 for t in pts)
+                note += f' {misses} of five fixed-BS No-RIS readings fall below the reconstructed bridge-off NMSE bound.'
+                flag = 'D'
+                if n == 10:
+                    note += ' The 7-antenna fixed BS with rotating RIS is also below a bank-specific lower bound.'
+        if n not in (3,5,7):
+            return ('chart and physical bounds', 'scheme-channel solutions', None, total, 'CPPUP'+flag, note,
+                    'Bind the intended sensing sectors and reflected paths. Check every original solve before averaging.', refs)
         states = self.read('is','diagnostics')['endpoints']
         need(len(states) == 30 and sum(not r['returned'] for r in states) == 3, 'ISAC missing vectors')
         states = [r for r in states if r['returned']]
         own = [r for r in states if r['lane'] == l]
         passes = sum(r['stored_full_stop'] is True for r in own)
         need(len(states) == 27 and len(own) == (21 if l == 'python' else 6), 'ISAC state count')
-        return ('selected states', 'scheme-channel solutions', len(own), total, 'CPPDPU',
-                f'{passes} of the {len(own)} inspected designs have a stored full stop. Earlier checks overlap this set.',
+        return ('selected states', 'scheme-channel solutions', len(own), total, 'CPPDP'+flag,
+                f'{passes} of the {len(own)} inspected designs have a stored full stop. Earlier checks overlap this set. '+note,
                 'Resolve unavailable vectors, SINR violations and the missing block histories before computing the mean.',
-                [('is','diagnostics.json'),('is','matlab-check.json'),('is','README.md')])
+                [('is','diagnostics.json'),('is','matlab-check.json'),('is','README.md')]+refs)
 
     def table(self, p, l):
         records = [r for r in self.read('tables','parameters')['source_rows'] if r['paper'] == p]
@@ -399,6 +440,36 @@ class Evidence:
                     'Complete the missing grids. The original selection target is unknown. Separate statistical and fixed-sample optima.',
                     [('ma','lattice/summary.json'),('ma','lattice/README.md'),('ma','lattice/ordered.json')]+files)
         if n <= 16:
+            base = n + n % 2
+            folder = f'models/pair{base}'
+            if (self.root/location('ma', folder+'/summary.json')).is_file():
+                data = self.read('ma', folder+'/summary')
+                mode = 'MRT' if n % 2 else 'ZF'
+                rec = data['decisions'][l][mode]
+                need(data['base'] == base and rec['geometries'] == count
+                     and rec['evaluations'] == 2000*rec['states'] and len(rec['worst']) == 2
+                     and 0 <= data['max_equivalence'] < 1e-8 and 0 <= data['max_cross_mean'],
+                     'correlated channel evaluation')
+                worst = [v['maximum'] for v in rec['worst']]
+                need(min(worst) > .1, 'unresolved reference discrepancy')
+                extra = []
+                changes = ''
+                cross = 'K'
+                if base == 14:
+                    records = [folder+f'/differences-{v}' for v in (5,10,15)]
+                    details = [t for path in records for t in self.read('ma',path)['examples'] if t['mode'] == mode]
+                    if details:
+                        cross = 'D'
+                        changes = f' {len(details)} cases exceed 1e-6 on a terminal draw. Scalar controls are separate.'
+                        extra = [('ma', path+'.json') for path in records]
+                return ('paired scattering models', 'geometries', rec['geometries'], count, 'CKKK'+cross+'D',
+                        f"{mode}, {rec['states']:,} states and {rec['evaluations']:,} rates for two models. "
+                        f"With initialization at tick 1 the maximum difference is {worst[0]:.6f} bit/s/Hz. "
+                        f"With the first completed sweep it is {worst[1]:.6f}. Stopped designs are held fixed."+changes,
+                        'Identify the original input bank and averaging convention.' +
+                        (' Resolve the dimension mismatch in the analytical ZF expression.' if mode == 'ZF' else ''),
+                        [('ma', folder+'/summary.json'), ('ma', folder+'/README.md'),
+                         ('ma','models/SCATTERING.md')]+files+extra)
             item = 'Evaluate both channel models on every accepted position.'
         elif n <= 18:
             item = 'Distinguish nominal and actual geometry across the full 51-point axes.'

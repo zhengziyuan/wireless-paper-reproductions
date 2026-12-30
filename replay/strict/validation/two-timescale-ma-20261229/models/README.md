@@ -1,4 +1,8 @@
-# Reference axes for Figures 13–20
+# Scattering, position errors and grid comparisons
+
+[Figures 13 and 14 · Eight antennas](pair14/README.md) · [Figures 15 and 16 · Six antennas](pair16/README.md) · [Scattering model and replay](SCATTERING.md) · [Figure 19 · Four-antenna grid search](../lattice/README.md)
+
+## Reference axes for Figures 13–20
 
 **图 17 和图 18 的原曲线各有 51 个横坐标。** 旧配置各列 11 个刻度，只覆盖其中每隔五个的点。图 19 从 D = 3 到 18，图 20 从 D = 3 到 12。本目录把论文读数与独立仿真分开。
 

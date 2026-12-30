@@ -4,7 +4,7 @@
 
 The checks below work offline with this directory and its listed dependencies. Fresh optimizer runs may also use the original implementations at the root of this repository. Each reported check has a stated numerical population and scope.
 
-**当前可复算**　热点卫星的瞬时信道实验给出逐信道速率上界。在重建的信道样本上，图 4b 六用户的 5 个读数和图 9 的 35 个读数均超出上界。图 9 首档已补齐 Python 的 1,000 个样本，第二档保留 279 个。图 10 的 18 个场景已全部独立求解。每种语言 243 个起点，合计 108,000 个速率。每种语言只有 10 dB、U＝2 的无 RIS 均值在读图容差内。可移动天线图 5、6 各 900 组已有核验依据，图 7、8、11 的 3,400 组全部核对，图 9、10、12 的 4,800 组已双语言核验。图 12 中有一组的 687 个 ZF 样本差异超过 10⁻⁶，另附标量求解对照。多星图 2 至 12 的 1,128 个坐标均从两种语言的逐用户结果复算。ISAC 核过 95 次线搜索试探和 27 个终态。MIS 通信已核对 75,452 个起点摘要。MIS 感知保留了两种语言各 6,000 个起点及所有失败分类。另附 90 组闭式解和两处公式奇点。
+**当前可复算**　热点卫星的瞬时信道实验给出逐信道速率上界。在重建的信道样本上，图 4b 六用户的 5 个读数和图 9 的 35 个读数均超出上界。图 9 首档已补齐 Python 的 1,000 个样本，第二档保留 279 个。图 10 的 18 个场景已全部独立求解。每种语言 243 个起点，合计 108,000 个速率。每种语言只有 10 dB、U＝2 的无 RIS 均值在读图容差内。可移动天线图 5、6 各 900 组已有核验依据，图 7、8、11 的 3,400 组全部核对，图 9、10、12 的 4,800 组已双语言核验。图 12 中有一组的 687 个 ZF 样本差异超过 10⁻⁶，另附标量求解对照。图 13 至 16 每种语言核过 474,290,000 个逐样速率。多星图 2 至 12 的 1,128 个坐标均从两种语言的逐用户结果复算。ISAC 核过 95 次线搜索试探和 27 个终态，另核了图 2 至 17 的 664 个读数和标记。MIS 通信已核对 75,452 个起点摘要，并求出两用户的最优相位。MIS 感知保留了两种语言各 6,000 个起点及所有失败分类。另附 90 组闭式解和两处公式奇点。
 
 ## Quick start
 
@@ -21,8 +21,11 @@ For a single paper use `python -B replay/verify.py --paper hotspot-satcom`. The 
 | Evidence | What can be checked |
 |---|---|
 | [MIS communications, Figures 7–11](strict/validation/mis-communications-20261229/README.md) | All 758 configurations, 75,452 start records including the original failures, 16,606 independently recomputed powers and the four discrepant Figure 8 lines |
+| [MIS communications, first preprint](strict/validation/mis-communications-20261229/preprint/README.md) | 3,636 readings, 17,033 exact two-user placement pairs and 124 weighted bounds. With the stated row and column axes, 19 readings exceed those limits. |
 | [Two-timescale movable antennas, Figures 3–8 and 11](strict/validation/two-timescale-ma-20261229/README.md) | Two 900-geometry power experiments, 3,400 pairs for Rician factors and user counts, 21,470,000 freshly checked rates in these three scans and a full five-scheme example |
 | [Movable antennas, Figures 9, 10 and 12](strict/validation/two-timescale-ma-20261229/AREA.md) | 4,800 pairs and 14,501,584 coordinate checks. Maximum plot differences are 4.480447, 2.708725 and 4.881944 bit/s/Hz. Includes an extra scalar check on the largest paired sample discrepancy |
+| [Movable antennas, Figures 13 and 14](strict/validation/two-timescale-ma-20261229/models/pair14/README.md) | Eight antennas, 133,424 accepted states per language and all 266,848,000 sample rates. Independent scalar checks preserve three ZF discrepancies. |
+| [Movable antennas, Figures 15 and 16](strict/validation/two-timescale-ma-20261229/models/pair16/README.md) | Both scattering models on all 103,721 states in each language, 207,442,000 draw-level rates per language and two tick conventions |
 | [Movable antennas, Figure 19](strict/validation/two-timescale-ma-20261229/lattice/README.md) | Statistical ranking and independent receiver checks for 700 Python and 208 MATLAB geometries. One ordered control evaluates all 3,024 placements on fixed draws |
 | [Movable antennas, Figures 13–20 reference](strict/validation/two-timescale-ma-20261229/models/README.md) | 14,864 vector readings with the original configuration labels. These reference points are separate from the simulation counts |
 | [MIS sensing, first preprint](strict/validation/mis-sensing-closed-20261229/preprint/README.md) | Recover 229 curve coordinates, check 18 beam labels and 108 closed-form comparisons, and distinguish the preprint's target grid from the revised one. |
@@ -34,6 +37,7 @@ For a single paper use `python -B replay/verify.py --paper hotspot-satcom`. The 
 | [MIS sensing, closed form and angular maps](strict/validation/mis-sensing-closed-20261229/README.md) | 189 labels, 92 distinct inputs, 27 maps and a conditional bound for 24 Figure 15 readings |
 | [MIS sensing, Figures 3, 5 and 6](strict/validation/mis-sensing-fig3-20261229/README.md) | 12,000 residual and feasibility records, complete failure classification, two selected designs and one diagnostic state, all 30 outer slots and 1,182,636 field values |
 | [Cooperative satellites, Figures 2–13](strict/validation/cooperative-figures-20261229/README.md) | Per-user SINRs for both implementations at 1,128 plotted positions, 36 historical timing measurements, four scalar counterexamples and a separate user-count diagnostic |
+| [Rotatable-array ISAC, Figures 2–17](strict/validation/rotatable-isac-20261229/curves/README.md) | 186 utility triples, 106 trade-off markers and 11,200 reconstructed inputs. Conditional sensing bounds exclude 18 of 21 fixed BS readings when the reflection is disabled |
 | [Rotatable-array ISAC, Figures 3, 5 and 7](strict/validation/rotatable-isac-20261229/README.md) | 27 terminal states, 95 line-search trials, 6,015 block decisions and an overlapping earlier audit of 285 available designs. No incomplete average is used |
 | [Figure 10, case 13](strict/validation/hotspot-fig10-case13-20261229/README.md) | The two independent optimizations, same-state MATLAB replay, 1,000 paired draws per selected design and differences from the journal figure |
 | [Implementation](strict/hotspot-satcom/README.md) | Corrected vector QT, phase updates, explicit starts, MATLAB commands and the Windows single-step worker |

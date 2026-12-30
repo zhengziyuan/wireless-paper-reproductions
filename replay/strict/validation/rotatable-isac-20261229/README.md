@@ -1,5 +1,7 @@
 # Rotatable-array ISAC
 
+[图 2–17 的原曲线、效用恒等式和感知界](curves/README.md)　按预印本 v2 的 186 组坐标核算，功率、阵元和用户数三类扫描的 120 组全部符合效用公式。旋转范围扫描中有 16 组超出读图余量。关闭整条反射路径时，固定基站的 21 项无 RIS 读数中有 18 项低于重建网格的 NMSE 下界。该结论依赖两个扇区的位置和感知路径的处理方式。
+
 [Four fixed geometries and designs](endpoints.json) · [Gradient and line-search diagnostics](diagnostics.json) · [MATLAB check](matlab-check.json) · [Earlier 60 inputs](earlier/summary.json)
 
 **复核结论**　图 3、5、7 对应的 b = 2 功率扫描中，新复核了 014、045、145、159 的 27 个可用终态。014 和 045 的 95 次线搜索试探全部用 80 位和 100 位十进制精度复算。045 原来的 80 次拒绝中有 69 次满足原 Armijo 判据，但沿原剩余预算继续的历史记录仍未收敛。先前的 60 个输入另列，共 285 个返回状态和 75 个缺失状态。数据集有交集，不可相加成新样本数。

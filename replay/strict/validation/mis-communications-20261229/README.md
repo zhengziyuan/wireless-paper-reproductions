@@ -1,6 +1,6 @@
 # MIS communications · Figures 7–11
 
-**图 8 的 MATLAB 全量结果已从保留记录中核实。** 两种语言各完成 6,000 个 MIS 和 6,000 个 SMS 起点。保留原来的 4,000 步失败组，100,000 步的计算另列。图 8 中只有 SMS 曲线落在全体读数容差内。四条 MIS 曲线的功率和已经能排除仅靠交换标签消除偏差的解释。图 11 的原进程保留暂停状态，表中列出已保存的全部 15,452 个起点。图 9、10 只完成几何与维度复核。
+**图 8 的 MATLAB 全量结果已从保留记录中核实。** 两种语言各完成 6,000 个 MIS 和 6,000 个 SMS 起点。保留原来的 4,000 步失败组，100,000 步的计算另列。图 8 中只有 SMS 曲线落在全体读数容差内。四条 MIS 曲线的功率和已经能排除仅靠交换标签消除偏差的解释。图 11 的原进程保留暂停状态，表中列出已保存的全部 15,452 个起点。另核对了[首版预印本](preprint/README.md)的 3,636 项读数，给出两名用户的最优相位和其余设置的功率上界。图 9、10 的全起点优化仍待补齐。
 
 [Paper](https://doi.org/10.1109/TWC.2025.3621083) · [Numerical checks](checks.json) · [Original implementations](https://github.com/zhengziyuan/wireless-paper-reproductions/tree/3c90ac18549e82651c3ee5ac411a60a0ae71056c/strict/mis-communications) · [Underlying model and errata](https://github.com/zhengziyuan/wireless-paper-reproductions/blob/3c90ac18549e82651c3ee5ac411a60a0ae71056c/strict/mis-communications/COMM_ERRATA.md)
 
@@ -63,6 +63,10 @@ For four unit-modulus elements and a single shifted phase θ, let G be the power
 Figure 7 uses a 1 × 2 array. With the printed 2 × 1 orientation the response would be even in azimuth, contradicting the displayed asymmetric beams. The [previous EPS check](figure7-historical.json) compared 1,080 samples and reported a 2.573 × 10⁻⁷ maximum error under a 10⁻⁵ gate. This replay binds that result to the same two selected Python starts and scores. The original EPS vectors are outside this package. The two languages now agree within 3.5 × 10⁻¹⁷ on the 361-point cut for the stored Figure 7 designs.
 
 Across the ten designs, a separate MATLAB field calculation checks 16,606 powers against Python, with maximum absolute error 2.31 × 10⁻¹³. The 64-element example has the largest same-state projected-residual difference, 3.11 × 10⁻¹¹. The actual computed residuals and original flags are kept separately.
+
+## Independent power limits
+
+[The first preprint and the physical bounds](preprint/README.md) cover 17,033 two-user offset pairs and 124 aperture and user-count settings. The preprint numbers its panels one lower than the journal catalogue. Under the printed axes, eight element-allocation and eleven user-count readings exceed the derived limits. After exchanging axes those conflicts disappear. This sensitivity check leaves the original records unchanged.
 
 ## Unfinished scans
 
