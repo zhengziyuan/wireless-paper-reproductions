@@ -18,7 +18,7 @@ The average sum rates below use the chapter numbering and units of bit/s/Hz. Eac
 | Two-stage | 17.2424 | 10.2162 | 10.2174 | 15.0888 |
 | AO at 100 | 19.2424 | 11.0060 | 11.0063 | 15.0888 |
 
-AO at a fixed budget uses the earlier stopped iterate if available. The largest difference between languages is 0.06993 bit/s/Hz at 20 updates. The direct and random-phase cases already differ from the source before phase optimization. Allowing any unit phase still leaves the lowest of the three optimized readings above the calculated upper bound. The [derivation and two implementations](BOUNDS.md) cover the six-user point and the seven separate [Figure 9 apertures](../hotspot-fig9-20261229/README.md).
+AO at a fixed budget uses the earlier stopped iterate if available. The largest difference between languages is 0.06993 bit/s/Hz at 20 updates. The direct and random-phase cases already differ from the source before phase optimization. Allowing any unit phase still leaves the lowest of the three optimized readings above the calculated upper bound. The [derivation and two implementations](BOUNDS.md) cover the six-user point and the seven separate [Figure 9 apertures](../hotspot-fig9-20261229/aperture/README.md).
 
 These conclusions depend on the reconstructed coordinates, propagation model, power constraints and particular channels. A different geometry or normalization can change the bounds. The published comparisons cannot identify the missing input choices.
 
@@ -31,7 +31,7 @@ These conclusions depend on the reconstructed coordinates, propagation model, po
 | 5 | [Sum-rate CDFs](sum-cdf.svg) from 1,000 observations per method | All 15 calculated quantiles fall below the plotted intervals in each language. Fourteen are bounded below the readings on the Python bank even without the solver outputs. |
 | 6 | Thirty per-user bars in each results file | None match within the image allowances. |
 | 7 | [Per-user CDFs](hu-cdf.svg) over 6,000 values per method | Both languages overlap 5 of 12 readings in 7a and 2 of 12 in 7b. The filenames and captions disagree on the satellite factors. Both assignments remain visible. |
-| 4 and 8 | [Power and rate checks on all 29 settings](axes/README.md) | Seven settings include infeasible channels. Of 110 comparable readings, 78 exceed conditional upper bounds. Only the six-user Figure 4b point above has both complete optimizer banks here. |
+| 4 and 8 | [Power and rate checks on all 29 settings](axes/README.md) | Seven settings include infeasible channels. Of 110 comparable readings, 78 exceed conditional upper bounds. Six users at 20 dB and the [shared 12 dB setting in Figures 8a and 9](../hotspot-fig9-20261229/aperture/README.md) have complete optimizer banks in each language. |
 ## What stopped and what was checked
 
 The [Python pages](observed-0000.json) retain 330 early returns, 23 recovered interruptions and 647 new realizations. The [MATLAB pages](native-0000.json) use an independent Twister stream. MATLAB also checks 6,020 observations from the Python stream, including sensitivity records, and can reconstruct the received powers from 4,038 retained precoder matrices. The two older AO20 summaries at indices 148 and 334 have no saved precoders. The [solver log summary](EVIDENCE.md) retains 19,684 Python precision warnings.

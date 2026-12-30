@@ -1,4 +1,6 @@
-# Hotspot satellites · Figure 9
+# Hotspot satellites · Figure 9 initial checkpoints and continuations
+
+[图 9](aperture/README.md) 七档各 1,000 个样本，Python 和 MATLAB 分别有 6,973、6,967 组满足全部停止条件。 本页保留换机前的记录和四处修复。完整结果见[七档对照表](aperture/README.md)。
 
 [Original checkpoints and method](EVIDENCE.md) · [4,000 elements](results-4000.json) · [8,000 elements](results-8000.json) · [Inputs for the four interrupted phase steps](recovery.json)
 
@@ -76,4 +78,4 @@ python -B recover_one.py 356 --solve
 python -B solve_tail.py 356 --solve
 ```
 
-The second command solves the failed SDP again. The third starts from its stored certified state, then runs the missing AO updates and the three comparators. It keeps output in memory. Fresh solvers can differ in rounding. A changed initialization or a missing certificate is reported as an error. These results cover one Python aperture setting. Chart agreement and independent native optimization of the full sweep remain open.
+The second command solves the failed SDP again. The third starts from its stored certified state, then runs the missing AO updates and the three comparators. It keeps output in memory. Fresh solvers can differ in rounding. A changed initialization or a missing certificate is reported as an error. These continuations complete the first Python aperture setting. The [full sweep](aperture/README.md) preserves this history and adds the remaining settings together with independent MATLAB solves. Chart discrepancies remain.

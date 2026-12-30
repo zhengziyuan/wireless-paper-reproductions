@@ -7,19 +7,43 @@ S=H*prev;target=diag(S(:,1:u));S(1:u+1:u*u)=0;
 I=1+sum(abs(S).^2,2);
 assert(max(abs(target./I-a))<1e-8);
 before=sum(log2(1+abs(target).^2./I));
-if isempty(warm), attempts=1;else, attempts=2;end
+balanced=isempty(warm);
+attempts=2;
 for j=1:attempts
     try
-        if j==attempts, init=initial(C,prev,a,gamma);else, init=warm;end
+        if j==1 && ~balanced
+            init=warm;
+        else
+            init=initial(C,prev,a,gamma);
+            if j==2 && balanced
+                init=rebalance(C,a,gamma,init);
+            end
+        end
         [W,y,steps]=newton(C,a,gamma,init);
         report=upper(C,W,a,gamma,exp(y(1:J+1)));
         assert(report(6)>=before-1e-6 && report(7)>=report(6)-1e-8);
         report=[report,steps,j-1];
         return
     catch ME
-        if j==attempts, rethrow(ME);end
+        if j==attempts || (balanced && ~strcmp(ME.identifier,'beam:descent'))
+            rethrow(ME)
+        end
     end
 end
+end
+
+function y=rebalance(C,a,gamma,y)
+% Only a cold start with no descent may retry here. Scaling the protected
+% prices and the power price together leaves their ratios fixed. The
+% desired amplitudes are roughly inverse in that scale. Bring a high-power
+% initializer closer to the budget before repeating the same Newton solve.
+J=size(C,1);R=numel(a)+1:J+1;
+for k=1:12
+    r=system_at(C,a,gamma,y,false);
+    if r(J+1)<=0,break;end
+    y(R)=y(R)+min(4,r(J+1)/2);
+end
+assert(max(abs(y))<90);
 end
 
 function [d,L,F,z]=gram(C,x,a)
@@ -102,7 +126,7 @@ for step=0:59
         end
         rate=rate/2;
     end
-    assert(accepted,'No active Newton descent');
+    assert(accepted,'beam:descent','No active Newton descent');
 end
 error('No certified active solution')
 end

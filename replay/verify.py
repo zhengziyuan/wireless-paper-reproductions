@@ -22,6 +22,10 @@ COMM = ROOT / 'strict/validation/mis-communications-20261229'
 CHECKS = {
     'hotspot-satcom': [
         ROOT / 'tables' / 'satellite.py', INSTANT / 'test_instant.py', INSTANT / 'completed.py',
+        INSTANT / 'aperture/check_restart.py', INSTANT / 'aperture/paired.py',
+        INSTANT / 'aperture/test_aperture.py', INSTANT / 'aperture/results.py',
+        INSTANT / 'aperture/twister_limits.py', INSTANT / 'aperture/junction.py',
+        INSTANT / 'aperture/compare_plot.py',
         CHAPTER / 'test_chapter.py', CHAPTER / 'figures.py',
         CHAPTER / 'test_native.py', CHAPTER / 'native_figure.py',
         CHAPTER / 'test_bounds.py', CHAPTER / 'draw_bound.py',

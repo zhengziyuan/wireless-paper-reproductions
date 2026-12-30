@@ -382,34 +382,56 @@ class Evidence:
             above = sum(v['above']for v in panels)
             eligible = sum(v['comparable']for v in panels)
             need(ruled==517 and eligible==55, 'Figure 8 power constraints')
-            return ('rate bounds','shared channels tested',count,17000,'CKDUKD',
-                    f'{ruled} shared draws exceed the protected power budget. {above} of {eligible} comparable readings exceed upper bounds. Panel b repeats AO20.',
-                    'Resolve infeasible samples, then run the actual optimizer sweeps.',
-                    [('hi','axes/results.json'),('hi','axes/README.md'),('hi','reference.json')])
+            shared = self.read('h9','aperture/shared12')
+            lane = 'py' if l == 'python' else 'mt'
+            need((shared['users'],shared['db'],shared['elements']) == (6,12,28000) and
+                 shared['returned_per_language'] == 1000 and len(shared['distinct_readings']) == 3 and
+                 shared['fresh_solves'] == 0, 'shared 12 dB setting')
+            return ('rate bounds','shared channels tested',count,17000,'CKDPKD',
+                    f"{ruled} shared draws exceed the protected power budget. {above} of {eligible} comparable readings exceed upper bounds. "
+                    f"Panel a uses the 1000 Figure 9 results at 12 dB, {shared['matches'][lane]} of 5 agree. Panel b repeats AO20.",
+                    'Resolve infeasible samples and compare the other optimizer settings.',
+                    [('hi','axes/results.json'),('hi','axes/README.md'),('hi','reference.json'),
+                     ('h9','aperture/shared12.json'),('h9','aperture/README.md')])
         if n == 10:
             rows = self.read('h10','totals')
             item = rows[l]
             need(rows['coordinates'] == 18 and item['starts'] == item['passed'] == 243, 'journal grid')
-            note = (f"{item['warnings']} solver precision warnings. {len(item['within'])} of 54 means fall "
+            need(rows['designs_per_language'] == 54 and rows['rates'] == 2*54*1000,'paired rates')
+            note = (f"54 designs with 1000 rates each. {item['warnings']} solver precision warnings. {len(item['within'])} of 54 means fall "
                     'within reading allowances at the journal parameters.')
             return ('independent solves', 'starts', item['starts'], 243, 'CKKCKD', note,
                     'Resolve reference discrepancies and the external antenna and channel assumptions.',
                     [('h10','totals.json'), ('h10','README.md'), ('h10','METHODS.md')])
         if n == 9:
-            first = self.read('h9','completed')
-            other = self.read('h9','results-8000')['summary']
-            need(first['completed'] == 1000 and other['saved'] == 279, 'element sweep')
-            own = l == 'python'
+            legacy = self.read('h9','completed')
+            prefix = self.read('h9','results-8000')['summary']
+            data = self.read('h9','aperture/summary')
+            lane = 'py' if l == 'python' else 'mt'
+            now = data[lane]
+            series = now['series']
+            need(legacy['completed'] == 1000 and prefix['saved'] == 279 and
+                 now['new_rows'] == 7000 - (1279 if lane == 'py' else 0), 'prior aperture controls')
+            need([r['elements'] for r in series] == list(range(4000,28001,4000)) and
+                 all(r['completed'] == 1000 and r['passed'] + len(r['nonpasses']) == 1000 for r in series)
+                 and now['completed'] == sum(r['completed'] for r in series) == 7000 and
+                 now['passed'] == sum(r['passed'] for r in series) and
+                 now['matches'] == sum(r['matches'] for r in series), 'element sweep')
             upper = self.read('hi','bounds')['report']['figures']['12']
             count = sum(s['outside'] for panel in upper for s in panel['methods'].values())
-            need(count == 35, 'aperture readings above independent rate ceilings')
-            return ('partial results' if own else 'same-state replay', 'independent samples',
-                    first['completed'] + other['saved'] if own else None, 7000, 'CPPPKD' if own else 'CPPUPD',
-                    ('The first aperture has four separately documented continuations. Only 279 states are available at the second.'
-                     if own else 'MATLAB rechecks 7,650 saved rate sums and four lifted steps.') +
-                    ' Both implementations check ceilings below all 35 readings on the reconstructed channel bank.',
-                    'Complete the remaining independent trials at all seven apertures.',
-                    [('h9','completed.json'), ('h9','matlab-replay.json'), ('h9','README.md'), ('hi','BOUNDS.md'), ('hi','bounds.json')])
+            native = self.read('h9','aperture/native-ceilings')
+            need(count == 35 and native['samples'] == 1000 and len(native['panels']) == 7
+                 and native['outside'] == sum(m.get('beyond',False)
+                       for r in native['panels'] for m in r['methods'].values()), 'aperture bounds')
+            return ('independent solves','channel realizations',now['completed'],7000,
+                    'CKKDKD' if now['passed'] < 7000 else 'CKKKKD',
+                    f"{now['passed']} of 7000 satisfy stopping tests. {now['matches']} of 35 readings agree. "
+                    f"{count} exceed PCG64 ceilings and {native['outside']} exceed Twister ceilings. "
+                    "The two independent streams are paired across aperture sizes within each language.",
+                    'Resolve discrepancies in the chapter inputs, sample population and capped runs.',
+                    [('h9','aperture/summary.json'), ('h9','aperture/README.md'), ('h9','aperture/SOLVERS.md'),
+                     ('h9','aperture/native-ceilings.json'), ('h9','aperture/shared12.json'), ('h9','completed.json'),
+                     ('h9','matlab-replay.json'), ('h9','README.md'), ('hi','BOUNDS.md'), ('hi','bounds.json')])
         return ('source record', 'complete figures', None, 1, 'CUUUUU',
                 'No complete result for the full setting is established here.',
                 'Bind the full original workload and verify intermediate states and reference values.',

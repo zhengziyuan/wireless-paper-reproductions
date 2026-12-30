@@ -20,6 +20,10 @@ The remaining 32 comparisons with bounds are inconclusive. A reading below an up
 
 ![Rician sweeps for six hotspot users and one hotspot user](rician.svg)
 
+## Shared point in Figure 9
+
+At six hotspot users and 12 dB the 28,000-element setting has [1,000 returns in each language](../../hotspot-fig9-20261229/aperture/README.md). We use them once for both comparisons. The readings for Figures 8a and 9 have disjoint uncertainty intervals on three of the five curves.
+
 ## Where the constraints fail
 
 | Hotspot users | Protected users | 0 dB | 3 dB | 6 dB | 9 dB and higher in Figure 8 |
