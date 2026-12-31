@@ -1,4 +1,6 @@
-function result=no_reflector(sample)
+function result=no_reflector(sample,rho)
+if nargin<2,rho=10;end
+assert(isscalar(rho) && rho>0 && rho<=1000)
 % Fixed BS and no reflected path. No phase block or free rotation remains.
 % The design carries all K data and M sensing columns at every step.
 M=prod(sample.shape); K=size(sample.H,2);
@@ -32,7 +34,7 @@ init=max(abs(W-sample.w),[],'all');
 W0=W;
 % Each row in the history describes a complete W block.
 history=zeros(500,17);
-[~,~,~,~,~,~,~,a0,value]=metrics(W,H,S,t,[]);
+[~,~,~,~,~,~,~,a0,value]=metrics(W,H,S,t,[],rho);
 obj=zeros(501,1);obj(1)=value;
 outer=false;
 norms=sum(abs(S).^2,1)';
@@ -41,7 +43,7 @@ for step=1:500
     D=2*amp^2;
     Lsum=sum(12*P*norms.^2+4*amp*t.*norms);
     y0=value;
-    [Y,tot,sig,Z,p]=metrics(W,H,S,t,amp);
+    [Y,tot,sig,Z,p]=metrics(W,H,S,t,amp,rho);
     peak=zeros(1,5);mininc=Inf;nBis=0;why=0;
     for j=1:10000
         mu=sig./(tot-sig);eta=diag(Y(:,1:K))./tot;
@@ -49,8 +51,8 @@ for step=1:500
         B=zeros(size(W));
         B(:,1:K)=H.*transpose((1+mu).*eta)/log(2);
         g=4*S*((p-amp*t).*Z);
-        Q=Q+10*Lsum/(2*D)*eye(M);
-        B=B+10/(2*D)*(Lsum*W-g);
+        Q=Q+rho*Lsum/(2*D)*eye(M);
+        B=B+rho/(2*D)*(Lsum*W-g);
         [U,L]=eig((Q+Q')/2);d=real(diag(L));
         assert(min(d)>0)
         proj=U'*B;
@@ -72,7 +74,7 @@ for step=1:500
         residual=norm((Q+dual*eye(M))*V-B,'fro');
         pwr=sum(abs(V(:)).^2);
         peak=max(peak,[pwr,residual,dual*abs(pwr-P),residual/max(norm(B,'fro'),1),dual]);
-        [Y,tot,sig,Z,p,~,~,~,curr]=metrics(V,H,S,t,amp);
+        [Y,tot,sig,Z,p,~,~,~,curr]=metrics(V,H,S,t,amp,rho);
         assert(isfinite(curr) && curr>=value-1e-7 && pwr<=P+1e-7)
         mininc=min(mininc,curr-value);
         rel=(curr-value)/max(abs(value),realmin);
@@ -81,7 +83,7 @@ for step=1:500
         if rel<1e-6,why=1;break;end
         if relstep<1e-6,why=2;break;end
     end
-    [~,~,~,~,~,rate,nmse,a0,after,sinr]=metrics(W,H,S,t,[]);
+    [~,~,~,~,~,rate,nmse,a0,after,sinr]=metrics(W,H,S,t,[],rho);
     assert(after>=y0-1e-7 && all(isfinite(peak)))
     obj(step+1)=after;
     history(step,:)=[amp,y0,value,j,why,rel,relstep,nBis,mininc,peak,after,rate,nmse];
@@ -96,7 +98,7 @@ result=struct('index',sample.index,'field_error',err,'init_error',init,'initial_
     'history',history(1:step,:));
 end
 
-function [Y,tot,sig,Z,p,rate,nmse,amp,value,sinr]=metrics(W,H,S,t,amp)
+function [Y,tot,sig,Z,p,rate,nmse,amp,value,sinr]=metrics(W,H,S,t,amp,rho)
 K=size(H,2);Y=H'*W;tot=sum(abs(Y).^2,2)+.001;
 sig=abs(diag(Y(:,1:K))).^2;
 Z=S'*W;p=sum(abs(Z).^2,2);
@@ -108,7 +110,7 @@ if nargout>5
         amp=(p'*p)/overlap;
     end
     nmse=sum((p-amp*t).^2)/(2*amp^2);
-    value=rate-10*nmse;
+    value=rate-rho*nmse;
     sinr=sig./(tot-sig);
 end
 end

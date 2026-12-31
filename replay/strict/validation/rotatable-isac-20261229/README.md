@@ -8,6 +8,8 @@
 
 **[Blocked paths and equivalent settings](gates/README.md).** An initially blocked two-path bridge keeps the phases and free RIS angles stationary when the BS is fixed. The earlier direct solutions therefore also determine 2,254 reflecting-surface slots across the power, aperture and user sweeps. The same reasoning applies to repeated settings in the rotation and weight scans.
 
+The [Figure 17 weight sweep](weights/README.md) covers all 3,700 direct-link solutions in each language. Both solvers meet every stopping rule on 3,645 runs. The blocked paths extend this evidence to 7,844 of 22,200 scheme and channel combinations. The four original traces all include a reflecting surface.
+
 ## Three questions with different answers
 
 1. **Can the fixed physical states be checked?** Yes. [The Python implementation](fields.py) rotates path directions into each array frame. [The MATLAB check](check_isac.m) uses elemental rotations and separate user, bridge and sensing sums. Both exclude each user's desired stream before adding interference. The 27 available states were checked for power, phase modulus, angular limits, both SINRs, 66 pattern entries, rate, amplitude, NMSE and utility. The largest scaled difference across stored and recomputed fields was below 1.7 × 10⁻¹² using the scale `max(1, |stored|)`.

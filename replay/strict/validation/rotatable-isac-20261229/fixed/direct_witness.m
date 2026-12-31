@@ -2,10 +2,11 @@ function report=direct_witness(items)
 % Direct terminal checks at both solutions including the utility derivative.
 % The four columns per language are channel error, scaled field error,
 % relative gradient error and scaled projected-gradient discrepancy.
-N=numel(items);assert(N==500)
+N=numel(items);assert(N==500 || N==400)
 report=zeros(N,9);
 for n=1:N
-    d=items{n};
+    d=items{n};rho=10;
+    if N==400,rho=d.rho;assert(isscalar(rho) && 0<rho && rho<=1000);end
     R=d.shape(1);C=d.shape(2);M=R*C;
     K=size(d.gains,1);
     H=zeros(M,K);
@@ -49,11 +50,11 @@ for n=1:N
         assert(a>1e-14&&min(p)>-1e-10)
         amp=f/a;
         nmse=1-a^2/(2*f);
-        v=[rate;nmse;amp;rate-10*nmse;sinr];
+        v=[rate;nmse;amp;rate-rho*nmse;sinr];
         err=max(abs(v-target(:))./max(1,abs(v)));
-        % d(5 (p' t)^2/(p' p)), with p=diag(S'XX'S).
+        % d((rho/2) (p' t)^2/(p' p)), with p=diag(S'XX'S).
         coeff=(a/f)*t-(a/f)^2*p;
-        G=G+20*(S*diag(coeff)*S')*X;
+        G=G+(2*rho)*(S*diag(coeff)*S')*X;
         gres=norm(G-g,'fro')/max(1,norm(G,'fro'));
         nu=@(grad) max(real(sum(conj(X).*grad,'all'))/norm(X,'fro')^2,0);
         proj=norm(G-nu(G)*X,'fro');

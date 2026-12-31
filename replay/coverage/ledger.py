@@ -242,8 +242,22 @@ class Evidence:
         reused=(f" Including equivalent settings, {data['slots']} slots trace to {data['unique_states']} "
                 f"direct-link endpoints, of which {data['full_distinct_states'][l]} have all stopping flags.")
         if n==17:
-            return ('linked settings', 'scheme-channel solutions', len(indexed), total, 'CPPDPP', note+reused,
-                    'Check all remaining weight settings and distinguish the original 37 weights from the v2 chart.', refs)
+            q=self.read('is','weights/summary')
+            v=q['total'][l]
+            need(len(indexed)==212 and q['reused']==100 and q['fresh']==3600 and
+                 len(q['points'])==37 and q['weights']==tests['weights'] and
+                 not q['direct_curve_published'] and not q['paper_pass'],'weight endpoints')
+            need(all(x[l]['blocked']==56 and x['index']==j and x['reused']==(j==18)
+                     and x[l]['full']+len(x[l]['missing_full'])==100 for j,x in enumerate(q['points'])),
+                 'shared channels')
+            count=100*37+2*56*37
+            need(count==v['slots'] and total==22200 and v['full']+2*v['blocked_full']==v['full_slots']
+                 and v['full']==sum(x[l]['full'] for x in q['points']),'equivalent slots')
+            refs+=[('is','weights/README.md'),('is','weights/summary.json'),('is','weights/weights.csv')]
+            return ('linked settings', 'scheme-channel solutions', count, total, 'CPPDPP',
+                    note+f" The extra direct baseline gives {v['full']} full stops in 3,700 returns. "
+                    f"With 56 blocked channels per weight, {v['full_slots']} linked slots meet all tests.",
+                    'Solve the remaining reflecting and free-BS cases. The direct baseline has no plotted trace.', refs)
         fx = self.read('is','fixed/summary')
         refs += [('is','fixed/README.md'),('is','fixed/comparisons.csv')]
         scores = [t for t in fx['scores'] if t['figure']==n]

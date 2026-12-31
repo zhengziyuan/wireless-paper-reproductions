@@ -127,7 +127,7 @@ def check_history(r,p):
     need(prev==r['utility'] and (n==500 or hit) and r['ao_stop']==hit and r['full']==(hit and allok),'final exit')
 
 
-def physical(data,record):
+def physical(data,record,rho=10.):
     h,s,t,limit=data
     m,k=h.shape
     w=decode(record)
@@ -148,7 +148,7 @@ def physical(data,record):
     need(ov>1.e-14 and np.min(f)>-1.e-10,'pattern overlap')
     amp=float(f@f/ov)
     nmse=float(1.-ov/(amp*(t@t)))
-    util=rate-10*nmse
+    util=rate-rho*nmse
     physical=dict(rate=rate,iota=amp,nmse=nmse,utility=util,sinr=sinr)
     errors={k:float(np.max(abs(np.subtract(record[k],v))/np.maximum(1.,abs(v))))for k,v in physical.items()}
     need(max(errors.values())<=1.e-7,'field residual')
@@ -158,17 +158,17 @@ def physical(data,record):
     a=(j+sig)[:,None]
     yoff=y.copy();np.fill_diagonal(yoff,0.)
     grad=2*h@(y/a-yoff/j[:,None])/np.log(2.)
-    grad-=40/(amp**2*(t@t))*s@((f-amp*t)[:,None]*(adj(s)@w))
+    grad-=4*rho/(amp**2*(t@t))*s@((f-amp*t)[:,None]*(adj(s)@w))
     g=float(np.vdot(w,grad).real)
     multiplier=max(0.,g/(2*p))
     tangent=float(np.linalg.norm(grad-2*multiplier*w))
     return dict(power=p,errors=errors,tangent=tangent,complementarity=float(multiplier*abs(limit-p)))
 
 
-def evaluate(i,py,mt):
+def evaluate(i,py,mt,rho=10.):
     a=inputs(i)
-    u=physical(a,py)
-    v=physical(a,mt)
+    u=physical(a,py,rho)
+    v=physical(a,mt,rho)
     return dict(index=i,python=py,matlab=mt,checks=[u,v])
 
 
@@ -218,4 +218,3 @@ def summarize(j,rows,limits,reference):
                                     above=int((abs(a)>1.e-6).sum()),mean=float(a.mean()))
     out['comparison']['different_stops']=sum(q['python']['full']!=q['matlab']['full']for q in rows)
     return out
-

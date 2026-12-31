@@ -51,7 +51,7 @@ CHECKS = {
     'rotatable-isac': [
         ISAC / 'fields.py', ISAC / 'stops.py', ISAC / 'test_isac.py',
         ISAC / 'curves' / 'test_panels.py', ISAC / 'fixed' / 'test_controls.py',
-        ISAC / 'gates' / 'test_gates.py',
+        ISAC / 'gates' / 'test_gates.py', ISAC / 'weights' / 'test_weights.py',
     ],
     'two-timescale-ma': [
         MA / 'test_ma.py', MA / 'charts.py', MA / 'test_regimes.py', MA / 'regime_charts.py',

@@ -10,7 +10,7 @@ def probe(w):
     return z/np.linalg.norm(z)
 
 
-def controls(a,b,w,g):
+def controls(a,b,w,g,rho=10.):
     # Eliminate the optimal amplitude, with positive pattern overlap.
     D=probe(w)
     def val(x):
@@ -19,7 +19,7 @@ def controls(a,b,w,g):
         np.fill_diagonal(q,0.)
         r=np.log1p(s/(q.sum(axis=1)+.001)).sum()/np.log(2.)
         p=(abs(adj(b)@x)**2).sum(axis=1)
-        return r-10.+5.*(p@g)**2/(p@p)
+        return r-rho+(rho/2.)*(p@g)**2/(p@p)
     d=1e-5/max(1.,np.linalg.norm(a))
     dif=[]
     for h in (d,d*.5):
@@ -33,14 +33,14 @@ def controls(a,b,w,g):
     grad=2./np.log(2.)*a@(y/power[:,None]-other/j[:,None])
     p=(abs(z)**2).sum(axis=1)
     amp=p@p/(p@g)
-    grad-=20./amp**2*b@((p-amp*g)[:,None]*z)
+    grad-=(2.*rho)/amp**2*b@((p-amp*g)[:,None]*z)
     raw=float(np.vdot(grad,D).real)
     difference=(4.*dif[1]-dif[0])/3.
     need(np.isfinite(difference)and np.isfinite(grad).all(),'gradient')
     return grad,[raw,float(difference),float(abs(raw-difference)/max(1.,abs(raw)))]
 
 
-def audit(row):
+def audit(row,rho=10.):
     i=row['index']
     h,s,t,p=inputs(i)
     dims,k,b,p0=scenario(i//100)
@@ -50,12 +50,12 @@ def audit(row):
     stats=[]
     for side,name in enumerate(NAMES):
         item=row[name]
-        power=physical((h,s,t,p),item)
+        power=physical((h,s,t,p),item,rho)
         old=row['checks'][side]
         for key in ('power','tangent','complementarity'):
             need(abs(power[key]-old[key])<1e-7*max(1.,abs(old[key])),'terminal diagnostics')
         w=decode(item)
-        g,z=controls(h,s,w,t)
+        g,z=controls(h,s,w,t,rho)
         exchange[name]=w
         exchange[name+'_gradient']=g
         exchange[name+'_fields']=[item['rate'],item['nmse'],item['iota'],item['utility'],*item['sinr']]

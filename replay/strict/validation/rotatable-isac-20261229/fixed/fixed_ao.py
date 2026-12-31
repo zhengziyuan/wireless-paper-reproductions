@@ -73,11 +73,11 @@ def fields(w,h,s,t):
     return signal,total,interference,rate,z,p,exact
 
 
-def utility(f,t,amplitude):
-    return f[3]-10.*((f[5]-amplitude[:,None]*t)**2).sum(axis=1)/(2*amplitude**2)
+def utility(f,t,amplitude,rho=10.):
+    return f[3]-rho*((f[5]-amplitude[:,None]*t)**2).sum(axis=1)/(2*amplitude**2)
 
 
-def step(w,h,s,t,limit,f,amp,dual=bisect):
+def step(w,h,s,t,limit,f,amp,dual=bisect,rho=10.):
     y,total,j,rate,z,pattern,_=f
     k=h.shape[-1];m=h.shape[-2]
     mu=abs(y)**2/j
@@ -88,7 +88,7 @@ def step(w,h,s,t,limit,f,amp,dual=bisect):
     a=(abs(s)**2).sum(axis=1)
     lip=(12*limit[:,None]*a**2+4*amp[:,None]*t*a).sum(axis=1)
     ga=4*s@((pattern-amp[:,None]*t)[:,:,None]*z)
-    factor=10/(4*amp**2)
+    factor=rho/(4*amp**2)
     q+=(factor*lip)[:,None,None]*np.eye(m)
     p+=factor[:,None,None]*(lip[:,None,None]*w-ga)
     lam,V=np.linalg.eigh(q)
@@ -104,14 +104,15 @@ def step(w,h,s,t,limit,f,amp,dual=bisect):
     return x,count,stats
 
 
-def solve(data,dual=bisect):
+def solve(data,dual=bisect,rho=10.):
     """Advance each unfinished channel by exactly one W-step per pass."""
     need(0<len(data)<=100 and len({u['index']//100 for u in data})==1,'one setting')
+    need(0 < rho <= 1000,'weight')
     def collect(k):return np.stack([u[k]for u in data])
     h,s,t,limit,w=map(collect,('H','S','target','power','w'))
     f=fields(w,h,s,t)
     amp=f[-1].copy()
-    ao=utility(f,t,amp)
+    ao=utility(f,t,amp,rho)
     obj=ao.copy()
     records=[dict(index=u['index'],objective=[float(q)],blocks=[])for u,q in zip(data,ao)]
     idx=np.arange(len(data))
@@ -120,9 +121,9 @@ def solve(data,dual=bisect):
     peak=np.zeros((len(idx),5))
     minimum=np.full(len(data),np.inf)
     while len(idx):
-        x,n,q=step(w,h,s,t,limit,f,amp,dual)
+        x,n,q=step(w,h,s,t,limit,f,amp,dual,rho)
         f=fields(x,h,s,t)
-        val=utility(f,t,amp)
+        val=utility(f,t,amp,rho)
         diff=val-obj
         need(np.isfinite(val).all() and diff.min()>=-1.e-7,'QT/MM change')
         rel=diff/np.maximum(abs(obj),np.finfo(float).tiny)
@@ -136,7 +137,7 @@ def solve(data,dual=bisect):
         stop=(rel<1.e-6)|(mov<1.e-6)
         done=stop|(inner>=10000)
         if not done.any():continue
-        new=utility(f,t,f[-1])
+        new=utility(f,t,f[-1],rho)
         need(np.all(new[done]>=ao[done]-1.e-7),'alternating objective')
         keep=np.ones(len(idx),bool)
         for j in np.flatnonzero(done):
@@ -210,4 +211,3 @@ if __name__=='__main__':
         from bisection import compiled
         dual=compiled(opt.library)
     print(json.dumps(solve(data,dual)[0],allow_nan=False))
-

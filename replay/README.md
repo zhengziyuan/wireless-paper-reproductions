@@ -4,11 +4,13 @@
 
 The checks below work offline with this directory and its listed dependencies. Fresh optimizer runs may also use the original implementations at the root of this repository. Each reported check has a stated numerical population and scope.
 
-**当前可复算**　热点卫星的瞬时信道实验给出逐信道速率上界。在重建的信道样本上，图 4b 六用户的 5 个读数和图 9 的 35 个读数均超出上界。[图 9](strict/validation/hotspot-fig9-20261229/aperture/README.md) 七档各 1,000 个样本，Python 和 MATLAB 分别有 6,973、6,967 组满足全部停止条件。[图 7 两档信道的速率分布](strict/validation/hotspot-instantaneous-20261229/factor-ten/README.md)按文件名和图注两种标法分别核对。10 dB 下，Python 有 988 组、MATLAB 有 979 组满足全部停止条件。图 10 的 18 个场景已全部独立求解。每种语言有 243 个起点和 54,000 个样本速率，两种语言共 108,000 个。每种语言只有 10 dB、U＝2 的无 RIS 均值在读图容差内。可移动天线图 5、6 各 900 组已有核验依据，图 7、8、11 的 3,400 组全部核对，图 9、10、12 的 4,800 组已双语言核验。图 12 中有一组的 687 个 ZF 样本差异超过 10⁻⁶，另附标量求解对照。图 13 至 16 每种语言核过 474,290,000 个逐样速率。图 17、18 各有 204 个平均值。图 19、20 的统计排序覆盖 26 档网格，每档各有 100 组几何。3 × 3 网格的第一组几何另做有序穷举。多星图 2 至 12 的 1,128 个坐标均从两种语言的逐用户结果复算。ISAC 核过 95 次线搜索试探和 27 个终态，另核了图 2 至 17 的 664 个读数和标记。关闭反射的固定基站各有 2,000 个终态，1,886 个满足内外层停止条件。MIS 通信已核对 75,452 个起点摘要，并求出两用户的最优相位。MIS 感知保留了两种语言各 6,000 个起点及所有失败分类。另附 90 组闭式解和两处公式奇点。若采用单 PRI 和共享相位，首版预印本有 145 个 SINR 读数超过上界。
+**当前可复算**　热点卫星的瞬时信道实验给出逐信道速率上界。在重建的信道样本上，图 4b 六用户的 5 个读数和图 9 的 35 个读数均超出上界。[图 9](strict/validation/hotspot-fig9-20261229/aperture/README.md) 七档各 1,000 个样本，Python 和 MATLAB 分别有 6,973、6,967 组满足全部停止条件。[图 7 两档信道的速率分布](strict/validation/hotspot-instantaneous-20261229/factor-ten/README.md)按文件名和图注两种标法分别核对。10 dB 下，Python 有 988 组、MATLAB 有 979 组满足全部停止条件。图 10 的 18 个场景已全部独立求解。每种语言有 243 个起点和 54,000 个样本速率，两种语言共 108,000 个。每种语言只有 10 dB、U＝2 的无 RIS 均值在读图容差内。可移动天线图 5、6 各 900 组已有核验依据，图 7、8、11 的 3,400 组全部核对，图 9、10、12 的 4,800 组已双语言核验。图 12 中有一组的 687 个 ZF 样本差异超过 10⁻⁶，另附标量求解对照。图 13 至 16 每种语言核过 474,290,000 个逐样速率。图 17、18 各有 204 个平均值。图 19、20 的统计排序覆盖 26 档网格，每档各有 100 组几何。3 × 3 网格的第一组几何另做有序穷举。多星图 2 至 12 的 1,128 个坐标均从两种语言的逐用户结果复算。ISAC 核过 95 次线搜索试探和 27 个终态，另核了图 2 至 17 的 664 个读数和标记。关闭反射的固定基站各有 2,000 个终态，1,886 个满足内外层停止条件。图 17 固定基站直达对照的 37 档权重每档各 100 组，Python 有 3,645 组、MATLAB 有 3,645 组满足全部停止条件。MIS 通信已核对 75,452 个起点摘要，并求出两用户的最优相位。MIS 感知保留了两种语言各 6,000 个起点及所有失败分类。另附 90 组闭式解和两处公式奇点。若采用单 PRI 和共享相位，首版预印本有 145 个 SINR 读数超过上界。
 
 ## Quick start
 
 从本地检出目录打开 `replay/coverage/explore.html`，即可逐图筛选证据，同时查看 Python 与 MATLAB 的记录、限制和本地文件。网页离线运行。GitHub 上可直接阅读[同一组数据生成的表格](coverage/README.md)。
+
+在基础 MATLAB 中，进入 `replay` 目录后运行 `r = verify_native();`。六篇论文各选取一组或多组可独立复核的记录。[检查范围和运行方法](MATLAB.md)列出了每篇的输入、断言及缺项。
 
 Use Python 3.12 from the repository root. These commands run offline after dependencies are installed.
 
@@ -45,6 +47,7 @@ For a single paper use `python -B replay/verify.py --paper hotspot-satcom`. The 
 | [MIS sensing, closed form and angular maps](strict/validation/mis-sensing-closed-20261229/README.md) | 189 labels, 92 distinct inputs, 27 maps and a conditional bound for 24 Figure 15 readings |
 | [MIS sensing, Figures 3, 5 and 6](strict/validation/mis-sensing-fig3-20261229/README.md) | 12,000 residual and feasibility records, complete failure classification, two selected designs and one diagnostic state, all 30 outer slots and 1,182,636 field values |
 | [Cooperative satellites, Figures 2–13](strict/validation/cooperative-figures-20261229/README.md) | Per-user SINRs for both implementations at 1,128 plotted positions, 36 historical timing measurements, four scalar counterexamples and a separate user-count diagnostic |
+| [Rotatable-array ISAC, Figure 17](strict/validation/rotatable-isac-20261229/weights/README.md) | 37 weights and 100 paired channels. The fixed direct baseline covers 3,700 settings and transfers to 4,144 blocked cases in each language |
 | [Fixed BS without reflection](strict/validation/rotatable-isac-20261229/fixed/README.md) | 2,000 solutions per language with 1,886 full stops, checks of 4,000 gradients and 63 differences from v2 in each language |
 | [Rotatable-array ISAC, visibility at initialization](strict/validation/rotatable-isac-20261229/gates/README.md) | With the BS fixed, 1,127 blocked links leave both phase and RIS-angle gradients zero. Reuse of the same designs is checked against 70 earlier results |
 | [Rotatable-array ISAC, Figures 2–17](strict/validation/rotatable-isac-20261229/curves/README.md) | 186 utility triples, 106 trade-off markers and 11,200 reconstructed inputs. Conditional sensing bounds exclude 18 of 21 fixed BS readings when the reflection is disabled |
