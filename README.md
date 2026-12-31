@@ -4,6 +4,14 @@
 
 MATLAB and Python experiments for six papers by Ziyuan Zheng and collaborators. The code separates historical results, simulations at the printed settings and revisions to the numerical methods. Source-based studies use selected parameters recovered from the authors’ simulations. Original workspaces, article figures and hardware measurements are excluded.
 
+## Reproducing the satellite studies
+
+**[Three satellites, six terminals and six reflecting surfaces](replay/origins/coop/README.md)** · [Parameter sources](replay/origins/coop/SOURCES.md) · [Power allocation](replay/origins/coop/METHODS.md) · [Numerical comparison](replay/origins/coop/comparison.csv)
+
+Which beam helps the weakest link? At 0 dB a two-timescale matched beam leads the adaptive statistical design in all 48 tested three-satellite settings. At 10 and 20 dB the adaptive design leads in all 61. An independent MATLAB implementation rechecks the fields, power and interference of 3,916 designs, including two ways to arrange the same 48 antennas on one satellite.
+
+![Weakest-user SINR across interference budgets and surface sizes](replay/origins/coop/overview.svg)
+
 **[From the satellite link budget to Figure 10](replay/origins/hotspot/README.md)** · [Historical plots](replay/origins/hotspot/HISTORY.md) · [Downlink derivation](replay/origins/hotspot/METHOD.md) · [All corrected designs](replay/origins/hotspot/physical.csv)
 
 With 16 satellite feeds, can a passive surface concentrate power on a hotspot while preserving service outside it? The recovered experiments clarify the historical rate scale. The revised design accounts for receiver noise and interference from every beam. Across 33 feasible settings the alternating method improves mean throughput relative to the direct link. A separate schedule shows the cost of serving every hotspot terminal.
@@ -19,7 +27,7 @@ With 16 satellite feeds, can a passive surface concentrate power on a hotspot wh
 | [MIS communications](replay/strict/validation/mis-communications-20261229/README.md) | 75,452 start summaries and 17,033 ordered two-user placement pairs. | All four MIS patterns differ from Figure 8. Some Figure 11 runs are incomplete. |
 | [MIS sensing](replay/strict/validation/mis-sensing-fig3-20261229/README.md) | 6,000 starts per language, [closed forms and power bounds](replay/strict/validation/mis-sensing-closed-20261229/README.md). | The single-PRI interpretation is provisional. Figure 4 checks scheduling at the initial phases. Phase optimization remains open. |
 | [Rotatable ISAC](replay/strict/validation/rotatable-isac-20261229/README.md) | 664 reference coordinates. The fixed direct baseline covers 2,000 cases plus [3,600 new runs across 36 additional weights](replay/strict/validation/rotatable-isac-20261229/weights/README.md). | The original sweep has 1,886 full stops per language. The four Figure 17 traces include a reflecting surface. |
-| [Cooperative satellites](replay/strict/validation/cooperative-figures-20261229/README.md) | 1,128 values per language recomputed from user outcomes. Figures 4 and 5 use six users. | Figure 13 records published timing. Hardware-specific measurements remain separate. |
+| [Cooperative satellites](replay/origins/coop/README.md) | Six users, 1,128 readings, 410 settings with 1,000 channel draws each. [Grouped timing](replay/origins/coop/figure-13.svg) covers six methods and three arrays. | [The alternative 4 × 12 array](replay/origins/coop/aperture.svg) brings all 72 single-satellite adaptive readings within 0.001. Its aspect ratio remains an inference. |
 
 ## Run a local check
 
@@ -38,6 +46,8 @@ A successful replay checks the released data, constants and calculations. Full o
 Use `python -B replay/verify.py --files-only` to check file integrity with the standard library, or add `--paper two-timescale-ma` to the full verification command to focus the numerical checks. For selected checks across all six papers, use base MATLAB in the `replay` directory and run `r = verify_native();`. The [MATLAB guide](replay/MATLAB.md) lists the states, controls and limitations.
 
 ## 中文进展
+
+[多星多 RIS](replay/origins/coop/README.md)按三颗卫星、六位用户重新计算图 2–13。修正了干扰交叉项、双时间尺度功率归一化和四阶矩。图 4、5 的用户数由作者确认。其他图保留此前的重建和六用户新结果。图 11、12 的单星自适应方案采用 4 × 12 排布时，72 个读数的误差均小于 0.001。正文没有明确单星阵列长宽比，6 × 8 对照同样公开。
 
 [热点卫星论文](replay/origins/hotspot/README.md)已按原始仿真材料核对历史评分。图 4 有 47/48 个可比较均值落在读图区间。图 10 有 50/54 个点相符，另有一处偏差和三处缺失。加入全部波束干扰和接收机噪声后，修正方案在 33 个可行设置中完成 4,950 次起点计算。两次触及迭代上限，均已保留。MATLAB 独立复核了 165 个设计及其 16.5 万次信道评估。
 
@@ -89,6 +99,8 @@ Use `python -B replay/verify.py --files-only` to check file integrity with the s
 
 <details>
 <summary>Cooperative satellites</summary>
+
+The [six-user study](replay/origins/coop/README.md) compares two conventions for the array response, two single-satellite aspect ratios and different strategies for initializing phases. The [earlier study](replay/strict/validation/cooperative-figures-20261229/README.md) is available separately.
 
 Recompute 1,128 positions per language from per-user data and compare with the journal plots. Six users are confirmed for Figures 4 and 5. The extra comparison on Figures 11 and 12 tests this assumption separately. Figure 13 lists the published timing data.
 
@@ -143,7 +155,7 @@ The whole six-paper reproduction remains incomplete.
 | [MIS sensing](strict/mis-sensing) | Original RALM/RCG, echo SINR, PSLR and separate closed-form design | Remaining multi-start scans, convergence and figure agreement |
 | [Rotatable-array ISAC](strict/rotatable-isac) | QT/Lipschitz-MM QCQP, raw-PR RCG and PGA/BB rotation | All six schemes and full 100-channel figure banks |
 | [Two-timescale MA](strict/two-timescale-ma) | MRT AO/SCA, ZF AO/MM with certified exact coordinate subproblems; explicit original-model Schur/Laplace correction for correlated ZF | Remaining parameter scans, exhaustive search certificates and published-figure agreement |
-| [Cooperative SatCom](strict/cooperative-satcom) | Finite-Rician moments, AP/MR QT, RMO and two-stage design | Resolve terminal and reference discrepancies, external patterns and historical timing |
+| [Cooperative SatCom](strict/cooperative-satcom) | Finite-Rician moments, AP/MR QT, RMO and two-stage design | [Six-user study](replay/origins/coop/README.md) with independent controls. Historical array aspect ratios and machine timings remain conditional |
 | [Hotspot SatCom](strict/hotspot-satcom) | Instantaneous QT/SOCP, AO/SDR, original RGD/QT; explicitly corrected vector-QT statistical QoS | Instantaneous-CSI panels and the discrepancy with the final Figure 10 curves |
 
 Each current package has its own MATLAB entry point, Python entry point, full configuration and source/equation contract. Necessary sign/typographical corrections and numerical safeguards are disclosed, with literal-source diagnostic modes where applicable. No undefined analytical expression is filled in using an unrelated model.

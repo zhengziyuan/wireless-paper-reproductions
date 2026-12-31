@@ -24,7 +24,7 @@ PAGE="""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@HASH@'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@HASH@'; style-src 'unsafe-inline'; img-src 'self' file:; base-uri 'none'; form-action 'none'">
 <title>Wireless research · Figure evidence</title>
 <style>@STYLE@</style>
 </head>
@@ -118,6 +118,11 @@ article p b{margin-right:8px;font-size:14px}
 ul{padding-left:19px;margin-bottom:3px}
 li{margin:5px 0}
 li a{font-size:14px}
+details.preview{margin:.7em 0;border:1px solid #d8e6e8;border-radius:7px;background:white;overflow:hidden}
+.preview summary{padding:11px 14px;cursor:pointer;background:#eef5f6;color:#134557;font-weight:600;line-height:1.5;overflow-wrap:anywhere}
+.preview a{display:block;text-align:center;padding:6px 6px 10px;font-size:13px;text-decoration:none}
+.preview a img{display:block;width:100%;height:auto;margin-bottom:4px;cursor:zoom-in}
+.preview summary:focus-visible,.preview a:focus-visible{outline:3px solid #975f00;outline-offset:-3px}
 @media(max-width:940px){#filter{grid-template-columns:repeat(2,minmax(0,1fr))}#clear{width:auto;grid-column:span 2;margin:0}.layout{grid-template-columns:minmax(0,1fr)}aside{position:static}#list{max-height:225px}}
 @media(max-width:530px){th,td{padding:8px 3px;overflow-wrap:anywhere}.badge{padding:2px 4px;font-size:12px}td strong{font-size:14px}h1{font-size:28px}#filter{gap:9px}input,select{font-size:14px}body{font-size:14px}}
 @media print{aside,#filter,nav,.tip{display:none}.layout{display:block}article{border:0}body{background:white}}
@@ -168,6 +173,23 @@ function inspect(pair){
   for(const button of byId('list').children)button.setAttribute('aria-current',String(button.dataset.key===selected));
   element(panel,'div',db.names[r.paper]+'   /   '+label(r),'eyebrow');
   element(panel,'h2',r.title);
+  const links=[...new Set(pair.flatMap(row=>row.evidence))];
+  const pictures=links.filter(p=>p.endsWith('.svg'));
+  const revised=pictures.filter(p=>p.startsWith('origins/'));
+  const order=[...revised,...pictures.filter(p=>!revised.includes(p))];
+  for(const [i,path] of order.entries()){
+    const card=element(panel,'details',undefined,'preview');
+    const version=path.startsWith('origins/')?'Source-based study':'Earlier reconstruction';
+    const name=path.split('/').pop().slice(0,-4).replaceAll('-',' ');
+    element(card,'summary',version+'   /   '+name);
+    const a=element(card,'a');
+    a.href='../'+path;
+    const pic=element(a,'img');
+    pic.loading='lazy';pic.alt=r.title+' · '+name;
+    pic.src='../'+path;
+    a.append('View chart at full size  ·  查看大图');
+    card.open=i===0;
+  }
   const tab=element(panel,'table');
   const head=element(element(tab,'thead'),'tr');
   for(const title of ['Evidence','Python','MATLAB'])element(head,'th',title).scope='col';
@@ -195,7 +217,8 @@ function inspect(pair){
   const sources=element(panel,'section');
   element(sources,'h3','Local evidence');
   const files=element(sources,'ul');
-  for(const path of new Set(pair.flatMap(row=>row.evidence))){
+  for(const path of links){
+    if(pictures.includes(path))continue;
     const a=element(element(files,'li'),'a',path.replace(/^strict\/validation\//,''));
     a.href='../'+path;
   }

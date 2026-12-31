@@ -34,6 +34,40 @@ def attach(db,key,language,row):
             }[n]
             extra.append(tag)
             paths.extend(['HISTORY.md',chart+'.svg'])
+    if p==COOP and kind=='figure':
+        folder='origins/coop'
+        a=db.read(folder,'summary')
+        b=db.read(folder,'matlab-standalone')
+        need(a['ordinate_count']==1128 and sum(g['base']['n'] for g in a['differences'].values())==1128,
+             'cooperative readings')
+        need(b['points']==314 and b['methods']==3724 and b['aspect']['points']==96 and
+             b['aspect']['methods']==192,'six-user downlink')
+        paths.extend([f'figure-{n:02d}.svg','README.md'])
+        if n==13:
+            g=db.read(folder,'grouped')
+            reps=[z for q in g['measurements'] for v in q['methods'].values() for z in v['groups']]
+            need(len(reps)==90 and min(min(z['wall_s'],z['cpu_s'])for z in reps)>=.5,'timer resolution')
+            extra.append('The six-user Python study adds 90 groups, each spanning at least 0.5 s on both clocks. The results describe this host.')
+            paths.extend(['grouped.json','timings.json'])
+            todo='Keep grouped wall and CPU times separate from the historical host timings.'
+        else:
+            paths.extend(['comparison.csv','summary.json','SOURCES.md'])
+            if language=='python':
+                u=a['differences'][str(n)]
+                units='bit/s/Hz'if n==12 else 'linear SINR'
+                extra.append(f"The six-user study covers {u['base']['n']} readings. Mean absolute errors in {units} "
+                             f"are {u['base']['mean']:.5g} on recovered angles and {u['signed']['mean']:.5g} on signed angles.")
+            else:
+                paths.append('matlab-standalone.json')
+                extra.append('A separate six-user MATLAB replay evaluates 3,724 designs on 314 settings and 192 alternative single-satellite controls.')
+            if n in (11,12):
+                checks=a['aspect']['single_only'][str(n)]['AP-AO base_wide']
+                need(checks['n']==(48 if n==11 else 24) and checks['peak']<.001,'aperture ablation')
+                extra.append(f"With a 4 by 12 single-satellite array, all {checks['n']} adaptive readings agree within 0.001.")
+                paths.append('aperture.svg')
+                todo='Keep both aspect ratios. The recovered four-row sweep is evidence for a candidate layout.'
+            elif n not in (4,5):
+                todo='The six-user interpretation is confirmed for Figures 4 and 5. Other panels are conditional on retaining that layout.'
     if not extra:return row
     return (mode,unit,count,total,gates,note+' '+' '.join(extra),todo,
             [*files,*[(folder,name)for name in paths]])

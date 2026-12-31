@@ -48,6 +48,9 @@ for k=1:numel(ids)
             assert(s.values==2256 && s.historical_bar_readings==36)
             val=struct('per_user_aggregates',s.values,'bar_readings',s.historical_bar_readings,...
                 'max_table_gap',s.max_table_discrepancy);
+            six=run_here(fullfile(root,'origins','coop'),'check_study');
+            assert(six.main.methods==3724 && six.aperture.methods==192 && six.orientation.cases==8)
+            val.six_users=six;
         case 6
             r=run_here(fullfile(base,'hotspot-fig10-case13-20261229'),'replay_matlab',...
                 fullfile(root,'strict','hotspot-satcom'));

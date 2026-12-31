@@ -53,6 +53,7 @@ CHECKS = {
     'cooperative-satcom': [
         ROOT / 'tables' / 'satellite.py', COOPERATIVE / 'identities.py', COOPERATIVE / 'compare.py',
         COOPERATIVE / 'links.py', COOPERATIVE / 'test_cooperative.py',
+        ORIGINS / 'coop/test_design.py', ORIGINS / 'coop/test_release.py',
     ],
     'rotatable-isac': [
         ISAC / 'fields.py', ISAC / 'stops.py', ISAC / 'test_isac.py',

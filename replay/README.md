@@ -1,5 +1,7 @@
 # Numerical replay · 数值复核
 
+[多星多 RIS](origins/coop/README.md)按三颗卫星、六位用户重新计算图 2–13。修正了干扰交叉项、双时间尺度功率归一化和四阶矩。图 4、5 的用户数由作者确认。其他图保留此前的重建和六用户新结果。图 11、12 的单星自适应方案采用 4 × 12 排布时，72 个读数的误差均小于 0.001。正文没有明确单星阵列长宽比，6 × 8 对照同样公开。
+
 **[热点卫星通信 · 历史结果与修正后的设计](origins/hotspot/README.md)**　图 10 按旧程序的评分方式核对了 50/54 个点。修正版保留全部 4,950 次尝试和两次迭代触顶，另有 MATLAB 对 165 个设计、165,000 次信道评估的独立复算。原文参数重建依然单列。
 
 [图表逐项进度 · 75 figures and 2 tables](coverage/README.md) · [Offline explorer](coverage/explore.html) · [Python and MATLAB status CSV](coverage/ledger.csv) · [Machine-readable records](coverage/ledger.json)
@@ -48,6 +50,7 @@ For a single paper use `python -B replay/verify.py --paper hotspot-satcom`. The 
 | [Hotspot Figure 10 at 0, 10 and 20 dB](strict/validation/hotspot-fig10-grid-20261229/README.md) | Each language has 243 starts, 54,000 sample rates and 54 journal comparisons. The two paths give 108,000 sample rates in total |
 | [MIS sensing, closed form and angular maps](strict/validation/mis-sensing-closed-20261229/README.md) | 189 labels, 92 distinct inputs, 27 maps and a conditional bound for 24 Figure 15 readings |
 | [MIS sensing, Figures 3, 5 and 6](strict/validation/mis-sensing-fig3-20261229/README.md) | 12,000 residual and feasibility records, complete failure classification, two selected designs and one diagnostic state, all 30 outer slots and 1,182,636 field values |
+| [Cooperative satellites, six-user study](origins/coop/README.md) | 3,916 designs, two angle conventions, a 4 × 12 single-satellite control and a grouped timing study across six beam designs |
 | [Cooperative satellites, Figures 2–13](strict/validation/cooperative-figures-20261229/README.md) | Per-user SINRs for both implementations at 1,128 plotted positions, 36 historical timing measurements, four scalar counterexamples and a separate user-count diagnostic |
 | [Rotatable-array ISAC, Figure 17](strict/validation/rotatable-isac-20261229/weights/README.md) | 37 weights and 100 paired channels. The fixed direct baseline covers 3,700 settings and transfers to 4,144 blocked cases in each language |
 | [Fixed BS without reflection](strict/validation/rotatable-isac-20261229/fixed/README.md) | 2,000 solutions per language with 1,886 full stops, checks of 4,000 gradients and 63 differences from v2 in each language |
