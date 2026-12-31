@@ -14,7 +14,7 @@ We tested 29 settings of 1,000 channels each. Seven settings have at least one i
 | 8b, one hotspot user | 8 | 340 | 25 of 40 | 12 |
 | **Total** | **29** | **518** | **110 of 145** | **78** |
 
-The remaining 32 comparisons with bounds are inconclusive. A reading below an upper bound can still differ from the value a particular algorithm achieves. These calculations use the Python PCG64 channels. MATLAB independently reconstructs those same channels from the shared normal inputs. [Actual independent optimizer runs at six users and 20 dB](../README.md) have their own evidence and stopping records.
+The remaining 32 comparisons with bounds are inconclusive. A reading below an upper bound can still differ from the value a particular algorithm achieves. These calculations use the Python PCG64 channels. MATLAB independently reconstructs those same channels from the shared normal inputs. The six-user runs at [10 dB](../factor-ten/README.md) and [20 dB](../README.md) have individual stopping records. The [two label assignments](../factor-ten/README.md) for Figure 7 use the same 2,000 channels per language.
 
 ![Upper bounds and readings by user count at 10 and 20 dB](users.svg)
 

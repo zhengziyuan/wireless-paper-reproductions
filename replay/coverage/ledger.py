@@ -359,21 +359,47 @@ class Evidence:
                 matched = sum(v['comparable']for v in panels)
                 above = sum(v['above']for v in panels)
                 need(ruled == 1 and matched == 55, 'Figure 4 power constraints')
-                return (mode,'channel realizations',count,12000,'CPPDPD',
-                        note+f'Panel b at six users. On shared PCG64 inputs {above} of {matched} comparable readings exceed bounds. One 10 dB draw at U=3 is infeasible.',
+                ten = self.read('hi','factor-ten/summary')
+                other = ten['py' if l == 'python' else 'mt']
+                need(ten['samples'] == 1000 and ten['db'] == 10 and other['full'] + len(other['failed']) == 1000,'paired 10')
+                matches = sum(v.get('within',False) for v in other['figure4a'].values())
+                return (mode,'channel realizations',count+1000,12000,'CPPDPD',
+                        note+f"Six users at both factors. At 10 dB {other['full']} full stops and {matches}/5 matching means. "
+                        f'On shared PCG64 inputs {above} of {matched} comparable readings exceed bounds. One 10 dB draw at U=3 is infeasible.',
                         'Resolve the infeasible point and complete the other user settings.',
-                        src+[('hi','axes/results.json'),('hi','axes/README.md')])
+                        src+[('hi','axes/results.json'),('hi','axes/README.md'),('hi','factor-ten/summary.json'),('hi','factor-ten/README.md')])
             if n == 5:
                 matches = sum(z['decision']=='overlap' for t in ep['figure5'].values() for z in t)
                 return (mode,'channel realizations',count,1000,'CKKDKD',
                         note+f'{matches} of 15 sum-rate quantiles overlap the reading intervals. Fourteen readings exceed the Python sample bounds.',todo,src)
+            labels = self.read('hi','factor-ten/labels')
+            delta = labels['bars']['TwoStage']['to_total']['separation']
+            need(labels['consistent'] == {'file':6,'caption':0} and 0.573 < delta < 0.574,'six-user sum test')
+            src += [('hi','factor-ten/labels.json'),('hi','factor-ten/native-source.json'),('hi','factor-ten/README.md')]
             if n == 6:
                 nbar = sum(d['within'] for d in ep['figure6']['bars'])
                 return (mode,'channel realizations',count,1000,'CKKDKD',
-                        note+f'{nbar} of 30 HU means within plot intervals.',todo,src)
-            return (mode,'channel realizations',count,2000,'CPPPPD',
-                    note+'Six users pooled at 20 dB. Files and captions give opposite Rician factors.',
-                    'Add 10 dB and resolve the panel labels.',src+[('hi','user-readings.json'),('hi','axes/results.json')])
+                        note+f'{nbar} of 30 HU means within plot intervals. The two-stage bar sum is {delta:.5f} above the Figure 4b interval after both allowances.',todo,src)
+            ten = self.read('hi','factor-ten/summary')
+            other = ten['py' if l == 'python' else 'mt']
+            need(ten['confidence']['tails'] == 192 and ten['samples'] == 1000 and
+                 ten['evaluations_per_method'] == 6000 and other['full'] + len(other['failed']) == 1000,'clustered rates')
+            turns = {'caption':[0,0], 'file':[0,0]}
+            for label,panel in other['figure7'].items():
+                need(label in ('7a','7b') and set(panel)=={'10','20'}, 'labels')
+                for value in panel.values():
+                    need(sum(len(r) for r in value['cdf'].values()) == 12, 'quantile readings')
+                    nums = turns[value['assignment']]
+                    nums[0] += value['overlap']
+                    nums[1] += value['excluded']['population']
+            c,f = turns['caption'],turns['file']
+            return (mode,'channel realizations',count+1000,2000,'CKKDKD',
+                    f"All stops pass on {other['full']} draws at 10 dB and {count-limits} at 20 dB. "
+                    f"By caption and file name {c[0]} and {f[0]} of 24 quantiles overlap. "
+                    f"Simultaneous 95% bounds exclude {c[1]} and {f[1]} population readings with channels as clusters. "
+                    "Six of six legend means match Figure 4 by file label, zero by subcaption.",
+                    'Resolve the labels and source inputs, including the handling of capped runs.',
+                    src+[('hi','factor-ten/controls.json'),('hi','factor-ten/summary.json'),('hi','user-readings.json'),('hi','axes/results.json')])
         if n == 8:
             z = self.read('hi','axes/results')['axes']
             panels = [z[k] for k in ('8a','8b')]

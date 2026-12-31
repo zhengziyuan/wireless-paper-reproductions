@@ -26,6 +26,7 @@ CHECKS = {
         INSTANT / 'aperture/test_aperture.py', INSTANT / 'aperture/results.py',
         INSTANT / 'aperture/twister_limits.py', INSTANT / 'aperture/junction.py',
         INSTANT / 'aperture/compare_plot.py',
+        CHAPTER / 'factor-ten/test_ten.py', CHAPTER / 'factor-ten/contrast.py',
         CHAPTER / 'test_chapter.py', CHAPTER / 'figures.py',
         CHAPTER / 'test_native.py', CHAPTER / 'native_figure.py',
         CHAPTER / 'test_bounds.py', CHAPTER / 'draw_bound.py',
