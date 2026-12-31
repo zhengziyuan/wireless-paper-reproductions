@@ -40,9 +40,20 @@ for k=1:numel(ids)
             assert(r.available==27 && u.rows==186 && f.states_per_language==5600)
             val=struct('diagnostic_states',r.available,'utility_triples',u.rows,...
                 'inconsistent',sum(u.misses),'direct',f);
+            sample=run_here(fullfile(root,'origins','isac'),'native_review');
+            assert(sample.count==450 && sample.input_rows==1000 && sample.seed_error<1e-10)
+            val.array_design=struct('states',sample.count,'draws',sample.input_rows,...
+                'largest_error',max(sample.peak),'stream_error',sample.seed_error);
         case 4
             val=run_here(fullfile(base,'two-timescale-ma-20261229','sets'),'grid_checks');
             assert(val.winner_pairs==5200)
+            source=fullfile(root,'origins','ma');
+            val.archive=run_here(source,'check_archive');
+            val.extensions=run_here(source,'check_extensions');
+            val.slow_design=run_here(source,'check_slow_design');
+            val.conditional=run_here(source,'check_law');
+            assert(val.archive.n==2 && val.extensions.grid_scores==26000)
+            assert(val.slow_design.total==10 && val.conditional.scores==24000)
         case 5
             s=run_here(fullfile(base,'cooperative-figures-20261229'),'check_cooperative');
             assert(s.values==2256 && s.historical_bar_readings==36)

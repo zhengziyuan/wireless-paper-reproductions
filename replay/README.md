@@ -1,5 +1,9 @@
 # Numerical replay · 数值复核
 
+[双时间尺度可移动天线图 3–20](origins/ma/GUIDE.zh.md)与[旋转阵列通感图 2–17](origins/isac/REVISED.md)都从数值表重绘。曲线值由仿真产生，旧图只用于诊断。可移动天线保留原更新顺序，另查最小间距、快时标功率和独立样本性能。通感给出 100 条配对信道上的独立优化，以及追加搜索同信道可行候选后的结果。两种预算分别报告。
+
+[Movable antennas](origins/ma/README.md) and [rotatable arrays](origins/isac/README.md) have new figure sets. To check the drawings directly, use `python -B origins/ma/test_ma_origin.py` and `python -B origins/isac/revised.py`. The movable-array cases use a numerical rate table. Each ISAC row identifies the channel bank, method, design weight and three metrics. Independent optimization and reuse of candidates have separate budgets.
+
 [多星多 RIS](origins/coop/README.md)按三颗卫星、六位用户重新计算图 2–13。修正了干扰交叉项、双时间尺度功率归一化和四阶矩。图 4、5 的用户数由作者确认。其他图保留此前的重建和六用户新结果。图 11、12 的单星自适应方案采用 4 × 12 排布时，72 个读数的误差均小于 0.001。正文没有明确单星阵列长宽比，6 × 8 对照同样公开。
 
 **[热点卫星通信 · 历史结果与修正后的设计](origins/hotspot/README.md)**　图 10 按旧程序的评分方式核对了 50/54 个点。修正版保留全部 4,950 次尝试和两次迭代触顶，另有 MATLAB 对 165 个设计、165,000 次信道评估的独立复算。原文参数重建依然单列。

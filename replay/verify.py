@@ -59,6 +59,7 @@ CHECKS = {
         ISAC / 'fields.py', ISAC / 'stops.py', ISAC / 'test_isac.py',
         ISAC / 'curves' / 'test_panels.py', ISAC / 'fixed' / 'test_controls.py',
         ISAC / 'gates' / 'test_gates.py', ISAC / 'weights' / 'test_weights.py',
+        ORIGINS / 'isac/test_isac_origin.py', ORIGINS / 'isac/revised.py',
     ],
     'two-timescale-ma': [
         MA / 'test_ma.py', MA / 'charts.py', MA / 'test_regimes.py', MA / 'regime_charts.py',
@@ -67,6 +68,7 @@ CHECKS = {
         MA / 'models' / 'test_users.py', MA / 'models' / 'test_stress.py',
         MA / 'lattice' / 'test_lattice.py', MA / 'lattice' / 'chart.py',
         MA / 'six-antenna' / 'test_six.py', MA / 'sets' / 'test_sets.py',
+        ORIGINS / 'ma/test_ma_origin.py',
         MA / 'finite' / 'test_order.py', MA / 'sets' / 'symmetries.py',
     ],
     'mis-communications': [

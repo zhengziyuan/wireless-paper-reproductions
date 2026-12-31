@@ -68,6 +68,65 @@ def attach(db,key,language,row):
                 todo='Keep both aspect ratios. The recovered four-row sweep is evidence for a candidate layout.'
             elif n not in (4,5):
                 todo='The six-user interpretation is confirmed for Figures 4 and 5. Other panels are conditional on retaining that layout.'
+    if p==MA and kind=='figure':
+        folder='origins/ma'
+        chart=('convergence','power','factor','area','users','spatial','spatial','position','grid')[(n-3)//2]
+        paths.extend([f'plots/{chart}.svg',f'curves/fig{n:02d}.csv',f'tables/fig{n:02d}.csv','GUIDE.zh.md','PROVENANCE.md'])
+        extra.append('The separate revised series uses computed rates. The comparison table preserves the earlier estimator and labels each reference.')
+        summary=db.read(folder,'comparisons')[str(n)]['all']
+        need(summary['data']>=summary['count']>0 and summary['maximum']>=summary['mean_absolute']>=0,
+            'movable-array readings')
+        if language=='python':
+            q=summary
+            extra.append(f"The recovered-input experiment has {q['data']} numerical entries. "
+                f"On the {q['count']} with readings, mean absolute error is {q['mean_absolute']:.5g} "
+                f"and the maximum is {q['maximum']:.5g} bit/s/Hz.")
+            paths.append('comparisons.json')
+        else:
+            a=db.read(folder+'/checks','matlab-historical')
+            b=db.read(folder+'/checks','matlab-refined')
+            c=db.read(folder+'/checks','matlab-controls')
+            need(a['n']==136 and b['n']==100 and c['grid_scores']==26000 and c['grid_error']<1.e-9,
+                 'movable-array controls')
+            if n<13:
+                extra.append('The MATLAB audit of the recovered arrays covers 136 historical and 100 revised designs across settings, separately from these original counts.')
+                paths.extend(['checks/matlab-historical.json','checks/matlab-refined.json'])
+            elif n>=19:
+                extra.append('The additional MATLAB test covers 26,000 grid scores across both antenna counts.')
+                paths.append('checks/matlab-controls.json')
+            else:
+                extra.append('Separate numerical controls check the channel law, position constraints and power. Each control has its own scope.')
+                paths.extend(['checks/matlab-law.json','checks/matlab-controls.json'])
+        if n in (3,4,5,6,11,12):
+            paths.append('plots/validation.svg')
+            todo='Keep the recovered 50 by 10 estimator separate from held-out layouts and 1,000 new slots per geometry.'
+        if n in (19,20):
+            todo='Distinguish geometry order, finite-sample antenna order and population score. A local grid result supplies a lower bound.'
+    if p==ISAC and kind=='figure':
+        folder='origins/isac'
+        paths.extend([f'charts/revised-{n:02d}.svg','revised.csv','REVISED.md',f'charts/paper-{n:02d}.svg',f'charts/reuse-{n:02d}.svg',
+             'weights.csv' if n==17 else 'panels.csv','RESULTS.md','METHOD.md'])
+        extra.append('The revised curves add a search through feasible designs on the same channel, scored under the receiving utility.')
+        a=db.read(folder,'statistics')['stops']['main']
+        b=db.read(folder,'matlab')['main']
+        need(a['n']==39000==a['joint_stop']+a['joint_cap']+a['joint_stall'] and
+             b['checked']==450 and b['count']==45000,'ISAC study populations')
+        if language=='matlab':
+            extra.append('In a separate experiment MATLAB independently re-evaluates all 45,000 main and rear-response designs. A portable subset covers one draw per configuration.')
+            paths.extend(['matlab.json','native_review.m'])
+        else:
+            if n==17:
+                extra.append('The new trade-off sweep covers 37 weights for each of six designs, with and without sharing feasible candidates.')
+            else:
+                v,=[x for x in db.read(folder,'agreement')if x['figure']==n]
+                need(v['figure']==n and v['n']>0,'reference order')
+                extra.append(f"On {v['n']} preprint readings, the new independent means have absolute error {v['mae'][1]:.5g} on average. "
+                    f"{v['in_reading_band'][1]} fall in the narrow digitization bands.")
+                paths.append('agreement.json')
+            if n in (8,9,10):
+                extra.append('The archived fixed-array, fixed-RIS values reproduce five separate readings here using the first 100 draws.')
+                paths.append('historical.json')
+        todo='Keep the independent designs, feasible transfers and archived fixed-array results distinct. A residual stop alone cannot validate an ordinate.'
     if not extra:return row
     return (mode,unit,count,total,gates,note+' '+' '.join(extra),todo,
             [*files,*[(folder,name)for name in paths]])

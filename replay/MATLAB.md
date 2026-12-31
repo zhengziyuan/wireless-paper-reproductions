@@ -4,6 +4,8 @@
 
 从 `replay` 目录运行 `r = verify_native();`，可用基础 MATLAB 离线核查六篇论文的部分数值记录。下面列出实际检查范围。脚本从仓库读取复数波束、几何参数、逐用户记录和终止信息，不需要 Python、CVX、编译器或论文原图。它会检查保存的失败是否与计算一致。检查通过仍可能意味着论文曲线有偏差。
 
+The [movable-array replay](origins/ma/README.md) includes a small two-design archive check, a grid check of 26,000 rates, a slow-update replay across ten trajectories and a conditional-rate comparison. See `r.two_timescale_ma` after running the suite. The [rotatable-array replay](origins/isac/README.md) verifies one stored channel in each of 450 configurations and 1,000 rows of the random-input bank. The full offline validation of all 45,000 principal and rear-response endpoints has its [own report](origins/isac/matlab.json).
+
 ## Quick start
 
 From the repository root run

@@ -4,6 +4,20 @@
 
 MATLAB and Python experiments for six papers by Ziyuan Zheng and collaborators. The code separates historical results, simulations at the printed settings and revisions to the numerical methods. Source-based studies use selected parameters recovered from the authors’ simulations. Original workspaces, article figures and hardware measurements are excluded.
 
+## Reproducing the array studies
+
+**[Movable antennas on two time scales](replay/origins/ma/README.md)** · [Experimental design](replay/origins/ma/MATH.md) · [Figures 3–20](replay/origins/ma/GUIDE.zh.md) · [Simulation tables](replay/origins/ma/curves/)
+
+A slowly updated layout changes the instantaneous digital beamforming problem. The revised plots evaluate rates on common channel draws, check mechanical separation and keep the sample used to choose a design separate from the independent comparison. The first two grid sizes include exhaustive checks. Larger discrete searches give attainable lower bounds. MATLAB independently replays 39,682 individual position moves across ten trajectories.
+
+![Moving the array and allocating transmit power](replay/origins/ma/plots/power.svg)
+
+**[Rotatable arrays for sensing and communication](replay/origins/isac/README.md)** · [Figures 2–17](replay/origins/isac/REVISED.md) · [All 706 values](replay/origins/isac/revised.csv) · [Independent runs](replay/origins/isac/RESULTS.md)
+
+With directional elements at 30 dBm, independent joint rotation improves mean utility by 2.160 over rotating just the base station, with paired standard error 0.335. The revised figures also test other feasible designs from the **same channel** after adjusting power and checking the mechanical bounds. This costs extra search. Utility, rate and sensing error always describe the same chosen design.
+
+![Communication and sensing trade-off under a shared candidate search](replay/origins/isac/charts/revised-17.svg)
+
 ## Reproducing the satellite studies
 
 **[Three satellites, six terminals and six reflecting surfaces](replay/origins/coop/README.md)** · [Parameter sources](replay/origins/coop/SOURCES.md) · [Power allocation](replay/origins/coop/METHODS.md) · [Numerical comparison](replay/origins/coop/comparison.csv)
@@ -46,6 +60,8 @@ A successful replay checks the released data, constants and calculations. Full o
 Use `python -B replay/verify.py --files-only` to check file integrity with the standard library, or add `--paper two-timescale-ma` to the full verification command to focus the numerical checks. For selected checks across all six papers, use base MATLAB in the `replay` directory and run `r = verify_native();`. The [MATLAB guide](replay/MATLAB.md) lists the states, controls and limitations.
 
 ## 中文进展
+
+[双时间尺度可移动天线图 3–20](replay/origins/ma/GUIDE.zh.md)与[旋转阵列通感图 2–17](replay/origins/isac/REVISED.md)都从数值表重绘。曲线值由仿真产生，旧图只用于诊断。可移动天线保留原更新顺序，另查最小间距、快时标功率和独立样本性能。通感给出 100 条配对信道上的独立优化，以及追加搜索同信道可行候选后的结果。两种预算分别报告。
 
 [多星多 RIS](replay/origins/coop/README.md)按三颗卫星、六位用户重新计算图 2–13。修正了干扰交叉项、双时间尺度功率归一化和四阶矩。图 4、5 的用户数由作者确认。其他图保留此前的重建和六用户新结果。图 11、12 的单星自适应方案采用 4 × 12 排布时，72 个读数的误差均小于 0.001。正文没有明确单星阵列长宽比，6 × 8 对照同样公开。
 
