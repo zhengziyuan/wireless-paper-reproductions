@@ -1,5 +1,7 @@
 # Numerical replay · 数值复核
 
+**[热点卫星通信 · 历史结果与修正后的设计](origins/hotspot/README.md)**　图 10 按旧程序的评分方式核对了 50/54 个点。修正版保留全部 4,950 次尝试和两次迭代触顶，另有 MATLAB 对 165 个设计、165,000 次信道评估的独立复算。原文参数重建依然单列。
+
 [图表逐项进度 · 75 figures and 2 tables](coverage/README.md) · [Offline explorer](coverage/explore.html) · [Python and MATLAB status CSV](coverage/ledger.csv) · [Machine-readable records](coverage/ledger.json)
 
 The checks below work offline with this directory and its listed dependencies. Fresh optimizer runs may also use the original implementations at the root of this repository. Each reported check has a stated numerical population and scope.

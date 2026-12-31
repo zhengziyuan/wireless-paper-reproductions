@@ -1,5 +1,6 @@
 """Derive the scope of each check from its actual public evidence."""
 from functools import lru_cache
+from from_origins import attach
 from pathlib import Path
 
 from scope import COLUMNS, HERE, LANGUAGES, PAPERS, expected, ids, need, read, validate_isac, verify_index
@@ -40,7 +41,7 @@ class Evidence:
                     run = {COMM: self.radio, SENSE: self.sensing, ISAC: self.rotatable,
                            MA: self.movable, COOP: self.cooperative, HOT: self.hotspot}[p]
                     result = run(n, language)
-                roles, metric, achieved, target, gates, note, todo, files = result
+                roles, metric, achieved, target, gates, note, todo, files = attach(self,key,language,result)
                 need(len(gates) == len(COLUMNS) and all(c in LABELS for c in gates), code)
                 need(achieved is None or isinstance(achieved, int) and achieved >= 0, 'observed')
                 need(target is None or isinstance(target, int) and target > 0, 'target')

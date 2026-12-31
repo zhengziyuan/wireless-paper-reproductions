@@ -38,7 +38,7 @@ def explain():
 
 **六篇论文共 75 张数值图和 2 张参数表，分别列出 Python 与 MATLAB 的证据。** 分母是本行工作量。分子是已有记录数，含失败和警告。问号表示公开证据不足以计数。读图坐标、同状态代入和重新求解分别标明。即使分子与分母相同，也要看停止条件和原图误差。共用实验的多张图不能相加。
 
-A row describes the named population. Counts include failures. A question mark means that the evidence establishes no count for that population. A full count can coexist with mismatches or missing diagnostics. A same-state check does not supply an independent optimization. Shared trajectories, timings and references must not be summed as separate experiments.
+[Recovered hotspot layouts and revised receiver model](../origins/hotspot/README.md) give a second comparison. Counts below retain the original journal reconstruction. A row describes the named population. Counts include failures. A question mark means that the evidence establishes no count for that population. A full count can coexist with mismatches or missing diagnostics. A same-state check does not supply an independent optimization. Shared trajectories, timings and references must not be summed as separate experiments.
 
 The original catalogue has 150 language entries. Journal Figures 12 and 13 of the cooperative-satellite paper add four entries. Twelve additional illustrations and experimental figures are listed individually in the source index, including the unrecovered hardware measurements. The hardware data cannot be replaced by a numerical model.
 

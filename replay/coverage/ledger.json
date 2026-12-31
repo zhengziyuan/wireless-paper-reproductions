@@ -3800,12 +3800,14 @@
     "stopping": "checked",
     "cross_language": "checked",
     "reference": "difference",
-    "finding": "All three signed stops checked. Last values held for display. Largest gap 8.27975 bit/s/Hz.",
+    "finding": "All three signed stops checked. Last values held for display. Largest gap 8.27975 bit/s/Hz. 7 of 10 available archive iteration readings agree.",
     "remaining": "Resolve coordinates and other unreported numerical choices with the original inputs.",
     "evidence": [
       "strict/validation/hotspot-instantaneous-20261229/comparison.json",
       "strict/validation/hotspot-instantaneous-20261229/README.md",
-      "strict/validation/hotspot-instantaneous-20261229/reference.json"
+      "strict/validation/hotspot-instantaneous-20261229/reference.json",
+      "origins/hotspot/HISTORY.md",
+      "origins/hotspot/cdf.svg"
     ]
   },
   {
@@ -3825,12 +3827,14 @@
     "stopping": "checked",
     "cross_language": "checked",
     "reference": "difference",
-    "finding": "All three signed stops checked. Last values held for display. Largest gap 8.27937 bit/s/Hz.",
+    "finding": "All three signed stops checked. Last values held for display. Largest gap 8.27937 bit/s/Hz. 7 of 10 available archive iteration readings agree.",
     "remaining": "Resolve coordinates and other unreported numerical choices with the original inputs.",
     "evidence": [
       "strict/validation/hotspot-instantaneous-20261229/native-comparison.json",
       "strict/validation/hotspot-instantaneous-20261229/README.md",
-      "strict/validation/hotspot-instantaneous-20261229/reference.json"
+      "strict/validation/hotspot-instantaneous-20261229/reference.json",
+      "origins/hotspot/HISTORY.md",
+      "origins/hotspot/cdf.svg"
     ]
   },
   {
@@ -3900,7 +3904,7 @@
     "stopping": "difference",
     "cross_language": "partial",
     "reference": "difference",
-    "finding": "Original RGD caps at 19 of 1000 channels. The longer runs are separate. Six users at both factors. At 10 dB 988 full stops and 0/5 matching means. On shared PCG64 inputs 39 of 55 comparable readings exceed bounds. One 10 dB draw at U=3 is infeasible. Under the reconstructed law 13 of 60 marks exceed the joint 95% ceilings for full means of 1000 independent draws, even with cooperating receivers.",
+    "finding": "Original RGD caps at 19 of 1000 channels. The longer runs are separate. Six users at both factors. At 10 dB 988 full stops and 0/5 matching means. On shared PCG64 inputs 39 of 55 comparable readings exceed bounds. One 10 dB draw at U=3 is infeasible. Under the reconstructed law 13 of 60 marks exceed the joint 95% ceilings for full means of 1000 independent draws, even with cooperating receivers. The separate saved layouts use Rician ratios 15 and 99. Distinct history means match 47/48 readings.",
     "remaining": "Resolve the infeasible point and complete the other user settings.",
     "evidence": [
       "strict/validation/hotspot-instantaneous-20261229/comparison.json",
@@ -3914,7 +3918,9 @@
       "strict/validation/hotspot-instantaneous-20261229/factor-ten/README.md",
       "strict/validation/hotspot-instantaneous-20261229/population/README.md",
       "strict/validation/hotspot-instantaneous-20261229/population/report.json",
-      "strict/validation/hotspot-instantaneous-20261229/population/PROOF.md"
+      "strict/validation/hotspot-instantaneous-20261229/population/PROOF.md",
+      "origins/hotspot/HISTORY.md",
+      "origins/hotspot/users.svg"
     ]
   },
   {
@@ -3934,7 +3940,7 @@
     "stopping": "difference",
     "cross_language": "partial",
     "reference": "difference",
-    "finding": "Original RGD caps at 15 of 1000 channels. The longer runs are separate. Six users at both factors. At 10 dB 979 full stops and 0/5 matching means. On shared PCG64 inputs 39 of 55 comparable readings exceed bounds. One 10 dB draw at U=3 is infeasible. Under the reconstructed law 13 of 60 marks exceed the joint 95% ceilings for full means of 1000 independent draws, even with cooperating receivers.",
+    "finding": "Original RGD caps at 15 of 1000 channels. The longer runs are separate. Six users at both factors. At 10 dB 979 full stops and 0/5 matching means. On shared PCG64 inputs 39 of 55 comparable readings exceed bounds. One 10 dB draw at U=3 is infeasible. Under the reconstructed law 13 of 60 marks exceed the joint 95% ceilings for full means of 1000 independent draws, even with cooperating receivers. The separate saved layouts use Rician ratios 15 and 99. Distinct history means match 47/48 readings.",
     "remaining": "Resolve the infeasible point and complete the other user settings.",
     "evidence": [
       "strict/validation/hotspot-instantaneous-20261229/native-comparison.json",
@@ -3948,7 +3954,9 @@
       "strict/validation/hotspot-instantaneous-20261229/factor-ten/README.md",
       "strict/validation/hotspot-instantaneous-20261229/population/README.md",
       "strict/validation/hotspot-instantaneous-20261229/population/report.json",
-      "strict/validation/hotspot-instantaneous-20261229/population/PROOF.md"
+      "strict/validation/hotspot-instantaneous-20261229/population/PROOF.md",
+      "origins/hotspot/HISTORY.md",
+      "origins/hotspot/users.svg"
     ]
   },
   {
@@ -3968,14 +3976,16 @@
     "stopping": "difference",
     "cross_language": "checked",
     "reference": "difference",
-    "finding": "Original RGD caps at 19 of 1000 channels. The longer runs are separate. 0 of 15 sum-rate quantiles overlap the reading intervals. Fourteen readings exceed the Python sample bounds.",
+    "finding": "Original RGD caps at 19 of 1000 channels. The longer runs are separate. 0 of 15 sum-rate quantiles overlap the reading intervals. Fourteen readings exceed the Python sample bounds. The historical samples give 4/12 matching quantiles with different sample counts per method.",
     "remaining": "Resolve coordinates and other unreported numerical choices with the original inputs.",
     "evidence": [
       "strict/validation/hotspot-instantaneous-20261229/comparison.json",
       "strict/validation/hotspot-instantaneous-20261229/README.md",
       "strict/validation/hotspot-instantaneous-20261229/reference.json",
       "strict/validation/hotspot-instantaneous-20261229/bounds.json",
-      "strict/validation/hotspot-instantaneous-20261229/BOUNDS.md"
+      "strict/validation/hotspot-instantaneous-20261229/BOUNDS.md",
+      "origins/hotspot/HISTORY.md",
+      "origins/hotspot/cdf.svg"
     ]
   },
   {
@@ -3995,14 +4005,16 @@
     "stopping": "difference",
     "cross_language": "checked",
     "reference": "difference",
-    "finding": "Original RGD caps at 15 of 1000 channels. The longer runs are separate. 0 of 15 sum-rate quantiles overlap the reading intervals. Fourteen readings exceed the Python sample bounds.",
+    "finding": "Original RGD caps at 15 of 1000 channels. The longer runs are separate. 0 of 15 sum-rate quantiles overlap the reading intervals. Fourteen readings exceed the Python sample bounds. The historical samples give 4/12 matching quantiles with different sample counts per method.",
     "remaining": "Resolve coordinates and other unreported numerical choices with the original inputs.",
     "evidence": [
       "strict/validation/hotspot-instantaneous-20261229/native-comparison.json",
       "strict/validation/hotspot-instantaneous-20261229/README.md",
       "strict/validation/hotspot-instantaneous-20261229/reference.json",
       "strict/validation/hotspot-instantaneous-20261229/bounds.json",
-      "strict/validation/hotspot-instantaneous-20261229/BOUNDS.md"
+      "strict/validation/hotspot-instantaneous-20261229/BOUNDS.md",
+      "origins/hotspot/HISTORY.md",
+      "origins/hotspot/cdf.svg"
     ]
   },
   {
@@ -4142,7 +4154,7 @@
     "stopping": "partial",
     "cross_language": "checked",
     "reference": "difference",
-    "finding": "517 shared draws exceed the protected power budget. 39 of 55 comparable readings exceed upper bounds. Panel a uses the 1000 Figure 9 results at 12 dB, 0 of 5 agree. Panel b repeats AO20. Under the reconstructed law 35 of 85 marks exceed the joint 95% ceilings for full means of 1000 independent draws, even with cooperating receivers.",
+    "finding": "517 shared draws exceed the protected power budget. 39 of 55 comparable readings exceed upper bounds. Panel a uses the 1000 Figure 9 results at 12 dB, 0 of 5 agree. Panel b repeats AO20. Under the reconstructed law 35 of 85 marks exceed the joint 95% ceilings for full means of 1000 independent draws, even with cooperating receivers. Recovered powers of two give 35/36 and 7/18 matching means on the available series.",
     "remaining": "Resolve infeasible samples and compare the other optimizer settings.",
     "evidence": [
       "strict/validation/hotspot-instantaneous-20261229/axes/results.json",
@@ -4152,7 +4164,9 @@
       "strict/validation/hotspot-fig9-20261229/aperture/README.md",
       "strict/validation/hotspot-instantaneous-20261229/population/README.md",
       "strict/validation/hotspot-instantaneous-20261229/population/report.json",
-      "strict/validation/hotspot-instantaneous-20261229/population/PROOF.md"
+      "strict/validation/hotspot-instantaneous-20261229/population/PROOF.md",
+      "origins/hotspot/HISTORY.md",
+      "origins/hotspot/sweeps.svg"
     ]
   },
   {
@@ -4172,7 +4186,7 @@
     "stopping": "partial",
     "cross_language": "checked",
     "reference": "difference",
-    "finding": "517 shared draws exceed the protected power budget. 39 of 55 comparable readings exceed upper bounds. Panel a uses the 1000 Figure 9 results at 12 dB, 0 of 5 agree. Panel b repeats AO20. Under the reconstructed law 35 of 85 marks exceed the joint 95% ceilings for full means of 1000 independent draws, even with cooperating receivers.",
+    "finding": "517 shared draws exceed the protected power budget. 39 of 55 comparable readings exceed upper bounds. Panel a uses the 1000 Figure 9 results at 12 dB, 0 of 5 agree. Panel b repeats AO20. Under the reconstructed law 35 of 85 marks exceed the joint 95% ceilings for full means of 1000 independent draws, even with cooperating receivers. Recovered powers of two give 35/36 and 7/18 matching means on the available series.",
     "remaining": "Resolve infeasible samples and compare the other optimizer settings.",
     "evidence": [
       "strict/validation/hotspot-instantaneous-20261229/axes/results.json",
@@ -4182,7 +4196,9 @@
       "strict/validation/hotspot-fig9-20261229/aperture/README.md",
       "strict/validation/hotspot-instantaneous-20261229/population/README.md",
       "strict/validation/hotspot-instantaneous-20261229/population/report.json",
-      "strict/validation/hotspot-instantaneous-20261229/population/PROOF.md"
+      "strict/validation/hotspot-instantaneous-20261229/population/PROOF.md",
+      "origins/hotspot/HISTORY.md",
+      "origins/hotspot/sweeps.svg"
     ]
   },
   {
@@ -4202,7 +4218,7 @@
     "stopping": "difference",
     "cross_language": "checked",
     "reference": "difference",
-    "finding": "6973 of 7000 satisfy stopping tests. 0 of 35 readings agree. 35 exceed PCG64 ceilings and 35 exceed Twister ceilings. The two independent streams are paired across aperture sizes within each language. Under the reconstructed law 10 of 35 marks exceed the joint 95% ceilings for full means of 1000 independent draws, even with cooperating receivers.",
+    "finding": "6973 of 7000 satisfy stopping tests. 0 of 35 readings agree. 35 exceed PCG64 ceilings and 35 exceed Twister ceilings. The two independent streams are paired across aperture sizes within each language. Under the reconstructed law 10 of 35 marks exceed the joint 95% ceilings for full means of 1000 independent draws, even with cooperating receivers. A separate 20-element archive has a different gain scale. Only ordinal comparisons are shown.",
     "remaining": "Resolve discrepancies in the chapter inputs, sample population and capped runs.",
     "evidence": [
       "strict/validation/hotspot-fig9-20261229/aperture/summary.json",
@@ -4217,7 +4233,9 @@
       "strict/validation/hotspot-instantaneous-20261229/bounds.json",
       "strict/validation/hotspot-instantaneous-20261229/population/README.md",
       "strict/validation/hotspot-instantaneous-20261229/population/report.json",
-      "strict/validation/hotspot-instantaneous-20261229/population/PROOF.md"
+      "strict/validation/hotspot-instantaneous-20261229/population/PROOF.md",
+      "origins/hotspot/HISTORY.md",
+      "origins/hotspot/sweeps.svg"
     ]
   },
   {
@@ -4237,7 +4255,7 @@
     "stopping": "difference",
     "cross_language": "checked",
     "reference": "difference",
-    "finding": "6967 of 7000 satisfy stopping tests. 0 of 35 readings agree. 35 exceed PCG64 ceilings and 35 exceed Twister ceilings. The two independent streams are paired across aperture sizes within each language. Under the reconstructed law 10 of 35 marks exceed the joint 95% ceilings for full means of 1000 independent draws, even with cooperating receivers.",
+    "finding": "6967 of 7000 satisfy stopping tests. 0 of 35 readings agree. 35 exceed PCG64 ceilings and 35 exceed Twister ceilings. The two independent streams are paired across aperture sizes within each language. Under the reconstructed law 10 of 35 marks exceed the joint 95% ceilings for full means of 1000 independent draws, even with cooperating receivers. A separate 20-element archive has a different gain scale. Only ordinal comparisons are shown.",
     "remaining": "Resolve discrepancies in the chapter inputs, sample population and capped runs.",
     "evidence": [
       "strict/validation/hotspot-fig9-20261229/aperture/summary.json",
@@ -4252,7 +4270,9 @@
       "strict/validation/hotspot-instantaneous-20261229/bounds.json",
       "strict/validation/hotspot-instantaneous-20261229/population/README.md",
       "strict/validation/hotspot-instantaneous-20261229/population/report.json",
-      "strict/validation/hotspot-instantaneous-20261229/population/PROOF.md"
+      "strict/validation/hotspot-instantaneous-20261229/population/PROOF.md",
+      "origins/hotspot/HISTORY.md",
+      "origins/hotspot/sweeps.svg"
     ]
   },
   {
@@ -4272,12 +4292,16 @@
     "stopping": "conditional",
     "cross_language": "checked",
     "reference": "difference",
-    "finding": "54 designs with 1000 rates each. 327 solver precision warnings. 1 of 54 means fall within reading allowances at the journal parameters.",
-    "remaining": "Resolve reference discrepancies and the external antenna and channel assumptions.",
+    "finding": "54 designs with 1000 rates each. 327 solver precision warnings. 1 of 54 means fall within reading allowances at the journal parameters. On the recovered layouts, 50 of 54 historical scores agree including 18 new direct controls. 4948 of 4950 starts met the revised stops.",
+    "remaining": "Keep the three missing AO returns and the unresolved U=3 zero-dB reading separate from the receiver correction.",
     "evidence": [
       "strict/validation/hotspot-fig10-grid-20261229/totals.json",
       "strict/validation/hotspot-fig10-grid-20261229/README.md",
-      "strict/validation/hotspot-fig10-grid-20261229/METHODS.md"
+      "strict/validation/hotspot-fig10-grid-20261229/METHODS.md",
+      "origins/hotspot/README.md",
+      "origins/hotspot/historical.svg",
+      "origins/hotspot/corrected.svg",
+      "origins/hotspot/checks.json"
     ]
   },
   {
@@ -4297,12 +4321,16 @@
     "stopping": "conditional",
     "cross_language": "checked",
     "reference": "difference",
-    "finding": "54 designs with 1000 rates each. 56 solver precision warnings. 1 of 54 means fall within reading allowances at the journal parameters.",
-    "remaining": "Resolve reference discrepancies and the external antenna and channel assumptions.",
+    "finding": "54 designs with 1000 rates each. 56 solver precision warnings. 1 of 54 means fall within reading allowances at the journal parameters. On the recovered layouts, 50 of 54 historical scores agree including 18 new direct controls. Independently evaluated 165 designs on 165000 channel trials.",
+    "remaining": "Keep the three missing AO returns and the unresolved U=3 zero-dB reading separate from the receiver correction.",
     "evidence": [
       "strict/validation/hotspot-fig10-grid-20261229/totals.json",
       "strict/validation/hotspot-fig10-grid-20261229/README.md",
-      "strict/validation/hotspot-fig10-grid-20261229/METHODS.md"
+      "strict/validation/hotspot-fig10-grid-20261229/METHODS.md",
+      "origins/hotspot/README.md",
+      "origins/hotspot/historical.svg",
+      "origins/hotspot/corrected.svg",
+      "origins/hotspot/checks.json"
     ]
   },
   {

@@ -19,6 +19,10 @@ MA = ROOT / 'strict/validation/two-timescale-ma-20261229'
 COMM = ROOT / 'strict/validation/mis-communications-20261229'
 
 
+ORIGINS = ROOT / 'origins'
+HOTSPOT = ORIGINS / 'hotspot'
+
+
 CHECKS = {
     'hotspot-satcom': [
         ROOT / 'tables' / 'satellite.py', INSTANT / 'test_instant.py', INSTANT / 'completed.py',
@@ -34,6 +38,8 @@ CHECKS = {
         CHAPTER / 'population/test_population.py', CHAPTER / 'population/plot_evidence.py',
         CASE13 / 'verify_case13.py', CASE13 / 'test_case13.py',
         GRID / 'verify_grid.py', GRID / 'grid_totals.py', GRID / 'test_grid.py',
+        HOTSPOT / 'test_statistical.py', HOTSPOT / 'diagnostic.py',
+        HOTSPOT / 'audit.py', HOTSPOT / 'plots.py',
     ],
     'mis-sensing': [
         SENSING / 'census.py', SENSING / 'subgates.py', SENSING / 'measure.py',

@@ -53,9 +53,27 @@ for k=1:numel(ids)
                 fullfile(root,'strict','hotspot-satcom'));
             l=run_here(fullfile(base,'hotspot-instantaneous-20261229','factor-ten'),'check_readings');
             assert(r.same_state_checks && numel(r.starts)==6 && l.quantiles==96)
+            source=fullfile(root,'origins','hotspot');
+            mom=run_here(source,'check_corrected');
+            assert(mom.states==165 && mom.trials==165000 && mom.excluded==21)
+            direct=run_here(source,'check_direct');
+            z=jsondecode(fileread(fullfile(source,'records.json')));
+            dx=0;nu=0;
+            for i=1:18
+                y=get_row(z.controls,i);
+                b=direct{i};
+                assert(y.db==b.db && y.U==b.U)
+                for j=1:b.U
+                    t=get_row(y.all,j);
+                    dx=max([dx,abs(t.zero-b.table(j,1)),abs(t.rate-b.table(j,2))]);
+                    nu=nu+1;
+                end
+            end
+            assert(dx<1e-7 && nu==63)
             val=struct('case13_starts',numel(r.starts),'qt_steps',r.qt_count,...
                 'phase_checks',r.phase_endpoints,'quantile_tests',l.quantiles,...
-                'reading_checks',l.source_tests,'assignment_overlap',l.intersections);
+                'reading_checks',l.source_tests,'assignment_overlap',l.intersections,...
+                'diagonal_candidates',nu,'direct_score_gap',dx,'receiver_test',mom);
     end
     report.(key)=val;
     report.checked=report.checked+1;
