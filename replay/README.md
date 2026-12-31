@@ -1,5 +1,9 @@
 # Numerical replay · 数值复核
 
+[多星多 RIS 图 2–13](origins/coop/updated/README.md)采用带符号的阵列方向余弦，保留有限迭代造成的五处局部回落。相邻的功率或干扰预算间复用相位，440 次中有 84 次改善。三星与单星比较采用相同总功率和天线总数，改变单星纬度会改变结论。[旋转阵列追加优化](origins/isac-polish/README.md)重新求解 16,210 个同信道转用的候选，将追加搜索与各设置独立求解的结果分开报告。
+
+[Plot verification](coverage/proof_geometry.py) reads the tick labels and coordinates from the primary figures for [cooperative downlinks](origins/coop/updated/README.md), [movable antennas](origins/ma/GUIDE.zh.md) and [joint rotation](origins/isac/REVISED.md). The test covers 36 SVG files for 46 numbered figures. The movable antenna plots combine related panels. It compares plotted paths or symbols against the numerical tables using a 0.023-pixel tolerance on these SVG viewports. Run `python -B coverage/proof_geometry.py` from this directory. Separate tests check how the underlying values were calculated.
+
 [双时间尺度可移动天线图 3–20](origins/ma/GUIDE.zh.md)与[旋转阵列通感图 2–17](origins/isac/REVISED.md)都从数值表重绘。曲线值由仿真产生，旧图只用于诊断。可移动天线保留原更新顺序，另查最小间距、快时标功率和独立样本性能。通感给出 100 条配对信道上的独立优化，以及追加搜索同信道可行候选后的结果。两种预算分别报告。
 
 [Movable antennas](origins/ma/README.md) and [rotatable arrays](origins/isac/README.md) have new figure sets. To check the drawings directly, use `python -B origins/ma/test_ma_origin.py` and `python -B origins/isac/revised.py`. The movable-array cases use a numerical rate table. Each ISAC row identifies the channel bank, method, design weight and three metrics. Independent optimization and reuse of candidates have separate budgets.

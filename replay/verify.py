@@ -54,12 +54,15 @@ CHECKS = {
         ROOT / 'tables' / 'satellite.py', COOPERATIVE / 'identities.py', COOPERATIVE / 'compare.py',
         COOPERATIVE / 'links.py', COOPERATIVE / 'test_cooperative.py',
         ORIGINS / 'coop/test_design.py', ORIGINS / 'coop/test_release.py',
+        ORIGINS / 'coop/updated/test_clean.py', ORIGINS / 'coop/updated/render.py',
+        ORIGINS / 'coop/updated/continuation.py',
     ],
     'rotatable-isac': [
         ISAC / 'fields.py', ISAC / 'stops.py', ISAC / 'test_isac.py',
         ISAC / 'curves' / 'test_panels.py', ISAC / 'fixed' / 'test_controls.py',
         ISAC / 'gates' / 'test_gates.py', ISAC / 'weights' / 'test_weights.py',
         ORIGINS / 'isac/test_isac_origin.py', ORIGINS / 'isac/revised.py',
+        ORIGINS / 'isac-polish/test_polish_origin.py',
     ],
     'two-timescale-ma': [
         MA / 'test_ma.py', MA / 'charts.py', MA / 'test_regimes.py', MA / 'regime_charts.py',
@@ -105,7 +108,11 @@ def main():
     scripts[ROOT / 'coverage' / 'test_inventory.py'] = None
     for script in scripts:
         subprocess.run([sys.executable, '-B', str(script)], cwd=ROOT, check=True)
-    print(f'Completed {len(scripts)} checks for {args.paper or "all six papers"}.', flush=True)
+    if args.paper is None or args.paper in ('two-timescale-ma', 'rotatable-isac', 'cooperative-satcom'):
+        extra = ['--paper', args.paper] if args.paper else []
+        subprocess.run([sys.executable, '-B', str(ROOT / 'coverage' / 'proof_geometry.py'), *extra],
+                       cwd=ROOT, check=True)
+    print(f'Completed {len(scripts)} scripts for {args.paper or "all six papers"} and applicable plot checks.', flush=True)
 
 
 if __name__ == '__main__':

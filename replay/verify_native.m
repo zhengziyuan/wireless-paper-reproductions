@@ -44,6 +44,9 @@ for k=1:numel(ids)
             assert(sample.count==450 && sample.input_rows==1000 && sample.seed_error<1e-10)
             val.array_design=struct('states',sample.count,'draws',sample.input_rows,...
                 'largest_error',max(sample.peak),'stream_error',sample.seed_error);
+            t=run_here(fullfile(root,'origins','isac-polish'),'review_transfers');
+            assert(t.count==16210 && t.stops==15609 && t.states==732)
+            val.refined=t;
         case 4
             val=run_here(fullfile(base,'two-timescale-ma-20261229','sets'),'grid_checks');
             assert(val.winner_pairs==5200)
@@ -62,6 +65,9 @@ for k=1:numel(ids)
             six=run_here(fullfile(root,'origins','coop'),'check_study');
             assert(six.main.methods==3724 && six.aperture.methods==192 && six.orientation.cases==8)
             val.six_users=six;
+            source=fullfile(root,'origins','coop');
+            val.signed=run_here(fullfile(source,'updated'),'check_revised',source);
+            assert(val.signed.multi.methods==960 && val.signed.single.methods==192)
         case 6
             r=run_here(fullfile(base,'hotspot-fig10-case13-20261229'),'replay_matlab',...
                 fullfile(root,'strict','hotspot-satcom'));

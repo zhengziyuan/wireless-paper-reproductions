@@ -30,7 +30,7 @@ def attach(db,key,language,row):
                 4:('The separate saved layouts use Rician ratios 15 and 99. Distinct history means match 47/48 readings.','users'),
                 5:('The historical samples give 4/12 matching quantiles with different sample counts per method.','cdf'),
                 8:('Recovered powers of two give 35/36 and 7/18 matching means on the available series.','sweeps'),
-                9:('A separate 20-element archive has a different gain scale. Only ordinal comparisons are shown.','sweeps')
+                9:('A separate 20-cell archive counts elements over the whole surface. Only ordinal comparisons are shown.','sweeps')
             }[n]
             extra.append(tag)
             paths.extend(['HISTORY.md',chart+'.svg'])
@@ -42,7 +42,22 @@ def attach(db,key,language,row):
              'cooperative readings')
         need(b['points']==314 and b['methods']==3724 and b['aspect']['points']==96 and
              b['aspect']['methods']==192,'six-user downlink')
-        paths.extend([f'figure-{n:02d}.svg','README.md'])
+        new='updated/'
+        u=db.read(folder+'/updated','audit')['groups']
+        native=db.read(folder+'/updated','native')
+        for tag,size in [('multi',960),('single',192)]:
+            t=u[tag]
+            need(t['endpoints']==native[tag]['methods']==size and not t['unresolved_selections']
+                 and max(t['largest_power_fraction'],t['largest_gt_fraction'])<=1.000001
+                 and max(native[tag]['standalone'])<5.e-4,'independent signed-angle controls')
+        paths.extend([new+f'figure-{n:02d}.svg',new+'README.md',new+'audit.json',new+'native.json',
+                      new+('clock-summary.csv' if n==13 else 'curves.csv'),
+                      f'figure-{n:02d}.svg','README.md'])
+        if n in (2,3,4,5):paths.append(new+'continuation.csv')
+        if n!=13:
+            extra.append('Revised figures use signed directions and new six-terminal solutions. '
+                         'MATLAB evaluated 1152 designs independently.')
+        else:extra.append('The revised timing study adds 120 groups of calls on the current host.')
         if n==13:
             g=db.read(folder,'grouped')
             reps=[z for q in g['measurements'] for v in q['methods'].values() for z in v['groups']]
@@ -107,6 +122,12 @@ def attach(db,key,language,row):
         paths.extend([f'charts/revised-{n:02d}.svg','revised.csv','REVISED.md',f'charts/paper-{n:02d}.svg',f'charts/reuse-{n:02d}.svg',
              'weights.csv' if n==17 else 'panels.csv','RESULTS.md','METHOD.md'])
         extra.append('The revised curves add a search through feasible designs on the same channel, scored under the receiving utility.')
+        extended='origins/isac-polish'
+        fresh=db.read(extended,'summary')['all']
+        need(fresh['n']==16210==fresh['stops']+fresh['caps']+fresh['stalls'] and fresh['stops']==15609,
+             'added search budget')
+        files=[*files,*[(extended,s)for s in ('RESULTS.md','axes.csv','rescan-axes.csv','summary.json')]]
+        extra.append('Additional tests refine all 16,210 transferred states and rescore feasible candidates after refinement.')
         a=db.read(folder,'statistics')['stops']['main']
         b=db.read(folder,'matlab')['main']
         need(a['n']==39000==a['joint_stop']+a['joint_cap']+a['joint_stall'] and

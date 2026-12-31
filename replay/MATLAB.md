@@ -6,6 +6,8 @@
 
 The [movable-array replay](origins/ma/README.md) includes a small two-design archive check, a grid check of 26,000 rates, a slow-update replay across ten trajectories and a conditional-rate comparison. See `r.two_timescale_ma` after running the suite. The [rotatable-array replay](origins/isac/README.md) verifies one stored channel in each of 450 configurations and 1,000 rows of the random-input bank. The full offline validation of all 45,000 principal and rear-response endpoints has its [own report](origins/isac/matlab.json).
 
+The [signed-direction downlink study](origins/coop/updated/README.md) reconstructs 960 three-satellite designs and 192 single-satellite alternatives. In `r.cooperative_satcom.signed`, the residuals compare the six user SINRs, power and leakage at fixed saved states. For [ISAC candidate refinement](origins/isac-polish/README.md), `r.rotatable_isac.refined` reconciles the 16,210 transferred entries and checks the fields before and after the first transfer per nonempty target, 732 states. The complete offline field checks have separate [before and after](origins/isac-polish/native.json) and [additional selections](origins/isac-polish/rescan-native.json) records.
+
 ## Quick start
 
 From the repository root run
