@@ -1,10 +1,49 @@
 # Wireless paper reproductions
 
-[中文导读](#中文导读) · [Versions · 版本对照](replay/VERSIONS.zh.md) · [Theory · 模型与推导](replay/THEORY.zh.md) · [75 simulation figures](replay/coverage/GALLERY.md) · [Parameters · 逐图参数](parameters/README.md) · [Recalculation records](replay/coverage/RECOMPUTED.zh.md) · [Issue register · 问题清单](replay/ISSUES.zh.md) · [Corrections and algorithms · 勘误与算法](replay/CORRECTIONS.zh.md) · [Run a check](#run-a-local-check) · [Test results](verification/README.md) · [MATLAB](replay/MATLAB.md) · [MIT](LICENSE) · [Citations](#license-and-citations)
+Six wireless studies by Ziyuan Zheng and collaborators. [Results by figure](replay/coverage/GALLERY.md) · [Run the solvers](#run-a-local-check) · [Papers](#papers-and-earlier-implementations) · [MIT](LICENSE)
 
-**Reading copies · 中文读本**　[14-page summary · 23 项原程序错误与改法](reading/Findings.pdf) · [Simulation atlas · 仿真图册](reading/Chartbook.pdf) · [Derivations · 模型推导](reading/Derivations.zh.pdf) · [Offline parameter viewer · 参数对照](https://github.com/zhengziyuan/wireless-paper-reproductions/raw/main/reading/Parameters.html) · [Guide and checksums](reading/README.md)
+## 中文导读
 
-Six papers by Ziyuan Zheng and collaborators. **Open a figure number in the [gallery](replay/coverage/GALLERY.md) for a recalculated chart and its numerical source.** Each study identifies the parameters used, what was recovered from prior programs, and what had to be reconstructed. The [parameter guide](parameters/README.md) connects 4,160 rows of settings to the plots, units and solver inputs. The [evidence index](replay/coverage/README.md) keeps the two paper tables and separate Python and MATLAB records.
+**[先看 8 页简明读本](start/Short-guide.pdf)**　每页讲一个问题，配一组数字。想看完整结果，可以按论文和图号找。
+
+| 想看什么 | 从这里开始 |
+|---|---|
+| 每张图怎么得到的 | [75 个仿真图号](replay/coverage/GALLERY.md) · [从输入开始的计算记录](replay/coverage/RECOMPUTED.zh.md) · [图册 PDF](reading/Chartbook.pdf) |
+| 原程序哪里有问题，怎么改 | [23 项原程序错误](reading/Findings.pdf) · [全部问题和限制](replay/ISSUES.zh.md) · [修改前后数值](replay/NUMBERS.zh.md) |
+| 模型、公式和参数 | [公式推导 PDF](reading/Derivations.zh.pdf) · [各图参数](parameters/README.md) · [旧版和改进版](replay/VERSIONS.zh.md) |
+| 自己跑一次 | [多星图 4、5 独立计算包](https://github.com/zhengziyuan/wireless-paper-reproductions/raw/main/start/fig45.zip) · [六篇小算例](quickstart/INSTRUCTIONS.md) · [核验结果](verification/README.md) |
+
+**多星多 RIS 图里的 Refined 是什么？** Original 是第一轮复算。Refined 是在同样的功率和干扰限制下，继续调反射相位、分配发射功率，有时再换个起点，最后留下的最好可行方案。两组数都从模型算出。旧图只用来对照。
+
+[看 0.08 档的例子和运行方法](start/README.md) · [看图 4、5 的复算结果](replay/origins/coop/polish-figures/README.md) · [查六位用户的数值](start/scores.csv)
+
+<details>
+<summary>展开中文说明，逐篇查看方法、改进和适用范围</summary>
+
+[14 页摘要](reading/Findings.pdf)每篇选一组对照，说明哪些改动影响结论。可在[仿真图册](reading/Chartbook.pdf)点页脚看数表，在[公式推导](reading/Derivations.zh.pdf)中查约束和优化条件。[离线参数对照](https://github.com/zhengziyuan/wireless-paper-reproductions/raw/main/reading/Parameters.html)含全部 75 个图号的主图，保存为 HTML 后即可本地查询和比较。
+
+**先跑一个小例子。** [下载六篇算例包 · 749 KiB](https://github.com/zhengziyuan/wireless-paper-reproductions/raw/main/quickstart/six-examples.zip)，解压进入 `six-examples`，按[中文说明](quickstart/INSTRUCTIONS.md)安装依赖。运行 `python -B replay/independent_examples.py --paper cooperative-satcom --output one-solve`，就能用 17 份代码、零预存数据求解多星图 4 的一个点。运行 `python -B report.py one-solve satellite.html` 在本地生成八组方法的图表，展开即可逐一检查六位用户。六个小例子用于核对计算方法。各图的完整预算和样本另列在逐图记录中。
+
+[逐图参数](parameters/README.md)把 75 张仿真图的设置整理成 4,160 行。点图号可查单位、取值、迭代预算和参数出处。打开仓库内的 `parameters/browser/view.html` 可并排比较两组参数。多星图 4 试搜 `method=AP-AO x=0.06`。下载后运行 `python -B parameters/check.py` 即可核对。另见[逐项验证记录](verification/README.md)。
+
+[版本对照表](replay/VERSIONS.zh.md)保留旧版、新计算和可选改进的入口。[72 项数值对照](replay/NUMBERS.zh.md)并列给出各自的条件、改动和差值。[六份推导和可执行算例](replay/THEORY.zh.md)从信号模型讲到约束和停止判据。每个图号还列有[从输入求解的记录](replay/coverage/RECOMPUTED.zh.md)。想检查计算能否脱离历史图表，可单独运行[六个隔离算例](replay/EXAMPLES.md)。先看[六篇论文逐图入口](replay/coverage/GALLERY.md)，再看[原始实现的问题、修正与算法改进](replay/CORRECTIONS.zh.md)。每个图号都能查到新图和数据依据。[登记表](replay/ISSUES.zh.md)的 172 项中，23 项能定位到原程序的具体错误。其余包含复现勘误、参数选择、理论解释、算法和适用范围。原论文读图值只用来核对旧结果。仿真不会替代缺失的实测数据。
+
+- [热点卫星](replay/origins/hotspot/INSTANT.md)用真实接收功率、全干扰和噪声计分。图 10 同时给出保护能力的数值上下界，单独列出放宽门限、分时调度和[控制中断概率](replay/origins/hotspot/RELIABILITY.md)的代价。[9.99% 和 10%](replay/origins/hotspot/risk-target/README.md)分别求功率区间。在 case 13 的两时隙整帧 AO 中，风险预算放宽 0.01 个百分点令平均速率增加 0.0002482 bit/s/Hz。把原数值根移回 9.99% 的保守端只损失约 9.32 × 10⁻⁹ bit/s/Hz。
+- [多星多 RIS](replay/origins/coop/propagation/README.md)在每次设计中保留同一组波束下的六个用户结果。图 4、5 用户数已由作者确认，其他图的六用户设置属于重建选择。[逐起点复核](replay/origins/coop/spherical/pool/finish/matching-bound/continuation/README.md)给出了增加迭代的实际收益。单星与三星谁占优，取决于卫星位置和阵列长宽比等条件。另给出[独立重算](replay/origins/coop/spherical/regenerate/README.md)、[有限距离](replay/origins/coop/spherical/README.md)、[安装法向](replay/origins/coop/mount/NORMAL.zh.md)与[离地高度](replay/origins/coop/elevated/README.md)的独立实验。
+- [双时间尺度可移动天线](replay/origins/ma/GUIDE.zh.md)保留慢时标选位置和快时标调波束的分工，检查最小间距、非负发射功率和独立样本性能。[统计目标穷举](replay/origins/ma/fullgrid/GUIDE.zh.md)与独立快衰落评分分开。等功率迫零还可以[直接积分算遍历速率](replay/origins/ma/inverse/DERIVATION.zh.md)。
+- [旋转阵列通感](replay/origins/isac-kkt/README.md)把效用、和速率、方向图误差对应到同一组波束和转角。联合二阶优化后，再检查不同功率、权重和转角下[实际入选的解](replay/origins/isac-kkt/selected/README.md)。[桥径方向](replay/origins/isac-kkt/bridge/README.md)的对照分开检验指令转用、相位补偿与重新求解。[额外预算](replay/origins/isac-kkt/bridge/continuation/gains.svg)下 200 次效用改进中，52 次损失速率，48 次损失精度。
+- [滑动超表面通信](replay/origins/mis/LINKS.md)逐方向核对阵面几何与位移。对固定位置的上界、可换位置的解以及多用户公平性的比较分别记录。给定行程后，再[联合调相和改道](replay/origins/mis/travel/joint/README.md)。
+- [滑动超表面感知](replay/origins/mis/ECHO.md)保留两套噪声解释。对比优化解和闭式初值时同时报告最弱目标、旁瓣与迭代状态。[三组停点对照](replay/origins/mis/geometry-fields/README.md)区分图 8、10、14 的闭式主曲线和数值设计。图 15、16 按[两段传播的一阶相位](replay/origins/mis/illumination/README.md)复算电子相位约束，并保留原程序入射定义的对照。
+
+在本地打开 `replay/coverage/changes.html`，可按论文、类别和关键词检索，输入 `C-01` 可直接查到多星分支的用户列索引问题。
+
+数字相符、解满足约束、算法达到停止条件和两种实现独立求解一致，分别需要不同的证据。跨组比较前请先核对版本、模型、样本和搜索预算。
+
+</details>
+
+## Recompute a result
+
+For cooperative Figures 4 and 5, [download the small solver](https://github.com/zhengziyuan/wireless-paper-reproductions/raw/main/start/fig45.zip) and follow [these steps](start/RUN.md#run-in-english). It starts from the geometry and includes no figures or saved solutions. **Original** denotes the first numerical solution. **Refined** allows further optimization and additional starts under the same physical constraints.
 
 **Try the solvers without downloading the full results.** Download the [source package with six examples · 749 KiB](https://github.com/zhengziyuan/wireless-paper-reproductions/raw/main/quickstart/six-examples.zip). Extract it, open `six-examples` and run the commands below with Python 3.12. [Package contents and expected outputs](quickstart/INSTRUCTIONS.md) · [Build this archive](quickstart/build.py)
 
@@ -15,6 +54,15 @@ python -B report.py six-solves results.html
 ```
 
 Open `results.html` for a local report made from your own runs. The ZIP includes no old graphs or optimized states. See `six-solves/<paper>/result.json` for numerical results and a list of files read by each example. The archive SHA-256 is `cb6435f2835750ff54c0af0300611be08bf52955e97f617c79da79b0ce6c820e`.
+
+<details>
+<summary>Study-by-study results, derivations and additional comparisons</summary>
+
+[中文导读](#中文导读) · [Versions · 版本对照](replay/VERSIONS.zh.md) · [Theory · 模型与推导](replay/THEORY.zh.md) · [75 simulation figures](replay/coverage/GALLERY.md) · [Parameters · 逐图参数](parameters/README.md) · [Recalculation records](replay/coverage/RECOMPUTED.zh.md) · [Issue register · 问题清单](replay/ISSUES.zh.md) · [Corrections and algorithms · 勘误与算法](replay/CORRECTIONS.zh.md) · [Run a check](#run-a-local-check) · [Test results](verification/README.md) · [MATLAB](replay/MATLAB.md) · [MIT](LICENSE) · [Citations](#license-and-citations)
+
+**Reading copies · 中文读本**　[14-page summary · 23 项原程序错误与改法](reading/Findings.pdf) · [Simulation atlas · 仿真图册](reading/Chartbook.pdf) · [Derivations · 模型推导](reading/Derivations.zh.pdf) · [Offline parameter viewer · 参数对照](https://github.com/zhengziyuan/wireless-paper-reproductions/raw/main/reading/Parameters.html) · [Guide and checksums](reading/README.md)
+
+Six papers by Ziyuan Zheng and collaborators. **Open a figure number in the [gallery](replay/coverage/GALLERY.md) for a recalculated chart and its numerical source.** Each study identifies the parameters used, what was recovered from prior programs, and what had to be reconstructed. The [parameter guide](parameters/README.md) connects 4,160 rows of settings to the plots, units and solver inputs. The [evidence index](replay/coverage/README.md) keeps the two paper tables and separate Python and MATLAB records.
 
 Three questions guide the calculations. Which historical values can we trace to a program and a saved state? Which constraints and optimality conditions do those states satisfy? How do rates, sensing accuracy and reliability change when we correct an implementation or allow further optimization? Historical graphics supply comparison readings only. The new plots start from numerical states, including failed stops and results that reverse a previous ordering.
 
@@ -84,6 +132,8 @@ Figures [15](replay/origins/mis/illumination/physical-15.svg) and [16](replay/or
 
 ![The same protected echo design under two angular meshes and a continuous-sector check](replay/origins/mis/peaks/mesh-change.svg)
 
+</details>
+
 ## Run a local check
 
 For the recorded run times, file identities and limitations, see the [verification report](verification/README.md). With Python 3.12, `python -B parameters/check.py` checks each setting against the numerical tables and source constants. `python -B verification/validate.py` checks the release inventory and the contents of the small ZIP. Both commands use the standard library.
@@ -110,27 +160,6 @@ The [geometry report](replay/coverage/GEOMETRY.zh.md) covers 271 chart checks, i
 A successful replay checks the released data, constants and calculations. Full optimizer runs require the package-specific inputs and dependencies. See [the simulation commands](replay/RUN.md) and [the numerical replay guide](replay/README.md) for the inputs and scope. The legacy previews are opt-in only.
 
 Use `python -B replay/verify.py --files-only` to check file integrity with the standard library, or add `--paper two-timescale-ma` to the full verification command to focus the numerical checks. For selected checks across all six papers, use base MATLAB in the `replay` directory and run `r = verify_native();`. The [MATLAB guide](replay/MATLAB.md) lists the states, controls and limitations.
-
-## 中文导读
-
-[14 页摘要](reading/Findings.pdf)每篇选一组对照，说明哪些改动影响结论。可在[仿真图册](reading/Chartbook.pdf)点页脚看数表，在[公式推导](reading/Derivations.zh.pdf)中查约束和优化条件。[离线参数对照](https://github.com/zhengziyuan/wireless-paper-reproductions/raw/main/reading/Parameters.html)含全部 75 个图号的主图，保存为 HTML 后即可本地查询和比较。
-
-**先跑一个小例子。** [下载六篇算例包 · 749 KiB](https://github.com/zhengziyuan/wireless-paper-reproductions/raw/main/quickstart/six-examples.zip)，解压进入 `six-examples`，按[中文说明](quickstart/INSTRUCTIONS.md)安装依赖。运行 `python -B replay/independent_examples.py --paper cooperative-satcom --output one-solve`，就能用 17 份代码、零预存数据求解多星图 4 的一个点。运行 `python -B report.py one-solve satellite.html` 在本地生成八组方法的图表，展开即可逐一检查六位用户。六个小例子用于核对计算方法。各图的完整预算和样本另列在逐图记录中。
-
-[逐图参数](parameters/README.md)把 75 张仿真图的设置整理成 4,160 行。点图号可查单位、取值、迭代预算和参数出处。打开仓库内的 `parameters/browser/view.html` 可并排比较两组参数。多星图 4 试搜 `method=AP-AO x=0.06`。下载后运行 `python -B parameters/check.py` 即可核对。另见[逐项验证记录](verification/README.md)。
-
-[版本对照表](replay/VERSIONS.zh.md)保留旧版、新计算和可选改进的入口。[72 项数值对照](replay/NUMBERS.zh.md)并列给出各自的条件、改动和差值。[六份推导和可执行算例](replay/THEORY.zh.md)从信号模型讲到约束和停止判据。每个图号还列有[从输入求解的记录](replay/coverage/RECOMPUTED.zh.md)。想检查计算能否脱离历史图表，可单独运行[六个隔离算例](replay/EXAMPLES.md)。先看[六篇论文逐图入口](replay/coverage/GALLERY.md)，再看[原始实现的问题、修正与算法改进](replay/CORRECTIONS.zh.md)。每个图号都能查到新图和数据依据。[登记表](replay/ISSUES.zh.md)的 172 项中，23 项能定位到原程序的具体错误。其余包含复现勘误、参数选择、理论解释、算法和适用范围。原论文读图值只用来核对旧结果。仿真不会替代缺失的实测数据。
-
-- [热点卫星](replay/origins/hotspot/INSTANT.md)用真实接收功率、全干扰和噪声计分。图 10 同时给出保护能力的数值上下界，单独列出放宽门限、分时调度和[控制中断概率](replay/origins/hotspot/RELIABILITY.md)的代价。[9.99% 和 10%](replay/origins/hotspot/risk-target/README.md)分别求功率区间。在 case 13 的两时隙整帧 AO 中，风险预算放宽 0.01 个百分点令平均速率增加 0.0002482 bit/s/Hz。把原数值根移回 9.99% 的保守端只损失约 9.32 × 10⁻⁹ bit/s/Hz。
-- [多星多 RIS](replay/origins/coop/propagation/README.md)在每次设计中保留同一组波束下的六个用户结果。图 4、5 用户数已由作者确认，其他图的六用户设置属于重建选择。[逐起点复核](replay/origins/coop/spherical/pool/finish/matching-bound/continuation/README.md)给出了增加迭代的实际收益。单星与三星谁占优，取决于卫星位置和阵列长宽比等条件。另给出[独立重算](replay/origins/coop/spherical/regenerate/README.md)、[有限距离](replay/origins/coop/spherical/README.md)、[安装法向](replay/origins/coop/mount/NORMAL.zh.md)与[离地高度](replay/origins/coop/elevated/README.md)的独立实验。
-- [双时间尺度可移动天线](replay/origins/ma/GUIDE.zh.md)保留慢时标选位置和快时标调波束的分工，检查最小间距、非负发射功率和独立样本性能。[统计目标穷举](replay/origins/ma/fullgrid/GUIDE.zh.md)与独立快衰落评分分开。等功率迫零还可以[直接积分算遍历速率](replay/origins/ma/inverse/DERIVATION.zh.md)。
-- [旋转阵列通感](replay/origins/isac-kkt/README.md)把效用、和速率、方向图误差对应到同一组波束和转角。联合二阶优化后，再检查不同功率、权重和转角下[实际入选的解](replay/origins/isac-kkt/selected/README.md)。[桥径方向](replay/origins/isac-kkt/bridge/README.md)的对照分开检验指令转用、相位补偿与重新求解。[额外预算](replay/origins/isac-kkt/bridge/continuation/gains.svg)下 200 次效用改进中，52 次损失速率，48 次损失精度。
-- [滑动超表面通信](replay/origins/mis/LINKS.md)逐方向核对阵面几何与位移。对固定位置的上界、可换位置的解以及多用户公平性的比较分别记录。给定行程后，再[联合调相和改道](replay/origins/mis/travel/joint/README.md)。
-- [滑动超表面感知](replay/origins/mis/ECHO.md)保留两套噪声解释。对比优化解和闭式初值时同时报告最弱目标、旁瓣与迭代状态。[三组停点对照](replay/origins/mis/geometry-fields/README.md)区分图 8、10、14 的闭式主曲线和数值设计。图 15、16 按[两段传播的一阶相位](replay/origins/mis/illumination/README.md)复算电子相位约束，并保留原程序入射定义的对照。
-
-在本地打开 `replay/coverage/changes.html`，可按论文、类别和关键词检索，输入 `C-01` 可直接查到多星分支的用户列索引问题。
-
-数字相符、解满足约束、算法达到停止条件和两种实现独立求解一致，分别需要不同的证据。跨组比较前请先核对版本、模型、样本和搜索预算。
 
 ## Papers and earlier implementations
 
