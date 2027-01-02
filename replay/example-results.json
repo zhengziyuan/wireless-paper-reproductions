@@ -1,0 +1,337 @@
+{
+  "python_files": 61,
+  "data_files": 7,
+  "new_processes": 6,
+  "files_sha256": "9cb1a0eb911dd6227f5961b184fb668a7bbcec5dde673801366877016449fd41",
+  "examples": {
+    "mis-communications": {
+      "regular_equal": true,
+      "paper": "mis-communications",
+      "sources": 9,
+      "data": 0,
+      "seconds": 1.9840000001713634,
+      "python": "3.12.16",
+      "numpy": "2.3.5",
+      "scipy": "1.18.1",
+      "example": {
+        "figure": 8,
+        "users": 4,
+        "initial_starts": 6000,
+        "unit": "linear SNR",
+        "fixed": 0.052340716452096904,
+        "sliding": 0.13356521080903494,
+        "per_user": [
+          0.13356521100655902,
+          0.13356521080949604,
+          0.13356521080903494,
+          0.13356521100615829
+        ],
+        "schedule": [
+          2,
+          2,
+          3,
+          3
+        ],
+        "passed": true
+      }
+    },
+    "mis-sensing": {
+      "regular_equal": true,
+      "paper": "mis-sensing",
+      "sources": 9,
+      "data": 2,
+      "seconds": 7.5,
+      "python": "3.12.16",
+      "numpy": "2.3.5",
+      "scipy": "1.18.1",
+      "example": {
+        "scene": {
+          "ms1": [
+            20,
+            20
+          ],
+          "ms2": [
+            16,
+            16
+          ],
+          "Kphi": 3,
+          "Ktheta": 3,
+          "power_dbm": 30
+        },
+        "experiment": "screen and refine on nine targets",
+        "worst_dB": {
+          "single_PRI": 21.782461911643995,
+          "archive": 40.50070299689854
+        },
+        "offsets": {
+          "single_PRI": [
+            10,
+            6,
+            2,
+            15,
+            12,
+            3,
+            20,
+            18,
+            4
+          ],
+          "archive": [
+            10,
+            6,
+            2,
+            15,
+            12,
+            3,
+            20,
+            18,
+            4
+          ]
+        },
+        "passed": {
+          "single_PRI": true,
+          "archive": true
+        }
+      }
+    },
+    "rotatable-isac": {
+      "regular_equal": true,
+      "paper": "rotatable-isac",
+      "sources": 15,
+      "data": 1,
+      "seconds": 1.4690000000409782,
+      "python": "3.12.16",
+      "numpy": "2.3.5",
+      "scipy": "1.18.1",
+      "example": {
+        "figure": 3,
+        "id": 42,
+        "b": 2,
+        "power_dBm": 30,
+        "channels": 2,
+        "experiment": "independent joint rotation",
+        "utility": -0.5328735143975085,
+        "rate": 7.944353519393793,
+        "nmse": 0.8477227033791301,
+        "joint_stop_fraction": 1.0,
+        "residuals": {
+          "power_error": 2.220446049250313e-16,
+          "modulus": 0.0,
+          "box": 0.0,
+          "w_residual": 0.010279770879378215,
+          "phase_residual": 0.0,
+          "rotation_residual": 0.01390620307787838
+        },
+        "second_order": [
+          {
+            "rate": 9.654485635519796,
+            "nmse": 0.8432415214794664,
+            "utility": 1.2220704207251316,
+            "power_error": 0.0,
+            "modulus": 0.0,
+            "box": 0.0,
+            "steps": 3,
+            "reason": "residual",
+            "gain": 1.4230398262427002e-05,
+            "residual": 1.3061092623142304e-06,
+            "branch_residual": 7.75885015320405e-08
+          },
+          {
+            "rate": 6.234106967207384,
+            "nmse": 0.8521899109611519,
+            "utility": -2.287792142404135,
+            "power_error": 0.0,
+            "modulus": 0.0,
+            "box": 0.0,
+            "steps": 3,
+            "reason": "residual",
+            "gain": 1.1076717751024034e-05,
+            "residual": 1.1807700488020068e-06,
+            "branch_residual": 2.881015097777182e-07
+          }
+        ]
+      }
+    },
+    "two-timescale-ma": {
+      "regular_equal": true,
+      "paper": "two-timescale-ma",
+      "sources": 15,
+      "data": 3,
+      "seconds": 12.07799999974668,
+      "python": "3.12.16",
+      "numpy": "2.3.5",
+      "scipy": "1.18.1",
+      "example": {
+        "figure": 5,
+        "apertures": 2,
+        "scattering_draws_per_layout": 10,
+        "experiment": "coordinate moves followed by joint position refinement",
+        "initial_fast": {
+          "MRT": 15.472017554130296,
+          "ZF": 33.229019095384764
+        },
+        "refined": {
+          "MRT": {
+            "mean_slow_gain": 2.263042850301396,
+            "mean_fast": 17.768410154262064,
+            "stopped": 2,
+            "power_error": 4.440892098500626e-16,
+            "leakage": 0.0
+          },
+          "ZF": {
+            "mean_slow_gain": 1.4535097603623601,
+            "mean_fast": 34.97049107055704,
+            "stopped": 2,
+            "power_error": 3.3306690738754696e-16,
+            "leakage": 1.573284597212443e-20
+          }
+        }
+      }
+    },
+    "cooperative-satcom": {
+      "regular_equal": true,
+      "paper": "cooperative-satcom",
+      "sources": 17,
+      "data": 0,
+      "seconds": 1.4380000000819564,
+      "python": "3.12.16",
+      "numpy": "2.3.5",
+      "scipy": "1.18.1",
+      "example": {
+        "figure": 4,
+        "settings": {
+          "leo_db": 20,
+          "ground_db": 10.0,
+          "limit": 0.01,
+          "power": 50.0,
+          "cells": 25,
+          "single": 0.0,
+          "signed": true
+        },
+        "starts": 3,
+        "per_user": {
+          "AP-NoRIS": [
+            0.5218841701166412,
+            0.5218841701166407,
+            0.5218841701166407,
+            0.5218841701166407,
+            0.5218841701166407,
+            0.5218841701166407
+          ],
+          "MR-S-NoRIS": [
+            0.5038070186081608,
+            0.5038070186081608,
+            0.5038070186081607,
+            0.5038070186081608,
+            0.5038070186081609,
+            0.5038070186081609
+          ],
+          "MR-TTS-NoRIS": [
+            0.5112738974686162,
+            0.5112738974686161,
+            0.5112738974686163,
+            0.5112738974686161,
+            0.5112738974686161,
+            0.5112738974686162
+          ],
+          "AP-AO": [
+            1.1676752599554219,
+            1.1676752599554217,
+            1.167675259955422,
+            1.1676752599554223,
+            1.1676752599554228,
+            1.1676752599554223
+          ],
+          "MR-S-PA": [
+            1.1007477361789868,
+            1.100747736178992,
+            1.1007477361789864,
+            1.1007477361789868,
+            1.1007477361789866,
+            1.1007477361789877
+          ],
+          "MR-S-TS": [
+            1.0873889953870277,
+            1.0873889953870288,
+            1.0873889953870273,
+            1.0873889953870275,
+            1.0873889953870275,
+            1.0873889953870306
+          ],
+          "MR-TTS-PA": [
+            1.1076609693255808,
+            1.107660969325581,
+            1.1076609693255803,
+            1.1076609693255808,
+            1.1076609693255808,
+            1.1076609693255808
+          ],
+          "MR-TTS-TS": [
+            1.0941049113192818,
+            1.094104911319282,
+            1.094104911319282,
+            1.094104911319282,
+            1.094104911319282,
+            1.0941049113192822
+          ]
+        },
+        "weakest": {
+          "AP-NoRIS": 0.5218841701166407,
+          "MR-S-NoRIS": 0.5038070186081607,
+          "MR-TTS-NoRIS": 0.5112738974686161,
+          "AP-AO": 1.1676752599554217,
+          "MR-S-PA": 1.1007477361789864,
+          "MR-S-TS": 1.0873889953870273,
+          "MR-TTS-PA": 1.1076609693255803,
+          "MR-TTS-TS": 1.0941049113192818
+        }
+      }
+    },
+    "hotspot-satcom": {
+      "regular_equal": true,
+      "paper": "hotspot-satcom",
+      "sources": 23,
+      "data": 1,
+      "seconds": 2.641000000294298,
+      "python": "3.12.16",
+      "numpy": "2.3.5",
+      "scipy": "1.18.1",
+      "example": {
+        "statistical_case13": {
+          "protected_only_100W_dB": [
+            1.150553414371511,
+            1.1505534147265741
+          ],
+          "requested_dB": 3,
+          "simultaneous": false
+        },
+        "minimum_service": {
+          "target": 1.0,
+          "draws": 8,
+          "lowest": 1.000000000000003,
+          "sum_rate": 23.32122386564761,
+          "stopped": 8
+        },
+        "instantaneous_six_hotspots": {
+          "figure": "4b",
+          "draws": 8,
+          "sum_rate": {
+            "Direct": 8.912877281375,
+            "Random": 13.87033398625,
+            "Trust": 21.024797099,
+            "AO20": 22.58485323325,
+            "Alternating": 23.61142211,
+            "Joint": 23.655568562375
+          },
+          "stopped": {
+            "Direct": 8,
+            "Random": 8,
+            "Trust": 8,
+            "Alternating": 1,
+            "Joint": 8,
+            "Normalized": 8
+          }
+        }
+      }
+    }
+  }
+}

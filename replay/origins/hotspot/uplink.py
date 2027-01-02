@@ -126,7 +126,7 @@ class Active:
     def solve(self,share,grad=True):
         tau=self.tau;k=self.k
         V,G=self.initial
-        need(share.shape==(16-k,) and share.min()>=0 and abs(share.sum()-1.)<1.e-9,'hotspot simplex')
+        need(share.shape==(len(self.C)-k,) and share.min()>=0 and abs(share.sum()-1.)<1.e-9,'hotspot simplex')
         last=0.
         for iteration in range(1,41):
             J=(1.+tau)*np.diag(np.diag(G)[:k])-tau*G[:k,:k]
@@ -149,9 +149,10 @@ class Active:
                   residual=residual,gap=float(np.min(gap)),rate=float(np.log2(1.+ratios[k:]).sum()))
         if grad:
             T=1.+G@p
-            C=np.eye(16)/T[:,None]-(1.-np.eye(16))*(ratios/T)[:,None]
+            I=np.eye(len(self.C))
+            C=I/T[:,None]-(1.-I)*(ratios/T)[:,None]
             cost=(C[k:]*G[k:]).sum(axis=0)
-            D=((1.+tau)*np.eye(16)[:k]-tau)*G[:k]
+            D=((1.+tau)*I[:k]-tau)*G[:k]
             # Derivatives of the binding protected targets and total power.
             J=np.column_stack((D[:,:k],D[:,k:]@share))
             J=np.vstack((J,np.ones(k+1)))

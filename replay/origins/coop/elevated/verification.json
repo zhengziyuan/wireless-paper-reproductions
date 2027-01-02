@@ -1,0 +1,113 @@
+{
+  "schema": "elevated-ris-1",
+  "price_controls": {
+    "power": {
+      "target": 9.333333333333334,
+      "lower": 9.333333333333334,
+      "upper": 9.333333333333343,
+      "trials": 1,
+      "gt_weight": 0.0
+    },
+    "protection": {
+      "target": 4.0,
+      "lower": 4.0,
+      "upper": 4.000000000000015,
+      "trials": 2,
+      "gt_weight": 1.0
+    },
+    "both": {
+      "target": 9.0,
+      "lower": 8.999999998503233,
+      "upper": 9.000000000000002,
+      "trials": 27,
+      "gt_weight": 0.5333333313465118
+    }
+  },
+  "sources": {
+    "geometry.py": "ac751e32d4a1079444663c4e706190fe013c2451f1f9b630fab9f90dea6caba5",
+    "moments.py": "ed4327ec571cdfc80d3167de4fdfaea851f8b831718a9055aefd6eae67e761a5",
+    "power.py": "d60ecbfea2b7623bc04ce2a871de06a520598e96214631dcf9ddf439a34f2ee4",
+    "angles.py": "9534f47bcca6a8d977be1e0b74127548dd38e7bc33f68dcab13acf1ca49e89e7",
+    "experiment.py": "84884e5da7a219643309ad9ae5f533f6b65147ffcca8939bd4094d6db6570da7",
+    "replay.py": "a7541f5525b34f59e67c92c65ec5379c1d89f7061cf43d1e1fb3f084ace470f9",
+    "joint.py": "61f41ba6adfaa77a227f4d500d22cf31086e7d46d2dc4654a56e938e919c5856",
+    "sweep.py": "b0d2c4215f50d24a5ee87b0af888ebe053adc2ae17970824531ee71bd31d9fb1",
+    "updated/clean_model.py": "06a54151eeffc41098a0e7449ad0a30b24a0bcf12a2175942919cad10abbffb0",
+    "propagation/propagate.py": "4af502cb9eeff18b15249aac6f025a39a080d7743ef2115737c464098f9cdd06",
+    "propagation/wave_solve.py": "0dd731ab5d4577c15071c839ba8b1fa31a549add7afc733c4b59b7dee0fff707",
+    "propagation/wave_prices.py": "e52fc757802cd8abe764e648bf74f31aa2e404e9eafac7f4c2d7d7077048b4ca",
+    "guarded/price_path.py": "429d6f2838d859d004996f49e05a57a69d8f9bb6f9c557c6db318c82e77ac0a8",
+    "mount/pointing.py": "38ac24f6a64f5310053ea7cbbf959e6e5bac1ce5f59fb33e2a276915cc4e6e24",
+    "mount/solve_mounts.py": "b0a24219b6f163e4fb634055988fe7e7ee72c56e22db4a5afe6e35dd181ed1f7",
+    "mount/stage_prices.py": "2c97e15bbd1f5bd6d5e4180134815faed1ce6151968cf0b672fab05713209ca4",
+    "elevated/earth_model.py": "d2fe2cad76fc9e6580667b54df289eb1e4f2ecc6bc0c6a6149f36f31ee8d92fa",
+    "elevated/price_balance.py": "80e521b891faa7cc520abf323ffeab388397556c615f24da8893fce2f1061c14",
+    "elevated/deploy.py": "39f0a85f56c3df4fb366ef0efa46bb24d583e02161ad0b6d65d88db4fed9412d"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.18.1",
+    "system": "win32",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "BLIS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    }
+  },
+  "first": {
+    "geometry.json": "7dd5a25275c1eaad50d9ce5ba6a60b53fa33108ce688d755f00617ec8185a347",
+    "tilted/cases-000-020.json": "2273a4ff25240a848795d617fea11cbaafdd169865ff33fbe1fb2fe47288244f",
+    "tilted/cases-020-040.json": "7699319214a2b46ea74199abd2acd60d987a108830479e155096cf086aeddbac",
+    "tilted/cases-040-060.json": "9c530ba5981ad1772a5691d8ab70de692a87b15d101d67712b9dd46f8b1cc584",
+    "tilted/cases-060-080.json": "3b22ba36c444433a94727e32f472410aeb9aea0485dcc3e23b1a202745fb296e",
+    "tilted/cases-080-100.json": "4cb8c9c75739318369fb5dad2e537a975eb68afc9d66a87dc1cd6f7deef97b56",
+    "tilted/cases-100-120.json": "fbf97f7aecb433d0fcdc6dd98cb07d41c659163b335b3991aa1fbf8055053d9b",
+    "A/cases-000-020.json": "3b22e69a01aab5f7da9295a729c555c7adb9c0f9cfc84616515cdcbae1f10416",
+    "A/cases-020-040.json": "8c487ff95bb18e797b5113deb03ce2d687dca1b8fe926bbc3c5ea45d8bba89bc",
+    "A/cases-040-060.json": "48c9b70c1fd27606d77419d3b57e287c36412df5e4ca49845dbf01db72266f03",
+    "A/cases-060-080.json": "50890b655e45cd193a83ba2e50826c504a380db095469680552cf628bc66cb9a",
+    "A/cases-080-100.json": "fa8dd56ed8bbb22a02265144eff8c616289bbd244ff9bdb31f91aabefa363654",
+    "A/cases-100-120.json": "44373ef1011ae91ff088e35ea8c1ff3291a54683a08a69cef900d1af03e92a69",
+    "B/cases-000-020.json": "1ac10b68bda04c8d15d5676435965edfa107c1d4f3712335c4def9a57c96060e",
+    "B/cases-020-040.json": "ff61dbe018a72c55dd0e56e08b6dc1dfd19b779a4a46bbcfd56e247ef41eed12",
+    "B/cases-040-060.json": "9a6f511711e3536df3a00e84bdb2cef1ff528bc1bd064cc78205284f57a4859f",
+    "B/cases-060-080.json": "187dd2778b7ba1d56bf89f9db4963afa80fbd759530a67dee765afa04ce610e8",
+    "B/cases-080-100.json": "5a1668b08a6afdba9471aaa46e72334458676cab52a69cac579707be3105aafc",
+    "B/cases-100-120.json": "67781a17ae1f188349165857114f86c7beba8f865687407b9af60979f1fb2dcd"
+  },
+  "independent": {
+    "geometry.json": "7dd5a25275c1eaad50d9ce5ba6a60b53fa33108ce688d755f00617ec8185a347",
+    "tilted/cases-000-020.json": "2273a4ff25240a848795d617fea11cbaafdd169865ff33fbe1fb2fe47288244f",
+    "tilted/cases-020-040.json": "7699319214a2b46ea74199abd2acd60d987a108830479e155096cf086aeddbac",
+    "tilted/cases-040-060.json": "9c530ba5981ad1772a5691d8ab70de692a87b15d101d67712b9dd46f8b1cc584",
+    "tilted/cases-060-080.json": "3b22ba36c444433a94727e32f472410aeb9aea0485dcc3e23b1a202745fb296e",
+    "tilted/cases-080-100.json": "4cb8c9c75739318369fb5dad2e537a975eb68afc9d66a87dc1cd6f7deef97b56",
+    "tilted/cases-100-120.json": "fbf97f7aecb433d0fcdc6dd98cb07d41c659163b335b3991aa1fbf8055053d9b",
+    "A/cases-000-020.json": "3b22e69a01aab5f7da9295a729c555c7adb9c0f9cfc84616515cdcbae1f10416",
+    "A/cases-020-040.json": "8c487ff95bb18e797b5113deb03ce2d687dca1b8fe926bbc3c5ea45d8bba89bc",
+    "A/cases-040-060.json": "48c9b70c1fd27606d77419d3b57e287c36412df5e4ca49845dbf01db72266f03",
+    "A/cases-060-080.json": "50890b655e45cd193a83ba2e50826c504a380db095469680552cf628bc66cb9a",
+    "A/cases-080-100.json": "fa8dd56ed8bbb22a02265144eff8c616289bbd244ff9bdb31f91aabefa363654",
+    "A/cases-100-120.json": "44373ef1011ae91ff088e35ea8c1ff3291a54683a08a69cef900d1af03e92a69",
+    "B/cases-000-020.json": "1ac10b68bda04c8d15d5676435965edfa107c1d4f3712335c4def9a57c96060e",
+    "B/cases-020-040.json": "ff61dbe018a72c55dd0e56e08b6dc1dfd19b779a4a46bbcfd56e247ef41eed12",
+    "B/cases-040-060.json": "9a6f511711e3536df3a00e84bdb2cef1ff528bc1bd064cc78205284f57a4859f",
+    "B/cases-060-080.json": "187dd2778b7ba1d56bf89f9db4963afa80fbd759530a67dee765afa04ce610e8",
+    "B/cases-080-100.json": "5a1668b08a6afdba9471aaa46e72334458676cab52a69cac579707be3105aafc",
+    "B/cases-100-120.json": "67781a17ae1f188349165857114f86c7beba8f865687407b9af60979f1fb2dcd"
+  },
+  "control_identical": true,
+  "matlab": "04aaf3ff3efaf2fc8765950e7e61dff56d5c3ae863865f8437d7cda3ab46d788",
+  "control_matlab": "4645d62ecc887d20b2fc0b53eedf715f8412928ae54053d681329bbd91f74c8f",
+  "native_source": "70b47fa30556f372a9206c5643090c5aa3322fa37aab103b6c58a950c53ef679",
+  "reports": {
+    "summary.json": "a88b21e0d5604271998dee9dad62b6b2173b42469f64eb8dbb3b2cc14b84077a",
+    "sites.csv": "d404769098add1444fe854111a72dc08fc14c12bad7153e1f5764e5b3be81e4f",
+    "performance.csv": "66b741f839c700abcc5bf6ebbffb02eee0d89a0285a9c76c48555879b35c576f",
+    "height-effects.csv": "9a0227c2555400effb07e57fde29df7fee62cb520daffe8a3bc35282cb614048",
+    "architecture.csv": "47318487de4a166bedd1cb61bc7131e79bb6b39dc35d979520cacd8019f777f0"
+  }
+}

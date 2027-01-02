@@ -1,8 +1,8 @@
 # Joint refinement after an ISAC design transfer
 
-[Primary study](../isac/README.md) · [Frozen Figs. 2–17](../isac/REVISED.md) · [Results](RESULTS.md) · [Method](METHOD.md) · [Run and inspect the data](RUN.md)
+[Primary study](../isac/README.md) · [Combined Figs. 2–17](../isac-kkt/receiving/final/README.md) · [First joint selection](../isac-kkt/README.md) · [First transfer](../isac/REVISED.md) · [Results](RESULTS.md) · [Method](METHOD.md) · [Run and inspect the data](RUN.md)
 
-**What changes if a transferred design gets its own search?** At 30 dBm with two directional rotating arrays, two users and sensing weight 10, the inherited mean utility was 6.697. Starting the same solver at each received design raised it to 6.970. A further comparison across compatible settings gave 7.018. These are three different computational budgets on the same 100 channels. The primary figures remain unchanged.
+**What changes if a transferred design gets its own search?** At 30 dBm with two directional rotating arrays, two users and sensing weight 10, the inherited mean utility was 6.697. Starting the same solver at each received design raised it to 6.970. A further comparison across compatible settings gave 7.018. These are three different computational budgets on the same 100 channels. The [fourth-stage comparison](../isac/FINAL.md) shows the last of these three budgets, before the coupled second-order search and subsequent receiving-setting refinements.
 
 ![Utility at 30 dBm before and after the new optimization](charts/receiver.svg)
 
@@ -11,9 +11,9 @@
 | Stage | What the study does | How to use it |
 |---|---|---|
 | Independent | Solve each setting on its own channels, including the original joint pass | [Equal policy comparison](../isac/README.md) |
-| Inherited | Pick the best compatible primary candidate on each channel, rescaling the beam if power changes | [Primary figures](../isac/REVISED.md) |
+| Inherited | Pick the best compatible primary candidate on each channel, rescaling the beam if power changes | [First transfer](../isac/REVISED.md) |
 | Refined | Search from each of 16,210 received solutions for up to 360 additional joint steps | [Net gain, rate, NMSE and stop counts](axes.csv) |
-| Rescanned | Test all eligible refined solutions as extra candidates on their original channel | [Additional finite comparison](rescan-axes.csv) |
+| Rescanned | Test all eligible refined solutions as extra candidates on their original channel | [Input to the coupled study](../isac/FINAL.md) · [Finite comparison](rescan-axes.csv) |
 
 There are 390 distinct physical settings and 39,000 target-channel pairs. The 22,790 own-setting choices receive no additional solver work. They remain in every mean. Across the transferred starts, 15,558 improve by more than $10^{-8}$, 15,609 meet the objective-change criterion, 393 reach the step limit and 208 stop early after repeated search failures. All final physical scores are at least their inherited values. The [residual diagnostics](charts/derivatives.svg) explain why a small objective change still leaves room for caution.
 
@@ -21,7 +21,7 @@ The second comparison is a separate sensitivity check. It improves 5,397 scores 
 
 ## 中文导读
 
-主图中的候选是在相同信道和相容约束下选出的已有方案。功率、感知权重或可转范围改变后，这个可行方案在目标设置下仍可能有提升空间。本补充实验从每个真实替换出发再做一次联合优化，完整保留前后值和停止记录，不修改[此前发布的 16 张主图](../isac/REVISED.md)。
+首次复用的候选是在相同信道和相容约束下选出的已有方案。功率、感知权重或可转范围改变后，这个可行方案在目标设置下仍可能有提升空间。本补充实验从每个真实替换出发再做一次联合优化，完整保留前后值和停止记录，保留[首次复用的 16 张图](../isac/REVISED.md)，并为[第四阶段比较](../isac/FINAL.md)另出 16 张图。后续联合二阶搜索和接收档补算见[合并主图](../isac-kkt/receiving/final/README.md)。
 
 在 30 dBm、两名用户、方向性指数 2、感知权重 10、双端都可转时，100 个信道中有 90 个接收了其他设置的设计。平均效用从 6.697 增至 6.970，将新解再作为候选放回同信道比较后为 7.018。所有方案都采用相同的追加搜索规则。由于各自替换次数不同，总计算量也不同。比较原有架构的独立求解表现时，请同时查看[独立对照](../isac/README.md)。
 

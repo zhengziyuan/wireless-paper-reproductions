@@ -2,14 +2,25 @@
 
 All commands start in this directory. Use CPython 3.12 with NumPy 2.3.5 and SciPy 1.18.1. The [offline requirements](../../requirements.txt) list both. Base MATLAB R2022b is sufficient for the independent checks. The public implementation does not require the original workspace or a commercial solver.
 
-## Export the 16 corrected figures
+## Export the 16 figures
+
+For the [combined study](../isac-kkt/receiving/final/README.md), the first command checks the published selections and reconstructions. The second re-solves the **last merge stage** and writes the 706 rows and 16 plots to a fresh directory. It uses the published earlier rounds and angular-limit results. Choose a directory that does not exist.
 
 ```sh
-python -B revised.py
-python -B revised.py --output new-main-figures
+python -B ../isac-kkt/receiving/final/settle.py
+python -B ../isac-kkt/receiving/final/settle.py --solve new-combined
 ```
 
-These commands check the existing plots and write a new copy, respectively. The renderer only requires the standard library, [drawing.py](drawing.py), [run.json](run.json) and [statistics.json](statistics.json). It uses the additional same-channel candidate search. No paper curve coordinates enter this rendering path. Use `--source new-study` with your own full rerun. The rest of the chapter includes both independent and shared results, plus historical comparisons.
+For the **first joint selection** alone, use `python -B ../isac-kkt/joint_figures.py --output new-joint-figures` to redraw from records. The [input-only reconstruction](../isac-kkt/regeneration/README.md) recomputes the search through that first selection. Later [receiving-setting runs](../isac-kkt/receiving/README.md) have separate inputs and commands.
+
+## Rebuild the earlier stages
+
+```sh
+python -B rescanned.py
+python -B rescanned.py --output new-main-figures
+```
+
+These commands check the charts after the second comparison and write a new copy, respectively. The renderer uses [run.json](run.json) and the settings and selected source IDs from [the additional optimization](../isac-polish/README.md). It reads no paper ordinates. To check the first transfer alone, run `python -B revised.py`. To export just that earlier stage use `python -B revised.py --output first-transfer`. The rest of this chapter covers both budgets and historical comparisons.
 
 ## Check released results
 
@@ -25,7 +36,7 @@ python -B inspect_results.py
 python -B coplanar.py
 ```
 
-The first command checks the historical means, the seed fingerprints, every score-table entry, the additional controls and a distinct physical calculation on 450 representative states. The deeper check also verifies selection decisions for every seed, checks derivatives against centered differences and performs a short live optimization. The comparison command rebuilds the tables from numerical records. The changes command solves all 100,000 QT/MM update variants and verifies the ablation counts. The timing command compares the two dual solvers after identical eigendecompositions. Compare its numerical checks with [timing.json](timing.json). Runtime varies with hardware. The two figure commands in this block check 38 comparison charts and nine supplementary figures. The extra 16 revised panels have their own command above. Use `python -B figures.py --output new-charts` and `python -B sensitivity.py --output new-charts` to save new copies. The final two commands recompute the [diagnostics](inspection.json) from the numerical evidence and isolate the fixed-array projection check.
+The first command checks the historical means, the seed fingerprints, every score-table entry, the additional controls and a distinct physical calculation on 450 representative states. The deeper check also verifies selection decisions for every seed, checks derivatives against centered differences and performs a short live optimization. The comparison command rebuilds the tables from numerical records. The changes command solves all 100,000 QT/MM update variants and verifies the ablation counts. The timing command compares the two dual solvers after identical eigendecompositions. Compare its numerical checks with [timing.json](timing.json). Runtime varies with hardware. The two figure commands in this block check 38 comparison charts and nine supplementary figures. Use the `settle.py` commands at the top for the 16 combined panels. Use `python -B figures.py --output new-charts` and `python -B sensitivity.py --output new-charts` to save new copies. The final two commands recompute the [diagnostics](inspection.json) from the numerical evidence and isolate the fixed-array projection check.
 
 ```matlab
 q = native_review();

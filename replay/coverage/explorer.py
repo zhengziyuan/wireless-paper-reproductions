@@ -13,7 +13,20 @@ def render_view(records,display):
             f=PurePosixPath(p)
             need(p==f.as_posix() and not f.is_absolute() and '..'not in f.parts and
                  all(c.isascii() and (c.isalnum() or c in '_-/.' )for c in p),'evidence path')
-    value=dict(names=dict(zip(PAPERS,display,strict=True)),fields=COLUMNS,rows=records)
+    from gallery import SETS,CN,links
+    from labels import MA,COMM
+    primary={}
+    for item in records:
+        if item['kind']!='figure':continue
+        p,n=item['paper'],item['number']
+        f,zh,_,_,tip=SETS[p]
+        img,tab,*_=links(p,n)
+        path=f'origins/{f}/'
+        need(all(path+x in item['evidence'] for x in (img,tab)),'new chart and table')
+        primary[item['id']]=dict(image=path+img,table=path+tab,note=tip,paper=zh,
+            title=CN[p][n-(7 if p==COMM else 3 if p==MA else 2)])
+    need(len(primary)==150,'primary figure coverage in both records')
+    value=dict(names=dict(zip(PAPERS,display,strict=True)),fields=COLUMNS,rows=records,primary=primary)
     data=json.dumps(value,ensure_ascii=False,allow_nan=False,separators=(',',':')).replace('<',r'\u003c')
     digest=b64encode(sha256(CODE.encode()).digest()).decode()
     return PAGE.replace('@HASH@',digest).replace('@STYLE@',STYLE).replace('@CODE@',CODE).replace('@DATA@',data)
@@ -33,7 +46,7 @@ PAGE="""<!doctype html>
 <div class="heading">
 <div><div class="eyebrow">WIRELESS RESEARCH &nbsp; / &nbsp; 逐图核验</div>
 <h1>Figure evidence</h1></div>
-<nav aria-label="Data"><a href="README.md">Guide</a><a href="ledger.csv">CSV</a><a href="ledger.json">JSON</a></nav>
+<nav aria-label="Data"><a href="GALLERY.md">Gallery</a><a href="RECOMPUTED.zh.md">复算记录</a><a href="changes.html">问题清单</a><a href="../CORRECTIONS.zh.md">修正说明</a><a href="README.md">Guide</a><a href="ledger.csv">CSV</a><a href="ledger.json">JSON</a></nav>
 </div>
 <p>6 papers &nbsp; · &nbsp; 75 figures &nbsp; · &nbsp; 2 tables &nbsp; · &nbsp; 154 language records</p>
 </header>
@@ -118,6 +131,10 @@ article p b{margin-right:8px;font-size:14px}
 ul{padding-left:19px;margin-bottom:3px}
 li{margin:5px 0}
 li a{font-size:14px}
+.emph{font-weight:650;color:var(--accent);font-size:16px}
+.caution{font-size:14px;color:var(--muted);line-height:1.65;margin-bottom:15px}
+.dataLink{display:inline-block;margin:.2em 0 1.7em;padding:10px 16px;background:#eef8f6;border:1px solid #a7d7cc;border-radius:5px;text-decoration:none;font-weight:600}
+.dataLink:hover{background:#d5eee9}
 details.preview{margin:.7em 0;border:1px solid #d8e6e8;border-radius:7px;background:white;overflow:hidden}
 .preview summary{padding:11px 14px;cursor:pointer;background:#eef5f6;color:#134557;font-weight:600;line-height:1.5;overflow-wrap:anywhere}
 .preview a{display:block;text-align:center;padding:6px 6px 10px;font-size:13px;text-decoration:none}
@@ -159,7 +176,8 @@ function matches(pair,paper,stage,state,query){
   if(target&&(pair[0].kind!=='figure'||pair[0].number!==Number(target[1])))return false;
   const words=(target?query.replace(target[0],' '):query).trim().toLowerCase().split(/\s+/);
   return pair.some(r=>{
-    const passage=[db.names[r.paper],r.paper,label(r),r.title,r.language,r.finding,r.remaining,r.evidence_type,r.unit,...r.evidence].join(' ').toLowerCase();
+    const main=db.primary[r.id]||{};
+    const passage=[main.title,main.paper,main.note,db.names[r.paper],r.paper,label(r),r.title,r.language,r.finding,r.remaining,r.evidence_type,r.unit,...r.evidence].join(' ').toLowerCase();
     return (!state||fields.some(k=>r[k]===state))&&words.every(word=>passage.includes(word));
   });
 }
@@ -176,10 +194,19 @@ function inspect(pair){
   const links=[...new Set(pair.flatMap(row=>row.evidence))];
   const pictures=links.filter(p=>p.endsWith('.svg'));
   const revised=pictures.filter(p=>p.startsWith('origins/'));
+  const primary=db.primary[r.id];
   const order=[...revised,...pictures.filter(p=>!revised.includes(p))];
+  if(primary){
+    const i=order.indexOf(primary.image);
+    if(i<0)throw Error('Missing numerical chart');
+    order.splice(i,1);order.unshift(primary.image);
+    element(panel,'p',primary.paper+'    /    '+primary.title,'emph');
+    element(panel,'p',primary.note,'caution');
+  }
   for(const [i,path] of order.entries()){
     const card=element(panel,'details',undefined,'preview');
-    const version=path.startsWith('origins/')?'Source-based study':'Earlier reconstruction';
+    const main=primary&&path===primary.image;
+    const version=main?'Recomputed figure  ·  本次重算':path.startsWith('origins/')?'Additional evidence  ·  补充对照':'Earlier reconstruction  ·  早期重建';
     const name=path.split('/').pop().slice(0,-4).replaceAll('-',' ');
     element(card,'summary',version+'   /   '+name);
     const a=element(card,'a');
@@ -189,6 +216,12 @@ function inspect(pair){
     pic.src='../'+path;
     a.append('View chart at full size  ·  查看大图');
     card.open=i===0;
+  }
+  if(primary){
+    const direct=element(panel,'a','Open the numerical table    /    对应数表  ·  '+primary.table.split('/').pop(),'dataLink');
+    direct.href='../'+primary.table;
+    element(panel,'h3','Evidence across studies    /    分项核查');
+    element(panel,'p','Counts refer to the studies named below. Some use an earlier model or a different solver budget.  下表沿用各项核查原有的样本量，可能与重算图的样本量不同。','caution');
   }
   const tab=element(panel,'table');
   const head=element(element(tab,'thead'),'tr');
@@ -218,7 +251,7 @@ function inspect(pair){
   element(sources,'h3','Local evidence');
   const files=element(sources,'ul');
   for(const path of links){
-    if(pictures.includes(path))continue;
+    if(pictures.includes(path)||(primary&&path===primary.table))continue;
     const a=element(element(files,'li'),'a',path.replace(/^strict\/validation\//,''));
     a.href='../'+path;
   }

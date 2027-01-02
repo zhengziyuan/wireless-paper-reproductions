@@ -1,0 +1,2274 @@
+{
+  "schema": "six-study-run-index-1",
+  "manifest_sha256": "90b26f4cd89da57bb133e5dbd12a09dab383e8be190dcd9d99d5398b083e9d72",
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.18.1"
+  },
+  "distinct_scripts": 306,
+  "unittests": 454,
+  "groups": {
+    "hotspot-satcom": {
+      "unittests": 129,
+      "code": 0,
+      "seconds": 258.8138,
+      "isolated": {
+        "tables/satellite.py": {
+          "code": 0,
+          "seconds": 0.218,
+          "unittests": 0,
+          "sha256": "411c93ab6d82f7ebd17a5956338b2cb7d24aadf5ec517859dcc94a49a9bce318"
+        },
+        "strict/validation/hotspot-fig9-20261229/test_instant.py": {
+          "code": 0,
+          "seconds": 1.829,
+          "unittests": 5,
+          "sha256": "ab721d8213aad2f1b0763e6476373e6bfb76de543b59b95beefd9e0499d98721"
+        },
+        "strict/validation/hotspot-fig9-20261229/completed.py": {
+          "code": 0,
+          "seconds": 0.75,
+          "unittests": 0,
+          "sha256": "8fb84851075deb0bfd00fc4f27606e2d78248d690de39c020a7e731190d69dc6"
+        },
+        "strict/validation/hotspot-fig9-20261229/aperture/check_restart.py": {
+          "code": 0,
+          "seconds": 1.0,
+          "unittests": 0,
+          "sha256": "3e833ab8a4d0ef1a30cde6a47e21733cd5609e500930e3cca6260f70b71c5bc1"
+        },
+        "strict/validation/hotspot-fig9-20261229/aperture/paired.py": {
+          "code": 0,
+          "seconds": 0.562,
+          "unittests": 0,
+          "sha256": "aa9d035997a47fdc1647cd2d0e36e9b803a5ac8f0ecceca751cf3adb7eda4aab"
+        },
+        "strict/validation/hotspot-fig9-20261229/aperture/test_aperture.py": {
+          "code": 0,
+          "seconds": 3.984,
+          "unittests": 4,
+          "sha256": "150751f8b79c781b943591b32bb8353aa3317fab677698c8029f29d847a8b8ba"
+        },
+        "strict/validation/hotspot-fig9-20261229/aperture/results.py": {
+          "code": 0,
+          "seconds": 3.672,
+          "unittests": 0,
+          "sha256": "b148fdfbd24336c54df539c7b86f4fbd78d420d47b31ffd1ca61fce29d769275"
+        },
+        "strict/validation/hotspot-fig9-20261229/aperture/twister_limits.py": {
+          "code": 0,
+          "seconds": 1.36,
+          "unittests": 0,
+          "sha256": "8872c197441c551fd8b254a1a8d6fb2e4c54880a5db6aa4958381fca306c4de8"
+        },
+        "strict/validation/hotspot-fig9-20261229/aperture/junction.py": {
+          "code": 0,
+          "seconds": 0.203,
+          "unittests": 0,
+          "sha256": "8ff9892d5609fc75ab4b7fad49f04247c6e85900f9b8df21443f9dfb0e620e5a"
+        },
+        "strict/validation/hotspot-fig9-20261229/aperture/compare_plot.py": {
+          "code": 0,
+          "seconds": 0.219,
+          "unittests": 0,
+          "sha256": "8db1b3d80542f07691191cfbecf0b90b27a9f5b4bcad9779a7dbfb6f88038224"
+        },
+        "strict/validation/hotspot-instantaneous-20261229/factor-ten/test_ten.py": {
+          "code": 0,
+          "seconds": 3.046,
+          "unittests": 7,
+          "sha256": "8dc8e0ec333d4d9c34a35703f431d543ab7ad944ce3906234f843c0c91586814"
+        },
+        "strict/validation/hotspot-instantaneous-20261229/factor-ten/contrast.py": {
+          "code": 0,
+          "seconds": 0.719,
+          "unittests": 0,
+          "sha256": "1738882535197c63fb5daaf2431cfb0eaec7617ba600b196e06959964ceff7fa"
+        },
+        "strict/validation/hotspot-instantaneous-20261229/test_chapter.py": {
+          "code": 0,
+          "seconds": 1.906,
+          "unittests": 11,
+          "sha256": "c6e0595b5111fc1d04064252c6f722408fe2ca58d7651f061bfb527291c0caf0"
+        },
+        "strict/validation/hotspot-instantaneous-20261229/figures.py": {
+          "code": 0,
+          "seconds": 0.454,
+          "unittests": 0,
+          "sha256": "055b6bd7aa63b299818bf63a3e24a4c5b448b628f653501866a512691b75347e"
+        },
+        "strict/validation/hotspot-instantaneous-20261229/test_native.py": {
+          "code": 0,
+          "seconds": 1.64,
+          "unittests": 9,
+          "sha256": "46f32851d022b9cdd079d1c1756c589f5e11a5974c89a59aa02124bc984217db"
+        },
+        "strict/validation/hotspot-instantaneous-20261229/native_figure.py": {
+          "code": 0,
+          "seconds": 0.469,
+          "unittests": 0,
+          "sha256": "dd1f0825ed5c968350f56ecfefd3b4caf43697b984f4f7767ea834f181cc8a40"
+        },
+        "strict/validation/hotspot-instantaneous-20261229/test_bounds.py": {
+          "code": 0,
+          "seconds": 1.125,
+          "unittests": 5,
+          "sha256": "5c7c59bf17eab8dbb917bc7e882e646dcb98858d4f7ec9c37e18b2b3469ea429"
+        },
+        "strict/validation/hotspot-instantaneous-20261229/draw_bound.py": {
+          "code": 0,
+          "seconds": 0.234,
+          "unittests": 0,
+          "sha256": "4c8fdae06eede667977a790b38d601836f27f8079b8d3c6f7bbe45351adfed07"
+        },
+        "strict/validation/hotspot-instantaneous-20261229/axes/test_axis.py": {
+          "code": 0,
+          "seconds": 1.422,
+          "unittests": 8,
+          "sha256": "afde78a5a27fa46b8fa5d0cd456f32e0ef92d63e3cb2b4f1b2ff3afe9e8ddd72"
+        },
+        "strict/validation/hotspot-instantaneous-20261229/axes/axis_figure.py": {
+          "code": 0,
+          "seconds": 0.735,
+          "unittests": 0,
+          "sha256": "4ec8081bbf82c081ee45ff53a01ab65e1cb3925b9d40b35f5a22bc32973f0022"
+        },
+        "strict/validation/hotspot-instantaneous-20261229/population/test_population.py": {
+          "code": 0,
+          "seconds": 1.671,
+          "unittests": 3,
+          "sha256": "28f49f81456818ef539e01103be73fce8189b305f1129da1591bde386fd7b0ff"
+        },
+        "strict/validation/hotspot-instantaneous-20261229/population/plot_evidence.py": {
+          "code": 0,
+          "seconds": 0.594,
+          "unittests": 0,
+          "sha256": "c6c9e748643f1f36c60b2dad4ae66564341ea54e0bed50b4340e2d75bd22f87d"
+        },
+        "strict/validation/hotspot-fig10-case13-20261229/verify_case13.py": {
+          "code": 0,
+          "seconds": 1.391,
+          "unittests": 0,
+          "sha256": "a300b0bb914dec2f797a05f0cb2c0915e1dbf0e9689796aba4982ac2c03d79d7"
+        },
+        "strict/validation/hotspot-fig10-case13-20261229/test_case13.py": {
+          "code": 0,
+          "seconds": 1.64,
+          "unittests": 12,
+          "sha256": "30eccb44fe16eab23ddcb2583c8e421392f59b72b2843b64809200086f3d24d8"
+        },
+        "strict/validation/hotspot-fig10-grid-20261229/verify_grid.py": {
+          "code": 0,
+          "seconds": 6.469,
+          "unittests": 0,
+          "sha256": "fe68f109b311bfed00ebe7321f62701638ffe55460b01bea4080889a16f8d495"
+        },
+        "strict/validation/hotspot-fig10-grid-20261229/grid_totals.py": {
+          "code": 0,
+          "seconds": 2.016,
+          "unittests": 0,
+          "sha256": "cca7b73ee6ae7d48b2394ff651428bbd3ba93c30a740fa05e71ff9cc26309575"
+        },
+        "strict/validation/hotspot-fig10-grid-20261229/test_grid.py": {
+          "code": 0,
+          "seconds": 1.484,
+          "unittests": 12,
+          "sha256": "a0dc2cc5386c4ac0073c43f1e1d50b4a744f30c00e2cac667946575332c64479"
+        },
+        "origins/hotspot/test_statistical.py": {
+          "code": 0,
+          "seconds": 1.485,
+          "unittests": 9,
+          "sha256": "2638ec29ad71bb2e2850db26bd336fec34afc1d47840bf1d3c222fb2ed89d6ad"
+        },
+        "origins/hotspot/diagnostic.py": {
+          "code": 0,
+          "seconds": 1.234,
+          "unittests": 0,
+          "sha256": "7f235f708afab6be2c861e5d3200dd2d1fbfa109f8c3cfe5f019be0ff6b36298"
+        },
+        "origins/hotspot/receiver_keys.py": {
+          "code": 0,
+          "seconds": 0.219,
+          "unittests": 0,
+          "sha256": "d0350b08bf6e55fcc12cfa15fbc5f2597115da32f96c3e181d80894a6689c1d8"
+        },
+        "origins/hotspot/audit.py": {
+          "code": 0,
+          "seconds": 10.265,
+          "unittests": 0,
+          "sha256": "08d82891796f4a45371ae4fd220ee1797e01362a0efae30df6b37f02081a0ebb"
+        },
+        "origins/hotspot/plots.py": {
+          "code": 0,
+          "seconds": 0.266,
+          "unittests": 0,
+          "sha256": "f205cf807b53b1db5b63a730ac130dce860fcb94823c1a134f006e92ab427d52"
+        },
+        "origins/hotspot/test_instant.py": {
+          "code": 0,
+          "seconds": 1.094,
+          "unittests": 13,
+          "sha256": "41d664b3f5c25c91ce4f6edd0578df5852033b6b994fde941097fec0a0dae764"
+        },
+        "origins/hotspot/source_grid.py": {
+          "code": 0,
+          "seconds": 0.703,
+          "unittests": 0,
+          "sha256": "fee0004109dc29d748db2d59822c6ea0fe217a40af95544640ee3a32f089f88d"
+        },
+        "origins/hotspot/diagonal_chart.py": {
+          "code": 0,
+          "seconds": 0.203,
+          "unittests": 0,
+          "sha256": "8e39e303348edfacf72a594e44e3412d94d297bfc9ad96925b81fe5992de51dd"
+        },
+        "origins/hotspot/diagonal_report.py": {
+          "code": 0,
+          "seconds": 1.219,
+          "unittests": 0,
+          "sha256": "be42464c54e9adf535b170265d8cccfb206f6e9cec77177b0564b6b8cc7005d0"
+        },
+        "origins/hotspot/sixth_history.py": {
+          "code": 0,
+          "seconds": 1.125,
+          "unittests": 0,
+          "sha256": "59b7f0da7f281c002e709f8c45e295faa62d8bd35be89473f2719e3474c5005b"
+        },
+        "origins/hotspot/staged_report.py": {
+          "code": 0,
+          "seconds": 1.359,
+          "unittests": 0,
+          "sha256": "0170952e30dd608985cab1cc0577cae155bcbd9b10aa046293f0b55450e46326"
+        },
+        "origins/hotspot/balance_report.py": {
+          "code": 0,
+          "seconds": 1.266,
+          "unittests": 0,
+          "sha256": "ea13e40d09e72c80f4a5ec23fc53acca895bfda60b6b3fc1fc7b596a9f220499"
+        },
+        "origins/hotspot/qt_check.py": {
+          "code": 0,
+          "seconds": 1.453,
+          "unittests": 0,
+          "sha256": "a4a03d265e2cb5182e17ec3b906637c69bd60080304149937121c8647844b06d"
+        },
+        "origins/hotspot/protected_frontier.py": {
+          "code": 0,
+          "seconds": 0.656,
+          "unittests": 0,
+          "sha256": "edcdfb0d39e075c465814624bf3351512d5b92cc6a2c3f7ba54fef937373cd5a"
+        },
+        "origins/hotspot/group_report.py": {
+          "code": 0,
+          "seconds": 2.359,
+          "unittests": 0,
+          "sha256": "18cff8c88474524ad2b2984acac62f4c46b815aa2ec3bbeb5151e6e7e9420022"
+        },
+        "origins/hotspot/check_bank.py": {
+          "code": 0,
+          "seconds": 11.375,
+          "unittests": 0,
+          "sha256": "232e782c4bf67bd72ad6e85548372aeb0a1f9eb582ec6fe02ddd25049573a786"
+        },
+        "origins/hotspot/check_finish.py": {
+          "code": 0,
+          "seconds": 1.375,
+          "unittests": 0,
+          "sha256": "a6669441f7a0292a4e01bf6b7c306bdc5b49f77273ce4eb3a750a27c0daaaff6"
+        },
+        "origins/hotspot/channel_tables.py": {
+          "code": 0,
+          "seconds": 1.313,
+          "unittests": 0,
+          "sha256": "ccbc38b0f8f668850b5194ad4b07fb269733d63c70a364c7b85723f9e3e59a4c"
+        },
+        "origins/hotspot/native_tables.py": {
+          "code": 0,
+          "seconds": 1.297,
+          "unittests": 0,
+          "sha256": "b060f9919d461dc656ef721c359e0d1f603f835d03f818816fe2d836951f96fc"
+        },
+        "origins/hotspot/channel_charts.py": {
+          "code": 0,
+          "seconds": 0.328,
+          "unittests": 0,
+          "sha256": "328133b37ca145a856ef9f1d63e0c05e07f3e971e0c775a4ab8afab84a4d7ea0"
+        },
+        "origins/hotspot/transfer_check.py": {
+          "code": 0,
+          "seconds": 26.062,
+          "unittests": 0,
+          "sha256": "d06e833b7681b3c51e537736c8a3f3d3f85345ddd61caf7252cab1e5feb28d37"
+        },
+        "origins/hotspot/transfer_report.py": {
+          "code": 0,
+          "seconds": 1.875,
+          "unittests": 0,
+          "sha256": "51c0b6d7bbc4a8e9891ef66f072a8a43abd0b914fa5ff3aa1cae431ae5e894a6"
+        },
+        "origins/hotspot/transfer_audit.py": {
+          "code": 0,
+          "seconds": 3.047,
+          "unittests": 0,
+          "sha256": "d3da187e6e69277c1daccb491fa38296499a347706d9891038c3fcd1b5529c59"
+        },
+        "origins/hotspot/phase_finish.py": {
+          "code": 0,
+          "seconds": 0.875,
+          "unittests": 0,
+          "sha256": "a1500a38098dc3e2b3538637e23e240eccd7cc5bcd5fa011e459d1cd4543c754"
+        },
+        "origins/hotspot/tiny_steps.py": {
+          "code": 0,
+          "seconds": 0.844,
+          "unittests": 0,
+          "sha256": "2ecbd7fbdf8f6be9906f8688887761d4857783702321570fb70f93d1409197cb"
+        },
+        "origins/hotspot/transfer_charts.py": {
+          "code": 0,
+          "seconds": 0.234,
+          "unittests": 0,
+          "sha256": "ac75ef58d589b451798e00d3bea4e738cac7ac38699fe9349c7f942cc6c2ad54"
+        },
+        "origins/hotspot/corrected_figures.py": {
+          "code": 0,
+          "seconds": 1.36,
+          "unittests": 0,
+          "sha256": "f1762dfab35554da28e8da25000d0e3678076b8f940dedaf0cd9df29f7459d60"
+        },
+        "origins/hotspot/check_fields.py": {
+          "code": 0,
+          "seconds": 6.219,
+          "unittests": 0,
+          "sha256": "089aa64a6633bb07e4ed893d6d32a880d1f7d8b171d146f2e29e2417b754a52f"
+        },
+        "origins/hotspot/frame_report.py": {
+          "code": 0,
+          "seconds": 1.265,
+          "unittests": 0,
+          "sha256": "9d824bfe204ce285474728596d4100c9d22e20e2e079905003701653054dbdc3"
+        },
+        "origins/hotspot/coverage_probability.py": {
+          "code": 0,
+          "seconds": 2.531,
+          "unittests": 0,
+          "sha256": "7d43203af18343c13de16656b725634789883974d4344412b0afde83ab905676"
+        },
+        "origins/hotspot/tail_report.py": {
+          "code": 0,
+          "seconds": 4.969,
+          "unittests": 0,
+          "sha256": "9de3a143389ed11e1a41ba562702d503bb61bdb4db5edf60acd60bf59141d7d1"
+        },
+        "origins/hotspot/frame_outage.py": {
+          "code": 0,
+          "seconds": 15.891,
+          "unittests": 0,
+          "sha256": "9c89903dc85e449dfd861fc0323000aa388c40480f3d7d847d57528ba4a64a2a"
+        },
+        "origins/hotspot/captions.py": {
+          "code": 0,
+          "seconds": 1.094,
+          "unittests": 0,
+          "sha256": "b57f0072b7ffe0eaabac021b86b317d75106482a71d0dc5de69cea5b9acea906"
+        },
+        "origins/hotspot/focused_report.py": {
+          "code": 0,
+          "seconds": 4.703,
+          "unittests": 0,
+          "sha256": "e4b4aefc13b224c21dcbe1d0e1b4dc6a6ee95c14146c1660af8f9905b051ab1f"
+        },
+        "origins/hotspot/risk-target/risk_power.py": {
+          "code": 0,
+          "seconds": 1.968,
+          "unittests": 0,
+          "sha256": "58df0058eed9864388242933663be948adaa46d49555bb98f044ce4aa1210708"
+        },
+        "origins/hotspot/risk-target/risk_report.py": {
+          "code": 0,
+          "seconds": 0.313,
+          "unittests": 0,
+          "sha256": "532f988b11c473953de6257488c786aa44c8523165dae341d9594b172f142479"
+        },
+        "origins/hotspot/geometry_control.py": {
+          "code": 0,
+          "seconds": 0.812,
+          "unittests": 0,
+          "sha256": "8e433e8bc72de6457e45bdef2fbc34a6a389a17654db0594784e373c044926af"
+        },
+        "origins/hotspot/orthogonal/test_orthogonal.py": {
+          "code": 0,
+          "seconds": 4.141,
+          "unittests": 8,
+          "sha256": "2b1f40337cb0400f3f70ceeb235d640cd6a7d7b156fef3117fec00b537df34b3"
+        },
+        "origins/hotspot/nullspace/test_nullspace.py": {
+          "code": 0,
+          "seconds": 2.453,
+          "unittests": 8,
+          "sha256": "908d6e16634a6036e621371465357589fe632f9309a19d0652f8379e524511c3"
+        },
+        "origins/hotspot/rounding/verify_qt.py": {
+          "code": 0,
+          "seconds": 2.766,
+          "unittests": 0,
+          "sha256": "e068dc78dbe934e0bd3e62f241a66e24023353d50d9f49bfdc143d70cc8bda05"
+        },
+        "origins/hotspot/rounding/draw_qt.py": {
+          "code": 0,
+          "seconds": 2.031,
+          "unittests": 0,
+          "sha256": "02e289cad1e12a79e2e4729ab9a6000831579be4b7d5fb21d7323cd045143d43"
+        },
+        "origins/hotspot/rounding/portfolio.py": {
+          "code": 0,
+          "seconds": 2.234,
+          "unittests": 0,
+          "sha256": "8525d78d2af09214d9d6a39edf5aee33a6d741d204a487cefb4190b997d14c4c"
+        },
+        "origins/hotspot/ceilings/test_ceilings.py": {
+          "code": 0,
+          "seconds": 2.188,
+          "unittests": 11,
+          "sha256": "164b0264db86645626d1d1e0db2bca6099c4fdff6dcadd6346797c6d8c284e4e"
+        },
+        "origins/hotspot/ceilings/ceiling_report.py": {
+          "code": 0,
+          "seconds": 2.687,
+          "unittests": 0,
+          "sha256": "8ea81f4763b94bfec5e338d0c21791f685b4571f83c684452b0ec4d25afb0b4d"
+        },
+        "origins/hotspot/ceilings/ceiling_plot.py": {
+          "code": 0,
+          "seconds": 0.719,
+          "unittests": 0,
+          "sha256": "1c77a97cdbfb99bd337ae65d1d3e763dee2baa1f99a7002820720c174760df25"
+        },
+        "origins/hotspot/minimum/service_rates.py": {
+          "code": 0,
+          "seconds": 7.922,
+          "unittests": 0,
+          "sha256": "1be69dbcec83831acf73565c2c7a89b5b3026c53ffbd1be2d1b71555c3812ce1"
+        },
+        "origins/hotspot/apertures/compare_sums.py": {
+          "code": 0,
+          "seconds": 12.156,
+          "unittests": 0,
+          "sha256": "0bd8993cb055ad568226ddb2b1f4be0bfe8875bd636a5d16c6cafbc2fbe8958f"
+        },
+        "origins/hotspot/continuation/budget.py": {
+          "code": 0,
+          "seconds": 11.375,
+          "unittests": 0,
+          "sha256": "f7fb83e7d67a4f57917c32f5021904e103bcf0d7e8f112436513f53420ef6a77"
+        },
+        "origins/hotspot/refinement/refine_controls.py": {
+          "code": 0,
+          "seconds": 6.625,
+          "unittests": 0,
+          "sha256": "73a935eee8cf57bca3250f74a6d834566132488afd85e789f076656ff46f417e"
+        },
+        "origins/hotspot/branches/branch_check.py": {
+          "code": 0,
+          "seconds": 3.375,
+          "unittests": 0,
+          "sha256": "b800b1aa5812b0d6b157be69ff424de415497dd05b03b96afa9bdd115ad30715"
+        },
+        "origins/hotspot/qrcontrast/verify.py": {
+          "code": 0,
+          "seconds": 3.078,
+          "unittests": 0,
+          "sha256": "75e2fae176f0e02b2264e996fe6eb871f19146cc550e632e004e1af6942a3308"
+        },
+        "origins/hotspot/qrcontrast/figures.py": {
+          "code": 0,
+          "seconds": 1.985,
+          "unittests": 0,
+          "sha256": "6a8b15a98a1e3dc75640fb03f0dd09e3b378ec6b09c6521174c48de6cff7d5ff"
+        },
+        "origins/hotspot/fairness/fair_report.py": {
+          "code": 0,
+          "seconds": 7.719,
+          "unittests": 0,
+          "sha256": "46817c0b3b9e2b71f15c24ce8712878b9f69f0392d891bf222a14e8a16cfadf0"
+        },
+        "origins/hotspot/fairness/menu.py": {
+          "code": 0,
+          "seconds": 2.234,
+          "unittests": 0,
+          "sha256": "bfc2573fb738ee669b7e882f6e6d7beca20cc434a5e55272f10d5338f4ce0a59"
+        },
+        "origins/hotspot/fairness/menu_plot.py": {
+          "code": 0,
+          "seconds": 0.203,
+          "unittests": 0,
+          "sha256": "d6389651eee4473c5caaeafbab5898c88eed2f596839ce9e135626a3731ae248"
+        },
+        "origins/hotspot/theory/example.py": {
+          "code": 0,
+          "seconds": 1.203,
+          "unittests": 0,
+          "sha256": "d86a1b21fcdaf0295893b9c38c5b03fe024dfaa69e024dd216306cf747ba2875"
+        },
+        "origins/hotspot/theory/check_bounds.py": {
+          "code": 0,
+          "seconds": 2.297,
+          "unittests": 0,
+          "sha256": "1223aa82d5bb6f0ad8e675ca8b78a95584e62c540afb80f25f477508cb962144"
+        },
+        "origins/hotspot/pitch/intervals.py": {
+          "code": 0,
+          "seconds": 1.234,
+          "unittests": 0,
+          "sha256": "4373dd2e12d0987f0f348732d4b3b926f4585babe5dcfa09a21fd4e72e24149a"
+        },
+        "origins/hotspot/pitch/grating.py": {
+          "code": 0,
+          "seconds": 2.719,
+          "unittests": 0,
+          "sha256": "cd9a56e5815379c019804b2937b1409b0eddd619e497c1ebc73bd38557eaa15e"
+        },
+        "origins/hotspot/pitch/pitch_report.py": {
+          "code": 0,
+          "seconds": 1.797,
+          "unittests": 0,
+          "sha256": "5beec1796e096ca41934f15015e7f7cbe2739f0f5a06ab69e7d0d2d782c6f16f"
+        },
+        "origins/hotspot/replicate/test_replicate.py": {
+          "code": 0,
+          "seconds": 7.563,
+          "unittests": 4,
+          "sha256": "babe955bd3776d927febd446806e785fabb05c33fe3975831d245c52980aa4b1"
+        },
+        "origins/hotspot/replicate/independent/check.py": {
+          "code": 0,
+          "seconds": 1.734,
+          "unittests": 0,
+          "sha256": "7542305f5f5f808ae6931b37b8b82babb2bab80b844ad65a4bfa5e45e5abcaee"
+        },
+        "origins/hotspot/pitch/static/audit_commands.py": {
+          "code": 0,
+          "seconds": 2.797,
+          "unittests": 0,
+          "sha256": "83adedf66d9842d3f97d5c5bb6f913fb2468b5e4ffc308a83d7fe5ee6ddf8f07"
+        },
+        "origins/hotspot/pitch/static/robustness_plot.py": {
+          "code": 0,
+          "seconds": 0.234,
+          "unittests": 0,
+          "sha256": "3e62b45d468f2c76a1f8de10f6eecc54dc544e4fa0d7ca91bcc55df2efa3ef57"
+        },
+        "origins/hotspot/precision/rebuild_limits.py": {
+          "code": 0,
+          "seconds": 0.641,
+          "unittests": 0,
+          "sha256": "1fa0a676c414c2208b3d027b55ab538cd8ee307250c6de2fe116e81885003daa"
+        },
+        "origins/hotspot/corrected_rows.py": {
+          "code": 0,
+          "seconds": 1.234,
+          "unittests": 0,
+          "sha256": "80eff54853f37294ff135b1d62d0e294e198ef1277af496ce29e8a5bf17db0d3"
+        }
+      },
+      "regular": {
+        "code": 0,
+        "seconds": 259.8479,
+        "unittests": 134
+      }
+    },
+    "mis-sensing": {
+      "unittests": 58,
+      "code": 0,
+      "seconds": 129.3065,
+      "isolated": {
+        "strict/validation/mis-sensing-fig3-20261229/census.py": {
+          "code": 0,
+          "seconds": 0.344,
+          "unittests": 0,
+          "sha256": "a06d2ab692d786836840df2c2f6cabf732082cdcc049669ffa707d70b408a8b3"
+        },
+        "strict/validation/mis-sensing-fig3-20261229/subgates.py": {
+          "code": 0,
+          "seconds": 0.297,
+          "unittests": 0,
+          "sha256": "69aba062c5accccd410683aacac0ce9ea1f34173713f2c333c0cc1bd7ec1f1fd"
+        },
+        "strict/validation/mis-sensing-fig3-20261229/measure.py": {
+          "code": 0,
+          "seconds": 0.609,
+          "unittests": 0,
+          "sha256": "23e6e500c9d561a642eb8e20f8185eadeb1a20b47438159b155aef12f77364c2"
+        },
+        "strict/validation/mis-sensing-fig3-20261229/profiles.py": {
+          "code": 0,
+          "seconds": 0.625,
+          "unittests": 0,
+          "sha256": "8840d402a41896b59f4ae50601180654a8b19a70dd447a2b9b3494dd39cc5113"
+        },
+        "strict/validation/mis-sensing-fig3-20261229/test_sensing.py": {
+          "code": 0,
+          "seconds": 1.016,
+          "unittests": 12,
+          "sha256": "d5b2d482e1c754b342db47b355916bf6c9b340c190f8db704d3c7835392fbe95"
+        },
+        "strict/validation/mis-sensing-closed-20261229/test_closed.py": {
+          "code": 0,
+          "seconds": 0.562,
+          "unittests": 4,
+          "sha256": "a9e4911d1db83685d32f7603bfd8ab74f7d37eecdcc6f0a7b6f5799f129f402c"
+        },
+        "strict/validation/mis-sensing-closed-20261229/panels.py": {
+          "code": 0,
+          "seconds": 0.969,
+          "unittests": 0,
+          "sha256": "42d38603848121a75fbe352a33c76d41cc1fdfbc8dd1345c2f78119cee0045b8"
+        },
+        "strict/validation/mis-sensing-closed-20261229/preprint/test_v1.py": {
+          "code": 0,
+          "seconds": 0.641,
+          "unittests": 6,
+          "sha256": "32833434a29e84d2296016226f7f6d447eac0cd2c397ade734509287d275c614"
+        },
+        "strict/validation/mis-sensing-closed-20261229/preprint/show_readings.py": {
+          "code": 0,
+          "seconds": 0.218,
+          "unittests": 0,
+          "sha256": "d3a196793f679ee6fbf954e316a6dbd6506903dc3d542f472e3c7dd9b6aeca3c"
+        },
+        "strict/validation/mis-sensing-closed-20261229/pairs/test_pairs.py": {
+          "code": 0,
+          "seconds": 9.25,
+          "unittests": 4,
+          "sha256": "01bbeeffabf056d1d6c9d7869c0b697092babfa47f6ac05bbd1de29eb240206a"
+        },
+        "strict/validation/mis-sensing-closed-20261229/pairs/placements.py": {
+          "code": 0,
+          "seconds": 0.219,
+          "unittests": 0,
+          "sha256": "faf1442622cac614617c0dfa52a1227f3b38fccaf584c4a55d076f38c553f8f8"
+        },
+        "strict/validation/mis-sensing-closed-20261229/ris/test_ris.py": {
+          "code": 0,
+          "seconds": 1.719,
+          "unittests": 4,
+          "sha256": "1f336155082b1fdcc9c0a8fcf867b1030e49e32550fc58506853b0bdf82ba707"
+        },
+        "strict/validation/mis-sensing-closed-20261229/pslr/test_sidelobes.py": {
+          "code": 0,
+          "seconds": 0.891,
+          "unittests": 4,
+          "sha256": "db16fc87471d07360d321f5223fa3e3671ea01751623503197c8a182a1368674"
+        },
+        "strict/validation/mis-sensing-closed-20261229/pslr/plot_schedule.py": {
+          "code": 0,
+          "seconds": 0.203,
+          "unittests": 0,
+          "sha256": "9a5cce681bfed4ce9dd1025e623075feff83ac38b108d11bbdee6e96420f56c3"
+        },
+        "origins/mis/test_aperture.py": {
+          "code": 0,
+          "seconds": 1.172,
+          "unittests": 14,
+          "sha256": "3e8de9bd9f83b478115ae7c6c388da16ade3bbb01bbe9aecc2547ad164068944"
+        },
+        "origins/mis/curved.py": {
+          "code": 0,
+          "seconds": 1.062,
+          "unittests": 0,
+          "sha256": "969f7f98998a6bf7c8d484c4316d36271656276414876b6fa5cb1437192de753"
+        },
+        "origins/mis/off_grid.py": {
+          "code": 0,
+          "seconds": 17.547,
+          "unittests": 0,
+          "sha256": "9950b228f1276d78ebf1198fc3d4b5fc03a5690fab0f513c6073291914e6bb54"
+        },
+        "origins/mis/sense_report.py": {
+          "code": 0,
+          "seconds": 1.75,
+          "unittests": 0,
+          "sha256": "d6cb1da97fda6ff4618ef4003181aa29a34b9e8e26829aeb515c1e9326c808cb"
+        },
+        "origins/mis/ensemble_report.py": {
+          "code": 0,
+          "seconds": 3.625,
+          "unittests": 0,
+          "sha256": "a539a3da0ddb9268e7116a79df316d5a4e65be465420afd50a59809cd7492fb4"
+        },
+        "origins/mis/trace_twin.py": {
+          "code": 0,
+          "seconds": 3.859,
+          "unittests": 0,
+          "sha256": "529ffa8414694e093d1846579267e801da9cce8994c5b843faa2a34d7ba404e2"
+        },
+        "origins/mis/allstarts/selection.py": {
+          "code": 0,
+          "seconds": 2.547,
+          "unittests": 0,
+          "sha256": "4c8991ddcd189511f439988126634ae2c1cb0ec6e5f7e39289fa7728e4c6ac14"
+        },
+        "origins/mis/allstarts/terminal.py": {
+          "code": 0,
+          "seconds": 2.672,
+          "unittests": 0,
+          "sha256": "ab177ff30b32392a2c1244d4eb5091dfc42aa965951585549f05653d38044350"
+        },
+        "origins/mis/extend_report.py": {
+          "code": 0,
+          "seconds": 2.656,
+          "unittests": 0,
+          "sha256": "1db10e50bc9a4b2c018cb5008fbfd01accc734a0dd52874dad962c4aac1ca759"
+        },
+        "origins/mis/curvature_records.py": {
+          "code": 0,
+          "seconds": 1.156,
+          "unittests": 0,
+          "sha256": "aef7e53c6950d91ed8aff4d2b684cbdf601e510b8b900653f1b0a4a2af22319c"
+        },
+        "origins/mis/main_echo_figures.py": {
+          "code": 0,
+          "seconds": 12.422,
+          "unittests": 0,
+          "sha256": "1653ebccc150b880f4feccdd81a4384b47bc0e7e56622c90498791f33fded87f"
+        },
+        "origins/mis/echo_companions.py": {
+          "code": 0,
+          "seconds": 7.563,
+          "unittests": 0,
+          "sha256": "ee23b0487e03deb5701c275644b57097f16ac8b47cd1304e0667c0d8a157a3a5"
+        },
+        "origins/mis/echo_plots.py": {
+          "code": 0,
+          "seconds": 1.171,
+          "unittests": 0,
+          "sha256": "8ede4d507d11e519c45bbf7413b765a63cc6a097ec905fcc168ead60ba64c12c"
+        },
+        "origins/mis/echo_maps.py": {
+          "code": 0,
+          "seconds": 4.313,
+          "unittests": 0,
+          "sha256": "f1269aff7f7875ecd3376ba0984637312f019b4ded606167fd9de4bb64a4d877"
+        },
+        "origins/mis/peaks/verify_peaks.py": {
+          "code": 0,
+          "seconds": 5.187,
+          "unittests": 10,
+          "sha256": "364de80b27107729f285c7bef9d77d8ff2a8a42e35658c287ededc5e963b4ce7"
+        },
+        "origins/mis/sensing-theory/phase_offset.py": {
+          "code": 0,
+          "seconds": 1.704,
+          "unittests": 0,
+          "sha256": "9299195a6e62c27453c1a4759614fe86194945e66c69f34ba64d6269b7f82907"
+        },
+        "origins/mis/sensing-theory/example.py": {
+          "code": 0,
+          "seconds": 1.062,
+          "unittests": 0,
+          "sha256": "1d051720b1175120d65b8e9a79370b20c2fb54771add56ac605bc793bfa38ec3"
+        },
+        "origins/mis/sensing-theory/offset_chart.py": {
+          "code": 0,
+          "seconds": 0.25,
+          "unittests": 0,
+          "sha256": "48287535df127b411e0bb090bfb9710b8a779f61a0de929b4a166ba50e9da505"
+        },
+        "origins/mis/geometry-fields/fields.py": {
+          "code": 0,
+          "seconds": 4.266,
+          "unittests": 0,
+          "sha256": "94d2b32410cc31b58ae016e4fd105767e2084ec3281b9031dd3a8e396286ff8c"
+        },
+        "origins/mis/regenerate/independent-echo/compare_paths.py": {
+          "code": 0,
+          "seconds": 8.64,
+          "unittests": 0,
+          "sha256": "7b1f621ef9508c1f8dc3bbdbd11256970433ae78a5056e9ba128cf798cf6596d"
+        },
+        "origins/mis/regenerate/audit_sweeps.py": {
+          "code": 0,
+          "seconds": 1.313,
+          "unittests": 0,
+          "sha256": "b6d3ef0b0dd52a6264678bf7e4d342ffbb1c83d6b4571e6d598d7f430d95a133"
+        },
+        "origins/mis/regenerate/check_seed.py": {
+          "code": 0,
+          "seconds": 0.219,
+          "unittests": 0,
+          "sha256": "4323cba20c53f761a01a915bf102bb7dad744f5ff45730013055689de5de04c9"
+        },
+        "origins/mis/illumination/alphabet.py": {
+          "code": 0,
+          "seconds": 1.328,
+          "unittests": 0,
+          "sha256": "fae91336d8586515befe5cd9cb8516dc139a42a2168915ef4d1c43e8bc263d36"
+        },
+        "origins/mis/illumination/projected.py": {
+          "code": 0,
+          "seconds": 1.734,
+          "unittests": 0,
+          "sha256": "67d0f0f2b684bb7cbaffd6d39a73680dd38266fb2d9ae7af5c4c61f513f843b2"
+        },
+        "origins/mis/illumination/offset_search.py": {
+          "code": 0,
+          "seconds": 1.172,
+          "unittests": 0,
+          "sha256": "e66eff0cf4bc685856e1851ba72552cd2d7d626a6e88aecc83863af2824a9350"
+        },
+        "origins/mis/illumination/echo_tables.py": {
+          "code": 0,
+          "seconds": 2.437,
+          "unittests": 0,
+          "sha256": "6cc5a1565ab22c6e697aca7e66dd96cefa2ded70a2eb78a883cd080d6ee5deb8"
+        },
+        "origins/mis/illumination/illumination_plots.py": {
+          "code": 0,
+          "seconds": 0.204,
+          "unittests": 0,
+          "sha256": "e1ce1a3f51b0c5d31d81ed6b15b6d18a08c19e597042b9789d0c4c519e40a31c"
+        },
+        "origins/mis/illumination/ceiling/certify.py": {
+          "code": 0,
+          "seconds": 4.359,
+          "unittests": 0,
+          "sha256": "dd4f69c7312c71e08ac8a48982c19df81c78ef92e172b4f0dd8de91b042f256f"
+        },
+        "origins/mis/illumination/ceiling/reverse.py": {
+          "code": 0,
+          "seconds": 4.625,
+          "unittests": 0,
+          "sha256": "ebe5f588e47ac9300028130e9c5ba48273cb73ed550cdb1a0b2ce1b65cb6e985"
+        },
+        "origins/mis/illumination/ceiling/priced/prove.py": {
+          "code": 0,
+          "seconds": 3.328,
+          "unittests": 0,
+          "sha256": "5b75861eebcf77072f02c7d985d665f841f271b481613ef6dac3dbb37325a655"
+        },
+        "origins/mis/illumination/ceiling/priced/actual.py": {
+          "code": 0,
+          "seconds": 2.219,
+          "unittests": 0,
+          "sha256": "671ad2841603c656d3370b422223829238cc3919ac9f4dbbea6009d64adad284"
+        },
+        "origins/mis/illumination/ceiling/comparison/joint_evidence.py": {
+          "code": 0,
+          "seconds": 0.203,
+          "unittests": 0,
+          "sha256": "fea265f1fc28de42c826a162070b52c64e5a4268698cf8159b434df272422365"
+        }
+      },
+      "regular": {
+        "code": 0,
+        "seconds": 134.0157,
+        "unittests": 63
+      }
+    },
+    "cooperative-satcom": {
+      "unittests": 58,
+      "code": 0,
+      "seconds": 330.2159,
+      "isolated": {
+        "tables/satellite.py": {
+          "code": 0,
+          "seconds": 0.203,
+          "unittests": 0,
+          "sha256": "411c93ab6d82f7ebd17a5956338b2cb7d24aadf5ec517859dcc94a49a9bce318"
+        },
+        "strict/validation/cooperative-figures-20261229/identities.py": {
+          "code": 0,
+          "seconds": 0.203,
+          "unittests": 0,
+          "sha256": "14d9fb65cd257198309afe6bfaea420422ed49b1f9a64a94fd4d1a6905aa286d"
+        },
+        "strict/validation/cooperative-figures-20261229/compare.py": {
+          "code": 0,
+          "seconds": 0.235,
+          "unittests": 0,
+          "sha256": "d3ee38cba528e7307bb934882db9b0a9b6faebfa217ec4a3d1c97724a6f3af58"
+        },
+        "strict/validation/cooperative-figures-20261229/links.py": {
+          "code": 0,
+          "seconds": 0.234,
+          "unittests": 0,
+          "sha256": "04c1972ab0ce597bfea0c70c57f8884b7073f22784ececcc6836fdcef3e2d339"
+        },
+        "strict/validation/cooperative-figures-20261229/test_cooperative.py": {
+          "code": 0,
+          "seconds": 0.328,
+          "unittests": 5,
+          "sha256": "d88c8047acaf547d0ab9e57db6e634dcc145de6a0467593facaca2abb5a20b8a"
+        },
+        "origins/coop/test_design.py": {
+          "code": 0,
+          "seconds": 7.125,
+          "unittests": 10,
+          "sha256": "92134ea7591164f16606598d1a8624e6780149ed7962a2e10fa8fe9ba414b610"
+        },
+        "origins/coop/test_release.py": {
+          "code": 0,
+          "seconds": 6.453,
+          "unittests": 9,
+          "sha256": "3511a62ca3be7c25fc8f1193166ce09cbadaf7b44d4aa7d25a9473105e5595a9"
+        },
+        "origins/coop/updated/test_clean.py": {
+          "code": 0,
+          "seconds": 7.156,
+          "unittests": 6,
+          "sha256": "8eccb1342ec951dc4acbd572d4ff724381eab308b76aa8321b21415222c197dc"
+        },
+        "origins/coop/updated/render.py": {
+          "code": 0,
+          "seconds": 3.36,
+          "unittests": 0,
+          "sha256": "f76b176bd967a399821c2610a0a6c3c03dde0e9a01873b851840a72b1b52a693"
+        },
+        "origins/coop/updated/continuation.py": {
+          "code": 0,
+          "seconds": 6.718,
+          "unittests": 0,
+          "sha256": "558f53a74a0998624e6ade0d8b242def0d5c877a3f65f750b580b0660212de59"
+        },
+        "origins/coop/continuation/plot_continuation.py": {
+          "code": 0,
+          "seconds": 0.266,
+          "unittests": 0,
+          "sha256": "de3b8704b61efae8622776e2be7a0bf5c29063572639be95582d2430d589fba0"
+        },
+        "origins/coop/propagation/test_wave.py": {
+          "code": 0,
+          "seconds": 13.469,
+          "unittests": 13,
+          "sha256": "a6458beb163a0c1eedfe5b8a8aa5b9bf0893afda0178d491a3caaba414c256b7"
+        },
+        "origins/coop/clock9/test_timing9.py": {
+          "code": 0,
+          "seconds": 1.094,
+          "unittests": 2,
+          "sha256": "7cdc19e48646b1f6430a279cdc5148d2b4b758a1d8aec78fab7b1a0dcb914793"
+        },
+        "origins/coop/regeneration/check.py": {
+          "code": 0,
+          "seconds": 0.437,
+          "unittests": 0,
+          "sha256": "50d84fbe02c21405fe7dae92eeeaf65e7e0ab4843d4f99a60cf4f825ef4b70e9"
+        },
+        "origins/coop/guarded/check_prices.py": {
+          "code": 0,
+          "seconds": 1.594,
+          "unittests": 0,
+          "sha256": "012e9d23e93b33a1f7669a5720085397df0542486def599fdef34584fa34a92b"
+        },
+        "origins/coop/mount/mount_report.py": {
+          "code": 0,
+          "seconds": 9.047,
+          "unittests": 0,
+          "sha256": "bf8faf60dbd8f717f2e74fe2afa916e97196e2806a7175c681f0fc728269b9a9"
+        },
+        "origins/coop/mount/power_margin.py": {
+          "code": 0,
+          "seconds": 0.25,
+          "unittests": 0,
+          "sha256": "25c2f093ab54c008686feb05218bfa5584f69366f6824e425f09cd33aa35b588"
+        },
+        "origins/coop/mount/stage_report.py": {
+          "code": 0,
+          "seconds": 1.312,
+          "unittests": 0,
+          "sha256": "28243d3289cff1b0618fcd3fb819246f418aa4f4d6cbe65e8d4b72e4ddd58ab6"
+        },
+        "origins/coop/spherical/test_exact.py": {
+          "code": 0,
+          "seconds": 1.672,
+          "unittests": 0,
+          "sha256": "a21574c513920949610696751d19d06c16e547f2f2a941af87023ac7afd10627"
+        },
+        "origins/coop/spherical/exact_tables.py": {
+          "code": 0,
+          "seconds": 5.656,
+          "unittests": 0,
+          "sha256": "e34a90cede672d4e492e06b0447cf771b45dbd3361ab373ef13d9c0f060a2c0e"
+        },
+        "origins/coop/spherical/pool/audit.py": {
+          "code": 0,
+          "seconds": 6.563,
+          "unittests": 0,
+          "sha256": "0a7cc7e3b448c16210816f21fab2765d8da56287a2931dff5790dd3f28c75637"
+        },
+        "origins/coop/spherical/pool/score.py": {
+          "code": 0,
+          "seconds": 13.062,
+          "unittests": 0,
+          "sha256": "348e4392a5016301c097381d87d524fcca5b56fdd73ad7458475bf792b7f200b"
+        },
+        "origins/coop/spherical/pool/matched_report.py": {
+          "code": 0,
+          "seconds": 8.172,
+          "unittests": 0,
+          "sha256": "bdaee1a3efb2c555e775a669bd4678a1cc86c0e485f63acacc595fca8cd044c6"
+        },
+        "origins/coop/spherical/pool/certificates.py": {
+          "code": 0,
+          "seconds": 2.344,
+          "unittests": 0,
+          "sha256": "abe40d0cd39e4dde33464247d92b67ba57217fc9f11a2c3dc552611a9945c1ff"
+        },
+        "origins/coop/spherical/pool/matched/finish/pair_report.py": {
+          "code": 0,
+          "seconds": 18.594,
+          "unittests": 0,
+          "sha256": "a7a7abccc4132c0dd1a660e4f94e9cc3f02b17786b05a489f3cca7fa225d0244"
+        },
+        "origins/coop/spherical/pool/derivatives.py": {
+          "code": 0,
+          "seconds": 13.062,
+          "unittests": 0,
+          "sha256": "467c4ea0ede084f93c9730bab22eac58ea92b2dd86d57eaa5984733c4005a5d2"
+        },
+        "origins/coop/spherical/pool/finish/global/assess.py": {
+          "code": 0,
+          "seconds": 13.844,
+          "unittests": 0,
+          "sha256": "54451a830d51e8a27e37ecb988fc93a614b9e7098566ee3489849bb0195a4e2f"
+        },
+        "origins/coop/spherical/pool/finish/global/price_chart.py": {
+          "code": 0,
+          "seconds": 0.266,
+          "unittests": 0,
+          "sha256": "bb01b4f0d8ec7ebc58844664888de291fcc561171a64e466af8b9682b408de20"
+        },
+        "origins/coop/spherical/pool/finish/global/interval/certify.py": {
+          "code": 0,
+          "seconds": 26.359,
+          "unittests": 0,
+          "sha256": "776be1654efda0e1f003fdb32342bafcab0d5c0122d8409d862c766913eb1b3c"
+        },
+        "origins/coop/spherical/pool/finish/global/interval/compare_fields.py": {
+          "code": 0,
+          "seconds": 7.234,
+          "unittests": 0,
+          "sha256": "4da4338c3554d2e9e483c4102191d7d2469639e50fd94e33a76b7b7ded450740"
+        },
+        "origins/coop/spherical/pool/finish/global/interval/test_integer.py": {
+          "code": 0,
+          "seconds": 1.5,
+          "unittests": 4,
+          "sha256": "3f37a1c066e37dee07eb23eb672e88a906826c9f6649891f7a055652a4dfd68a"
+        },
+        "origins/coop/spherical/pool/finish/matching-bound/verify_bound.py": {
+          "code": 0,
+          "seconds": 2.922,
+          "unittests": 0,
+          "sha256": "48a91d4be1187d1a87e596b134b577b51da1254e22dbd53df7f08f10d881588f"
+        },
+        "origins/coop/spherical/pool/finish/matching-bound/verify_refined.py": {
+          "code": 0,
+          "seconds": 4.25,
+          "unittests": 0,
+          "sha256": "4f9ae0772d401ae2ed3f5ad5e629a408d68e4215e991ce3f97186b2426a95f89"
+        },
+        "origins/coop/spherical/pool/finish/matching-bound/chart.py": {
+          "code": 0,
+          "seconds": 0.219,
+          "unittests": 0,
+          "sha256": "6a66ec965ab7f8401e21232082d3883e7a5ffa6fa08457da86a7a814bc260690"
+        },
+        "origins/coop/spherical/pool/finish/matching-bound/gain_figure.py": {
+          "code": 0,
+          "seconds": 0.203,
+          "unittests": 0,
+          "sha256": "8ff251fac8b752906068089a712dc31be094107c0f25ce2db13fff4e355ed57d"
+        },
+        "origins/coop/spherical/pool/finish/matching-bound/compare.py": {
+          "code": 0,
+          "seconds": 0.203,
+          "unittests": 0,
+          "sha256": "6b3f1c290a02240fe1cd3d2d9e3478ab5c8ecd66033cc6ad3116192fe13d7b5e"
+        },
+        "origins/coop/spherical/pool/finish/matching-bound/interval/ratios.py": {
+          "code": 0,
+          "seconds": 62.844,
+          "unittests": 0,
+          "sha256": "ae89e52e714081d1bf8925c15a2f7dcc0649643188a06a087890628c9f2af3d2"
+        },
+        "origins/coop/spherical/pool/finish/matching-bound/interval/test_mr.py": {
+          "code": 0,
+          "seconds": 11.734,
+          "unittests": 0,
+          "sha256": "624f9fd308d961d04255c8e7523714dfe8563c2f6529d8a0d0f543f2bd2db077"
+        },
+        "origins/coop/spherical/pool/finish/matching-bound/continuation/test_sign_resume.py": {
+          "code": 0,
+          "seconds": 1.282,
+          "unittests": 6,
+          "sha256": "dae6231f869c2d9e8e7466338e4bafa196c22352fa54c7f9bb30015d4a314f7c"
+        },
+        "origins/coop/spherical/pool/finish/matching-bound/continuation/analyze_stop.py": {
+          "code": 0,
+          "seconds": 20.89,
+          "unittests": 0,
+          "sha256": "ab05fa899907118001be15fa102476ab635aad094714d4c7a17553b793dda496"
+        },
+        "origins/coop/spherical/pool/finish/curves_finish.py": {
+          "code": 0,
+          "seconds": 17.0,
+          "unittests": 0,
+          "sha256": "50671cda67354223cf8e30961a70e0cd49c428a17673f9423e128abcea47e5f1"
+        },
+        "origins/coop/spherical/pool/finish/supply.py": {
+          "code": 0,
+          "seconds": 5.672,
+          "unittests": 0,
+          "sha256": "cd8480480b26a714f4429f13e905e715985f6a0b0888c4f5cafeb3b9c5c52dd0"
+        },
+        "origins/coop/spherical/differences.py": {
+          "code": 0,
+          "seconds": 1.141,
+          "unittests": 0,
+          "sha256": "fc4d8ac2ae74fb449fa48d74fb2a37a3c4d75151ab7b96cdfbca8c9e63f3fcb6"
+        },
+        "origins/coop/elevated/check.py": {
+          "code": 0,
+          "seconds": 0.515,
+          "unittests": 0,
+          "sha256": "164f0778b27ad04f7d708f6f463d7e4d8e02fd97fb2af74bd0ab82da1a5a51d1"
+        },
+        "origins/coop/theory/example.py": {
+          "code": 0,
+          "seconds": 10.875,
+          "unittests": 0,
+          "sha256": "4a506e3643cf8f7f0ce52d802958ff52c54f942c7835b9c26a8322966593caa5"
+        },
+        "origins/coop/polish/test_polish.py": {
+          "code": 0,
+          "seconds": 1.438,
+          "unittests": 3,
+          "sha256": "51f1ad8075603b87215e3fe4b80e148a3a6929c893fc484ff4db818ed95b56b9"
+        },
+        "origins/coop/polish/judge.py": {
+          "code": 0,
+          "seconds": 6.859,
+          "unittests": 0,
+          "sha256": "c6fe673bbf0872233d7bf3b882b2410ae4115f82f27281b11abcb039c1b1c998"
+        },
+        "origins/coop/polish-figures/check.py": {
+          "code": 0,
+          "seconds": 0.328,
+          "unittests": 0,
+          "sha256": "7ea480873edad528b3a83ea9f54cab544338cdedb085ae4888b2a6ece7ab950d"
+        }
+      },
+      "regular": {
+        "code": 0,
+        "seconds": 332.308,
+        "unittests": 63
+      }
+    },
+    "rotatable-isac": {
+      "unittests": 34,
+      "code": 0,
+      "seconds": 415.6948,
+      "isolated": {
+        "strict/validation/rotatable-isac-20261229/fields.py": {
+          "code": 0,
+          "seconds": 0.343,
+          "unittests": 0,
+          "sha256": "a20e1d0bdda8501efae6f41ce84fda4b522f2ee9224a35f26f645a6bf3f3ba9e"
+        },
+        "strict/validation/rotatable-isac-20261229/stops.py": {
+          "code": 0,
+          "seconds": 0.235,
+          "unittests": 0,
+          "sha256": "704e2d291c7fdc918cc1abc199b8fd63dbece615dd8cba99d3bb8f215fed803c"
+        },
+        "strict/validation/rotatable-isac-20261229/test_isac.py": {
+          "code": 0,
+          "seconds": 2.14,
+          "unittests": 7,
+          "sha256": "af4e7868f174d4fb6deeaf50608c2c1096fa96af51f1504b9bd710d0bcfb6cfa"
+        },
+        "strict/validation/rotatable-isac-20261229/curves/test_panels.py": {
+          "code": 0,
+          "seconds": 0.532,
+          "unittests": 5,
+          "sha256": "4c7a89a6d9234a6bb43025d66d63b13208015470e0d4fc91062b5a170ff62276"
+        },
+        "strict/validation/rotatable-isac-20261229/fixed/test_controls.py": {
+          "code": 0,
+          "seconds": 4.187,
+          "unittests": 4,
+          "sha256": "ecadd31c5b0ef367f83db193c2d290f13718271a38274dddc535089ec63d71d0"
+        },
+        "strict/validation/rotatable-isac-20261229/gates/test_gates.py": {
+          "code": 0,
+          "seconds": 1.141,
+          "unittests": 4,
+          "sha256": "f9021977eff1226f414b25f09f0aca36e24296171b51b3b1d3810165c6e32008"
+        },
+        "strict/validation/rotatable-isac-20261229/weights/test_weights.py": {
+          "code": 0,
+          "seconds": 9.265,
+          "unittests": 0,
+          "sha256": "b9c3c02aa06f2fbefc34619d4a30d6669bdc967758ce8ba6b3b2b3dcf2833ebc"
+        },
+        "origins/isac/test_isac_origin.py": {
+          "code": 0,
+          "seconds": 2.672,
+          "unittests": 0,
+          "sha256": "39a084c719202368de93146a2de47372a3ca39c5efa5bd7c84a15982233899c0"
+        },
+        "origins/isac/revised.py": {
+          "code": 0,
+          "seconds": 0.235,
+          "unittests": 0,
+          "sha256": "236aa26ccebc61e3701c1282e4eedb566d223da95c6a790b5481326366b7d66a"
+        },
+        "origins/isac-polish/test_polish_origin.py": {
+          "code": 0,
+          "seconds": 12.109,
+          "unittests": 0,
+          "sha256": "8f97d9f8a4ea70288e8ad8e77c48b67750ad1942f2d2911724e55240fcc21fa7"
+        },
+        "origins/isac/rescanned.py": {
+          "code": 0,
+          "seconds": 0.281,
+          "unittests": 0,
+          "sha256": "609d0e90892b88f75da54c14713d19d49e916b8b3ed82a8ed71f70c9b02bcdeb"
+        },
+        "origins/isac-kkt/test_curvature.py": {
+          "code": 0,
+          "seconds": 1.563,
+          "unittests": 0,
+          "sha256": "3bdfb168316415f117ac86682d3d22055a10c0166cff5218574bdc2505252a27"
+        },
+        "origins/isac-kkt/joint_status.py": {
+          "code": 0,
+          "seconds": 9.11,
+          "unittests": 0,
+          "sha256": "7c91d2408bb58210fdd1a95a6dd76b85d55ff4c4c043e842b985d12b344c8229"
+        },
+        "origins/isac-kkt/joint_figures.py": {
+          "code": 0,
+          "seconds": 0.265,
+          "unittests": 0,
+          "sha256": "2d38b448745fb7627e197dccdcdf1a4c2a0c48fafd389654c58559b5960776ce"
+        },
+        "origins/isac-kkt/service/service_report.py": {
+          "code": 0,
+          "seconds": 3.641,
+          "unittests": 0,
+          "sha256": "8d3a91b1a12942a373250da3313c6d65ccb8c6d5616a5c0e80b74733d1e513fe"
+        },
+        "origins/isac-kkt/commands/feedback.py": {
+          "code": 0,
+          "seconds": 10.422,
+          "unittests": 0,
+          "sha256": "05a6b8da988efc19ed4d875e8bf6a45c56de720f1148dffeabba2ceb8741f492"
+        },
+        "origins/isac-kkt/selected/probes.py": {
+          "code": 0,
+          "seconds": 5.312,
+          "unittests": 0,
+          "sha256": "27b9644a787aa5ff44a9d48023513538c22a9f0257fe5f79b5388f95f24a216a"
+        },
+        "origins/isac-kkt/service/nested.py": {
+          "code": 0,
+          "seconds": 4.969,
+          "unittests": 0,
+          "sha256": "a4574b3e33893601c26bda9ac438669303eb422c64ad4f963aed30188a9425b1"
+        },
+        "origins/isac-kkt/service/finish.py": {
+          "code": 0,
+          "seconds": 3.969,
+          "unittests": 0,
+          "sha256": "0fe1e22981e63544da06d6fb9e062d8367006bff80849bad5351f8c76a3cf78d"
+        },
+        "origins/isac-kkt/sector/sector_report.py": {
+          "code": 0,
+          "seconds": 8.453,
+          "unittests": 0,
+          "sha256": "a2c4520be4f645e1db7b0f6c53281b42f7f0f50ebae3cb0d5967cc2fb6a5794e"
+        },
+        "origins/isac-kkt/theory/example.py": {
+          "code": 0,
+          "seconds": 0.344,
+          "unittests": 0,
+          "sha256": "00b086ba34f8561a85dcbd69ca7e0941b181fc5e88550ba3c2a98d65556f02e9"
+        },
+        "origins/isac-kkt/sector/feasible.py": {
+          "code": 0,
+          "seconds": 3.187,
+          "unittests": 0,
+          "sha256": "e1e5caa32da6c0acafc287f53e90f20610908ae8b8ec2a40c0c737fb55fe2194"
+        },
+        "origins/isac-kkt/sector/brackets.py": {
+          "code": 0,
+          "seconds": 0.641,
+          "unittests": 0,
+          "sha256": "7240eac52a524bc911149035375ede2d43f45d11fe5e16b64a7c456a3d3a4036"
+        },
+        "origins/isac-kkt/extension/review.py": {
+          "code": 0,
+          "seconds": 29.812,
+          "unittests": 0,
+          "sha256": "d5ffb65ed325d96863b101d7791037157be0175b717e261b31ec7735bf1d000d"
+        },
+        "origins/isac-kkt/receiving/review_reception.py": {
+          "code": 0,
+          "seconds": 27.11,
+          "unittests": 0,
+          "sha256": "d4ea74ca0ec0685f97df01c98f743934d4a6f51ad00a212a59fd6bb86a671b3c"
+        },
+        "origins/isac-kkt/receiving/report_receive.py": {
+          "code": 0,
+          "seconds": 6.968,
+          "unittests": 0,
+          "sha256": "b21c0136170d4a64c5b18c3fc067cbd3f2a95dcee2fade00c260f720853643ad"
+        },
+        "origins/isac-kkt/receiving/rounds/summary_rounds.py": {
+          "code": 0,
+          "seconds": 6.532,
+          "unittests": 0,
+          "sha256": "ea938b30f6b03e8fa535f236570288620fecf1b2b9a923f79d7a4a1e08ee4927"
+        },
+        "origins/isac-kkt/receiving/corners/inspect_angles.py": {
+          "code": 0,
+          "seconds": 2.328,
+          "unittests": 0,
+          "sha256": "b9e292014f52c8bfc9464da30fc67abe078be7c952ee068fffadd24ac3848cef"
+        },
+        "origins/isac-kkt/receiving/corners/recheck.py": {
+          "code": 0,
+          "seconds": 5.172,
+          "unittests": 0,
+          "sha256": "88acc55b3e03fb8a45079289a842736eb64fc36c9103da27b4b12e738f4d5a33"
+        },
+        "origins/isac-kkt/receiving/corners/box_report.py": {
+          "code": 0,
+          "seconds": 2.047,
+          "unittests": 0,
+          "sha256": "ee4a57afba24c00478e84dca105c21160265e317c97771c45200042d6bfd6dcb"
+        },
+        "origins/isac-kkt/receiving/final/settle.py": {
+          "code": 0,
+          "seconds": 6.562,
+          "unittests": 0,
+          "sha256": "85bed4b301a236f5ac8b42e454e9a800d7db53d96721094baf79007ae378f8a1"
+        },
+        "origins/isac-kkt/receiving/active/self_test.py": {
+          "code": 0,
+          "seconds": 27.547,
+          "unittests": 0,
+          "sha256": "94883671e0ace2799724cba4eef366ca08da32b02573351375fac2349eddb80b"
+        },
+        "origins/isac-kkt/receiving/corners/independent/verify_all.py": {
+          "code": 0,
+          "seconds": 16.359,
+          "unittests": 0,
+          "sha256": "2eb41334dcdf4ff1f43b72425398636324d36e7d25bb26e81e8cea55696499b1"
+        },
+        "origins/isac-kkt/receiving/coupled/verify.py": {
+          "code": 0,
+          "seconds": 31.703,
+          "unittests": 0,
+          "sha256": "ccf9774489a86625ee5d61894aa0afdacef0fa3eb7b62bd534734c0a9e0ce7a6"
+        },
+        "origins/isac-kkt/regeneration/combined/verify.py": {
+          "code": 0,
+          "seconds": 3.11,
+          "unittests": 0,
+          "sha256": "575b2349ba872187589be77059c1c8497a8443ad62a3724a75d7b361c083d087"
+        },
+        "origins/isac-kkt/bridge/test_bridge.py": {
+          "code": 0,
+          "seconds": 1.39,
+          "unittests": 8,
+          "sha256": "a9a0bea3c21a3e781d541b88eab68b0b71e51369bb51b06553312b6544681e95"
+        },
+        "origins/isac-kkt/bridge/bridge_results.py": {
+          "code": 0,
+          "seconds": 17.047,
+          "unittests": 0,
+          "sha256": "ee4e1dc858a8e6bc8d2cab155932f3f522ccba59f34274180e5db797e18edca1"
+        },
+        "origins/isac-kkt/bridge/bridge_sensitivity.py": {
+          "code": 0,
+          "seconds": 27.797,
+          "unittests": 0,
+          "sha256": "98e53737a43caa01dadf09dce1ecaa3f2d41a42fdd1597699bf386937b5b536c"
+        },
+        "origins/isac-kkt/bridge/continuation/test_follow.py": {
+          "code": 0,
+          "seconds": 1.922,
+          "unittests": 6,
+          "sha256": "e3070ef475153498f8ecccf974829f6426944a370dc2a7c333e457ddd5011c29"
+        },
+        "origins/isac-kkt/bridge/continuation/replay_follow.py": {
+          "code": 0,
+          "seconds": 76.922,
+          "unittests": 0,
+          "sha256": "7994a70f08d9dd96ab6c7d2a5ac828aa7c37f0fca570e5a55c308e1bbc11f0d4"
+        },
+        "origins/isac-kkt/bridge/continuation/guard_sensitivity.py": {
+          "code": 0,
+          "seconds": 36.187,
+          "unittests": 0,
+          "sha256": "97b7524d958057e216ef080748bfe93d424ad39b982da1464eb43262a1230d6f"
+        },
+        "origins/isac-kkt/bridge/continuation/gains.py": {
+          "code": 0,
+          "seconds": 0.219,
+          "unittests": 0,
+          "sha256": "8eda8e7892e12f1ce57b08fc238e734be93064ee140a7b2eb42a0b866229c57e"
+        }
+      },
+      "regular": {
+        "code": 0,
+        "seconds": 422.8981,
+        "unittests": 39
+      }
+    },
+    "two-timescale-ma": {
+      "unittests": 103,
+      "code": 0,
+      "seconds": 146.0171,
+      "isolated": {
+        "strict/validation/two-timescale-ma-20261229/test_ma.py": {
+          "code": 0,
+          "seconds": 4.078,
+          "unittests": 10,
+          "sha256": "3032ece42e29f692b66c673b33936617c9bb4bdebdccfd828495a2bfaf0030cc"
+        },
+        "strict/validation/two-timescale-ma-20261229/charts.py": {
+          "code": 0,
+          "seconds": 0.266,
+          "unittests": 0,
+          "sha256": "d9dcd4a5b779dd5aaf0fc0de004b6d990ca3e7e34f6f8b4add22aa63a7a13db9"
+        },
+        "strict/validation/two-timescale-ma-20261229/test_regimes.py": {
+          "code": 0,
+          "seconds": 3.344,
+          "unittests": 7,
+          "sha256": "5c72c871b834eab94ae07721ed1aec6282449fc7d5f941614c97e12ebdd0788a"
+        },
+        "strict/validation/two-timescale-ma-20261229/regime_charts.py": {
+          "code": 0,
+          "seconds": 0.218,
+          "unittests": 0,
+          "sha256": "71130736e6fc916897ecd3f092873ac34b351e13e171eab33f91348e414f1376"
+        },
+        "strict/validation/two-timescale-ma-20261229/test_area.py": {
+          "code": 0,
+          "seconds": 8.141,
+          "unittests": 10,
+          "sha256": "70c19d7324b8def466f4777b1dab6ee02a572a578606e33ff4f4e931d4702c35"
+        },
+        "strict/validation/two-timescale-ma-20261229/area_charts.py": {
+          "code": 0,
+          "seconds": 0.234,
+          "unittests": 0,
+          "sha256": "723e2e6e92c7dfdfc0662e42eb175064c6d82f2d52afe0ecef271a5f30c21c8c"
+        },
+        "strict/validation/two-timescale-ma-20261229/models/test_reference.py": {
+          "code": 0,
+          "seconds": 0.219,
+          "unittests": 1,
+          "sha256": "03ee866ed1a7f88a15b4e9ba5f4ba28ff7a8705641a6da4d5a30588b7817d857"
+        },
+        "strict/validation/two-timescale-ma-20261229/models/gap_example.py": {
+          "code": 0,
+          "seconds": 0.266,
+          "unittests": 0,
+          "sha256": "1abc3be8d7868c80ae7f53a1afc5d5a38ad59f3b6345b645e19fa19336d13a4f"
+        },
+        "strict/validation/two-timescale-ma-20261229/models/test_models.py": {
+          "code": 0,
+          "seconds": 3.625,
+          "unittests": 5,
+          "sha256": "0d46d7aa04678d5f647fc016c2001971d91625c1cda51004ea7a8049804e9e1d"
+        },
+        "strict/validation/two-timescale-ma-20261229/models/differences.py": {
+          "code": 0,
+          "seconds": 0.718,
+          "unittests": 0,
+          "sha256": "4493446d43eae6812d8cad81345a51f6e321c69439bd670f34a9dd4ed656ead9"
+        },
+        "strict/validation/two-timescale-ma-20261229/models/test_users.py": {
+          "code": 0,
+          "seconds": 5.657,
+          "unittests": 9,
+          "sha256": "8677d2fce83952de97e4e7bcd59f5106019bc33b8400d7df1104f53c8e874c5f"
+        },
+        "strict/validation/two-timescale-ma-20261229/models/test_stress.py": {
+          "code": 0,
+          "seconds": 1.531,
+          "unittests": 6,
+          "sha256": "5c1332e2dff41282e04ef5eb8da54671bdbb66ea354ca25df6d9cb2a1310cc62"
+        },
+        "strict/validation/two-timescale-ma-20261229/lattice/test_lattice.py": {
+          "code": 0,
+          "seconds": 3.172,
+          "unittests": 6,
+          "sha256": "8c7392fbed473cbe4cfa9044a47b9cd8d2d20549551d9a133c025279241550f5"
+        },
+        "strict/validation/two-timescale-ma-20261229/lattice/chart.py": {
+          "code": 0,
+          "seconds": 0.265,
+          "unittests": 0,
+          "sha256": "3c66f3e049044b3193185fb89645a751f6cf9b43fff5ef64de2173996ab896b9"
+        },
+        "strict/validation/two-timescale-ma-20261229/six-antenna/test_six.py": {
+          "code": 0,
+          "seconds": 1.438,
+          "unittests": 4,
+          "sha256": "3dbf60745a2434830bbbd9e8eadc099216dcfcf22241c87ae6f9f18c37f4c6a6"
+        },
+        "strict/validation/two-timescale-ma-20261229/sets/test_sets.py": {
+          "code": 0,
+          "seconds": 12.172,
+          "unittests": 6,
+          "sha256": "a43f4fe2137a8676b8b12194d8e17cff4a73429e74269896f178ddb509da600e"
+        },
+        "origins/ma/test_ma_origin.py": {
+          "code": 0,
+          "seconds": 5.781,
+          "unittests": 14,
+          "sha256": "2c014ac5b75596f07c4fccae94a2a253b293d699ba00efd223c05a245a0ac1a9"
+        },
+        "origins/ma/user_policy.py": {
+          "code": 0,
+          "seconds": 1.391,
+          "unittests": 0,
+          "sha256": "31369be883d012baa39ceef9a533a629b38c9b4b999ce1271a949c2e7e8ef6ff"
+        },
+        "origins/ma/loading_controls.py": {
+          "code": 0,
+          "seconds": 1.843,
+          "unittests": 0,
+          "sha256": "fee82de914c56d242a7e4508d28e944ca75bb8f8f5d120fb9f9a9a917e400f0c"
+        },
+        "origins/ma/regeneration/test_regeneration.py": {
+          "code": 0,
+          "seconds": 1.454,
+          "unittests": 5,
+          "sha256": "51dfc72e563239405c19b107ca9de066b47e8a48e9af18b4744bb5c95760b008"
+        },
+        "origins/ma/theory/verify_example.py": {
+          "code": 0,
+          "seconds": 1.203,
+          "unittests": 0,
+          "sha256": "36c80ffb1f4a81903c48077828feb45d76b706f731c417498939847f8879f724"
+        },
+        "origins/ma/fullgrid/test_fullgrid.py": {
+          "code": 0,
+          "seconds": 3.453,
+          "unittests": 8,
+          "sha256": "0d7d73cbe5d0c882a839a853c2a054108a0c468e77b2bd8ddf1420a881c11eec"
+        },
+        "origins/ma/fullgrid/fullgrid_plot.py": {
+          "code": 0,
+          "seconds": 0.203,
+          "unittests": 0,
+          "sha256": "3b7a2be1b7b5ac9ffe3f5a9bc8bc5957a74c5fdd03b1977a36133b2eec6cd1d9"
+        },
+        "origins/ma/restart/test_restart.py": {
+          "code": 0,
+          "seconds": 4.422,
+          "unittests": 9,
+          "sha256": "e3a212bb7cb1b84aa6086507877606658781be287d0f4b965545b8f43152f758"
+        },
+        "origins/ma/restart/restart_report.py": {
+          "code": 0,
+          "seconds": 1.344,
+          "unittests": 0,
+          "sha256": "e0f1d284d372a675ac46971399528bb1ac8f9e47f4d1e7a7ca038aad138926e4"
+        },
+        "origins/ma/restart/restart_plot.py": {
+          "code": 0,
+          "seconds": 0.218,
+          "unittests": 0,
+          "sha256": "bf73d9386e9bd697f8ef4b069a2311158c142538c4ece24f58e505b7f20ca936"
+        },
+        "origins/ma/controls/matched_fast.py": {
+          "code": 0,
+          "seconds": 3.063,
+          "unittests": 0,
+          "sha256": "4eac4f06bbc7bf0ce03c705a39f10539ba46d36fa1dedd1cd38d1e6d87374495"
+        },
+        "origins/ma/robust/uncertainty.py": {
+          "code": 0,
+          "seconds": 2.672,
+          "unittests": 0,
+          "sha256": "30a4d824661d9b24c9b6dc30b2771399018ffcccdabbff6d095e5f92a8f75e26"
+        },
+        "origins/ma/robust/crossover/blocks.py": {
+          "code": 0,
+          "seconds": 1.093,
+          "unittests": 0,
+          "sha256": "a70564950326601ae84aa964ef5213d2e04a67b27bb57f4e121a7ee628e8db38"
+        },
+        "origins/ma/inverse/validate.py": {
+          "code": 0,
+          "seconds": 0.75,
+          "unittests": 0,
+          "sha256": "fba2f7fa98b66c127c82d81bdd4c6017b01e4c2943ba88173681c9eb7eb12d66"
+        },
+        "origins/ma/inverse/validate_rates.py": {
+          "code": 0,
+          "seconds": 8.157,
+          "unittests": 0,
+          "sha256": "5ca7337e99a35ddd19098ed56d347a958e9f2aa8e5cf0d0232cad762292553ac"
+        },
+        "origins/ma/inverse/validate_gradient.py": {
+          "code": 0,
+          "seconds": 3.64,
+          "unittests": 0,
+          "sha256": "49a7952b941ce307f474e097f9e30111976bf9ff2c137b2aeda5f81c008c7029"
+        },
+        "origins/ma/inverse/validate_contour.py": {
+          "code": 0,
+          "seconds": 2.985,
+          "unittests": 0,
+          "sha256": "eeae4267583738179a406a766eef21db73395d1cd9094ccd7b9f110ce00c9fc5"
+        },
+        "origins/ma/inverse/limits.py": {
+          "code": 0,
+          "seconds": 3.531,
+          "unittests": 0,
+          "sha256": "e9980e877633b1f395af78ecf01e25f6a983ec32f9b04dcc7672a8f445829415"
+        },
+        "origins/ma/inverse/strong.py": {
+          "code": 0,
+          "seconds": 6.937,
+          "unittests": 0,
+          "sha256": "8200962b7a69d1d6682f41a5f26f18dbdec01d35b63e623d285ac428968e8903"
+        },
+        "origins/ma/inverse/comparison.py": {
+          "code": 0,
+          "seconds": 1.438,
+          "unittests": 0,
+          "sha256": "cb8d6369b50c7b1602c89b8a928930f2ca786d8a608230c2723893c15804a153"
+        },
+        "origins/ma/inverse/gains.py": {
+          "code": 0,
+          "seconds": 0.219,
+          "unittests": 0,
+          "sha256": "fca6487ea925af6826477c4e2729dec1e3c5566b43b97e722aadf68c3d847ba5"
+        },
+        "origins/ma/inverse/validate_orthogonal.py": {
+          "code": 0,
+          "seconds": 28.203,
+          "unittests": 0,
+          "sha256": "9a25ada03e0043dfd1b35894a31a40a1faf18798b2f2c9adfe9de118b1e27599"
+        },
+        "origins/ma/inverse/multi_report.py": {
+          "code": 0,
+          "seconds": 2.89,
+          "unittests": 0,
+          "sha256": "9915787b127c1d3d0d918adf2f42afd824794937536148b4028a96dae063f540"
+        },
+        "origins/ma/inverse/multi_charts.py": {
+          "code": 0,
+          "seconds": 0.204,
+          "unittests": 0,
+          "sha256": "a151d48ebdb244cafeec68be09ec270e30a70e7e6c63111e52d36076554563a7"
+        },
+        "origins/ma/inverse/check_edges.py": {
+          "code": 0,
+          "seconds": 1.14,
+          "unittests": 0,
+          "sha256": "5619bf422d421b4953e0a210768c507d15e48bbcd90ae20f37f011216e882a20"
+        },
+        "origins/ma/inverse/aperture/checks.py": {
+          "code": 0,
+          "seconds": 3.469,
+          "unittests": 0,
+          "sha256": "14a3b686c478d0c18611cbfb12f2a120af55da94a5f0a44d4d6798553dfaf6d8"
+        },
+        "origins/ma/inverse/aperture/compare_designs.py": {
+          "code": 0,
+          "seconds": 1.828,
+          "unittests": 0,
+          "sha256": "2de40bdd302d4793c2c32150f42c46487acc0178578676b60cfada08cb16b7d4"
+        },
+        "origins/ma/inverse/aperture/aperture_charts.py": {
+          "code": 0,
+          "seconds": 0.203,
+          "unittests": 0,
+          "sha256": "b433227565f1771c5c6cea825d6d924279eba9aaa997e0f41fbfdac12a1f8837"
+        },
+        "origins/ma/inverse/aperture/exchange_limit.py": {
+          "code": 0,
+          "seconds": 1.703,
+          "unittests": 0,
+          "sha256": "3e722a1ea4cec83a1c69d25eced63acf680700bcccca8a5910ba335f8d6ec4cf"
+        },
+        "strict/validation/two-timescale-ma-20261229/finite/test_order.py": {
+          "code": 0,
+          "seconds": 0.875,
+          "unittests": 3,
+          "sha256": "53eeec29937c6bfc13bdf6e7e48acb2319ec50cf7f6b401ae4b9b1492975332e"
+        },
+        "strict/validation/two-timescale-ma-20261229/sets/symmetries.py": {
+          "code": 0,
+          "seconds": 0.438,
+          "unittests": 0,
+          "sha256": "f876500476875a2aed8525f8f0829f61da3305c99c1b283e157e50831bc09549"
+        }
+      },
+      "regular": {
+        "code": 0,
+        "seconds": 148.9389,
+        "unittests": 108
+      }
+    },
+    "mis-communications": {
+      "unittests": 48,
+      "code": 0,
+      "seconds": 48.1528,
+      "isolated": {
+        "strict/validation/mis-communications-20261229/test_communications.py": {
+          "code": 0,
+          "seconds": 0.828,
+          "unittests": 10,
+          "sha256": "367c50c28e9deaa873d79b713e0ebbbeb2a47ffc1e1f495183925e5395140327"
+        },
+        "strict/validation/mis-communications-20261229/charts.py": {
+          "code": 0,
+          "seconds": 0.219,
+          "unittests": 0,
+          "sha256": "198966b82294e3505dc7d1cc7d9332f1613d61ba4b1d492f50748be5c1430397"
+        },
+        "strict/validation/mis-communications-20261229/preprint/test_panels.py": {
+          "code": 0,
+          "seconds": 0.859,
+          "unittests": 6,
+          "sha256": "76108abd5b90358024d7d762f25bb74332ec0f7cb7ce3ce5852e8611a47189fd"
+        },
+        "origins/mis/test_aperture.py": {
+          "code": 0,
+          "seconds": 1.109,
+          "unittests": 14,
+          "sha256": "3e8de9bd9f83b478115ae7c6c388da16ade3bbb01bbe9aecc2547ad164068944"
+        },
+        "origins/mis/curved.py": {
+          "code": 0,
+          "seconds": 1.0,
+          "unittests": 0,
+          "sha256": "969f7f98998a6bf7c8d484c4316d36271656276414876b6fa5cb1437192de753"
+        },
+        "origins/mis/independent/test_independent.py": {
+          "code": 0,
+          "seconds": 1.219,
+          "unittests": 5,
+          "sha256": "bc9db391b60983c014e37ea6aba402c00229c21c110005b3925099ed860d2891"
+        },
+        "origins/mis/probability_results.py": {
+          "code": 0,
+          "seconds": 1.547,
+          "unittests": 0,
+          "sha256": "7f1830f85caaba8dbf929a9e354c79aa887a954e15926ca5f2af92e4d21f03dd"
+        },
+        "origins/mis/two_rays.py": {
+          "code": 0,
+          "seconds": 7.453,
+          "unittests": 0,
+          "sha256": "c0605cf8a5b05034b09f314c44a73f07984fda857dbef74356a2d162d55766cc"
+        },
+        "origins/mis/certify_static.py": {
+          "code": 0,
+          "seconds": 1.156,
+          "unittests": 0,
+          "sha256": "b515f551e11cb49d0b7922c45ed2837451af24ce6da4d148338a4b543ac6bf91"
+        },
+        "origins/mis/comm_report.py": {
+          "code": 0,
+          "seconds": 1.797,
+          "unittests": 0,
+          "sha256": "60ed6bdc3c1ccbfb508e6b346b8067f38f122429b34c36066d3888dd0979b227"
+        },
+        "origins/mis/soft_min.py": {
+          "code": 0,
+          "seconds": 2.063,
+          "unittests": 0,
+          "sha256": "7d04f87a614b4d39a1f29e8fd513f15a916c21f5c24402a4a4afb2422c0e9d54"
+        },
+        "origins/mis/both_links.py": {
+          "code": 0,
+          "seconds": 2.047,
+          "unittests": 0,
+          "sha256": "8461ee7fcbaa4ed355ec4b72c77536f90af39f33979d3b3e155b042b6333b7c6"
+        },
+        "origins/mis/main_communication.py": {
+          "code": 0,
+          "seconds": 2.015,
+          "unittests": 0,
+          "sha256": "1de2c888c4403207f061e3f7ac2398b39b7a31ba03a82ebc6c68e4f71e9b3c98"
+        },
+        "origins/mis/main_link_figures.py": {
+          "code": 0,
+          "seconds": 2.125,
+          "unittests": 0,
+          "sha256": "3ffbb4bb16296830434e0f6ec1aaf977a3f6873ec770511f884960d627552eaa"
+        },
+        "origins/mis/travel/distances.py": {
+          "code": 0,
+          "seconds": 4.141,
+          "unittests": 0,
+          "sha256": "ecdc2df800bd1a2d678a4989294ddf7c6f82ce9fced3eb42d5e1a9436e8ab4ae"
+        },
+        "origins/mis/comm_plots.py": {
+          "code": 0,
+          "seconds": 0.297,
+          "unittests": 0,
+          "sha256": "39a0b966436ab163da99a0143a6175cfb613b4a6029b89c0f5fc6cfe79e6d546"
+        },
+        "origins/mis/bound_figure.py": {
+          "code": 0,
+          "seconds": 0.234,
+          "unittests": 0,
+          "sha256": "24187b6fdd88ea1ee4cce2e0c393b97fbaa0f5515d79a27171888a84588eca8e"
+        },
+        "origins/mis/communication-theory/example.py": {
+          "code": 0,
+          "seconds": 0.828,
+          "unittests": 0,
+          "sha256": "0b420c6f7301d9a637d9fd2c118c1e091a9fc0428b1ed9390843ca30a8169852"
+        },
+        "origins/mis/communication-theory/four_cells.py": {
+          "code": 0,
+          "seconds": 0.203,
+          "unittests": 0,
+          "sha256": "d4e81646d25d307fd921185c74dd7c2e138f384d846968c508b5e5f1310ad89f"
+        },
+        "origins/mis/travel/joint/schedule.py": {
+          "code": 0,
+          "seconds": 1.25,
+          "unittests": 0,
+          "sha256": "630262202c55d335e7b0f166e7eadf466a8db22ad3a0ec269ca70634bf56e288"
+        },
+        "origins/mis/travel/joint/visit_products.py": {
+          "code": 0,
+          "seconds": 9.094,
+          "unittests": 0,
+          "sha256": "d12851e4fd9daa87ccf2c1b7dda7a85a7e93ebdcaa08b7042f40dddaffe0ad09"
+        },
+        "origins/mis/travel/joint/visit_charts.py": {
+          "code": 0,
+          "seconds": 1.141,
+          "unittests": 0,
+          "sha256": "5c7d25a84ec480fe183b64d29c3e8aa8498a342f0ffed7363983c0ae035defb2"
+        },
+        "origins/mis/regenerate/test_identity.py": {
+          "code": 0,
+          "seconds": 1.187,
+          "unittests": 0,
+          "sha256": "3b21d27f8bf67f6aa08daf401103adcdc657648613b2a680954211553d38c1ac"
+        },
+        "origins/mis/travel/joint/interval/test_certificates.py": {
+          "code": 0,
+          "seconds": 0.39,
+          "unittests": 13,
+          "sha256": "f6331bd10711d4b08b0dbaef0856a1ffeecb483c17d8549ce9b7b3f22325ae92"
+        }
+      },
+      "regular": {
+        "code": 0,
+        "seconds": 50.3344,
+        "unittests": 53
+      }
+    },
+    "shared": {
+      "unittests": 38,
+      "code": 0,
+      "seconds": 17.118,
+      "isolated": {
+        "coverage/test_inventory.py": {
+          "code": 0,
+          "seconds": 2.343,
+          "unittests": 5,
+          "sha256": "5188ae91cb0bd1e83029af6c5bdda4f64de280ca337efaa55e55ca9d552eae95"
+        },
+        "coverage/gallery.py": {
+          "code": 0,
+          "seconds": 0.25,
+          "unittests": 0,
+          "sha256": "d06eba57e6d6838c3a1ebafc6be182a94c06b6554606ef34b2954f8e70abab3c"
+        },
+        "coverage/findings.py": {
+          "code": 0,
+          "seconds": 0.235,
+          "unittests": 0,
+          "sha256": "24c4b000434a5da298c38ffa30a29c60ba81aca9d65c7fbb2df286939bdfc002"
+        },
+        "coverage/rebuilds.py": {
+          "code": 0,
+          "seconds": 0.297,
+          "unittests": 0,
+          "sha256": "51b7844ed6e7fa53860f8acd62eb6a658dca0ca48bef41c8f02ed672982c78dc"
+        },
+        "coverage/test_graphics.py": {
+          "code": 0,
+          "seconds": 3.906,
+          "unittests": 27,
+          "sha256": "632fe1fd302cb0c491f165715ba9f5a442950b7210324a78834316dab8b644ab"
+        },
+        "coverage/proof_geometry.py": {
+          "code": 0,
+          "seconds": 4.422,
+          "unittests": 0,
+          "sha256": "e014e7bf4f252c5062959344d4abba035913f4f8a09eb99e0b9d2e4f2f8f6dae"
+        },
+        "test_redraw_inputs.py": {
+          "code": 0,
+          "seconds": 0.391,
+          "unittests": 6,
+          "sha256": "ea6ade8a9a5238b23951c89e23417e2caf2d3d885117cac51a88849a17d00cd8"
+        },
+        "compare_versions.py": {
+          "code": 0,
+          "seconds": 0.672,
+          "unittests": 0,
+          "sha256": "63476a77ed17e1e4e8d69315580b58e80ee0ce3cec3e2b7788e6f09c9e10a9b2"
+        },
+        "value_table.py": {
+          "code": 0,
+          "seconds": 0.687,
+          "unittests": 0,
+          "sha256": "aa8e79a8886a3fbf9c62f17dabb80f847641eb5eca8f040ef374265d5a0dc6f7"
+        }
+      },
+      "regular": {
+        "code": 0,
+        "seconds": 16.2707,
+        "unittests": 38
+      }
+    }
+  },
+  "draw": {
+    "totals": {
+      "figures": 75,
+      "written": 290,
+      "input": 60,
+      "exact": 350
+    },
+    "updates": {
+      "mis-communications": {
+        "figures": 5,
+        "written": 21,
+        "input": 9,
+        "exact": 30
+      },
+      "mis-sensing": {
+        "figures": 15,
+        "written": 72,
+        "input": 11,
+        "exact": 83
+      },
+      "rotatable-isac": {
+        "figures": 16,
+        "written": 66,
+        "input": 13,
+        "exact": 79
+      },
+      "two-timescale-ma": {
+        "figures": 18,
+        "written": 37,
+        "input": 3,
+        "exact": 40
+      },
+      "cooperative-satcom": {
+        "figures": 12,
+        "written": 44,
+        "input": 11,
+        "exact": 55
+      },
+      "hotspot-satcom": {
+        "figures": 9,
+        "written": 50,
+        "input": 13,
+        "exact": 63
+      }
+    },
+    "seconds": 64.6516,
+    "regular": {
+      "count": 6,
+      "images": 82,
+      "tables": 69,
+      "bytes": 9943417
+    },
+    "update_seconds": 163.071,
+    "later_file_changes": []
+  },
+  "geometry": {
+    "charts": 271,
+    "coordinate_checks": 92876,
+    "field_samples": 2693331
+  },
+  "examples": {
+    "solves": {
+      "mis-communications": {
+        "seconds": 1.984,
+        "sources": 9,
+        "data": 0,
+        "equal": true
+      },
+      "mis-sensing": {
+        "seconds": 7.5,
+        "sources": 9,
+        "data": 2,
+        "equal": true
+      },
+      "rotatable-isac": {
+        "seconds": 1.453,
+        "sources": 15,
+        "data": 1,
+        "equal": true
+      },
+      "two-timescale-ma": {
+        "seconds": 11.907,
+        "sources": 15,
+        "data": 3,
+        "equal": true
+      },
+      "cooperative-satcom": {
+        "seconds": 1.422,
+        "sources": 17,
+        "data": 0,
+        "equal": true
+      },
+      "hotspot-satcom": {
+        "seconds": 2.625,
+        "sources": 23,
+        "data": 1,
+        "equal": true
+      }
+    },
+    "sha256": "cb6435f2835750ff54c0af0300611be08bf52955e97f617c79da79b0ce6c820e",
+    "members": 75,
+    "seconds": 30.5635,
+    "standalone_repeat": "cooperative-satcom",
+    "reports": 2,
+    "rejected": 7
+  },
+  "matlab": {
+    "version": "9.13.0.2049777 (R2022b)",
+    "seconds": 552.9959,
+    "checked": 6,
+    "scope": "saved results and selected independent controls",
+    "later_file_changes": [
+      "CORRECTIONS.zh.md",
+      "ISSUES.zh.md",
+      "MANIFEST.json",
+      "MATLAB.md",
+      "NUMBERS.zh.md",
+      "README.md",
+      "RUN.md",
+      "THEORY.zh.md",
+      "VERSIONS.zh.md",
+      "coverage/GALLERY.md",
+      "coverage/GEOMETRY.zh.md",
+      "coverage/README.md",
+      "coverage/RECOMPUTED.zh.md",
+      "coverage/changes.html",
+      "coverage/explore.html",
+      "coverage/findings.csv",
+      "coverage/from_origins.py",
+      "coverage/gallery.py",
+      "coverage/geometry.csv",
+      "coverage/ledger.csv",
+      "coverage/ledger.json",
+      "coverage/ledger.py",
+      "coverage/proof_geometry.py",
+      "coverage/rebuilds.py",
+      "coverage/test_graphics.py",
+      "coverage/test_inventory.py",
+      "matlab-record.json",
+      "origins/coop/README.md",
+      "origins/coop/propagation/README.md",
+      "origins/hotspot/INSTANT.md",
+      "origins/hotspot/RELIABILITY.md",
+      "origins/hotspot/caption-history/README.md",
+      "origins/hotspot/caption-history/corrected_figures.py",
+      "origins/hotspot/caption-history/fig10.svg",
+      "origins/hotspot/caption-history/frame_outage.py",
+      "origins/hotspot/caption-history/network.svg",
+      "origins/hotspot/captions.py",
+      "origins/hotspot/corrected_figures.py",
+      "origins/hotspot/figures/fig10.svg",
+      "origins/hotspot/frame_outage.py",
+      "origins/hotspot/identifiers.md",
+      "origins/hotspot/network.svg",
+      "origins/hotspot/replicate/independent/README.md",
+      "origins/hotspot/replicate/independent/check.py",
+      "origins/hotspot/risk-target/README.md",
+      "origins/hotspot/risk-target/check_risk.m",
+      "origins/hotspot/risk-target/frames.csv",
+      "origins/hotspot/risk-target/goal-links.csv",
+      "origins/hotspot/risk-target/goal-slots.csv",
+      "origins/hotspot/risk-target/limit-links.csv",
+      "origins/hotspot/risk-target/limit-slots.csv",
+      "origins/hotspot/risk-target/native.json",
+      "origins/hotspot/risk-target/resolution.csv",
+      "origins/hotspot/risk-target/risk_power.py",
+      "origins/hotspot/risk-target/risk_report.py",
+      "origins/hotspot/risk-target/sensitivity.svg",
+      "origins/hotspot/risk-target/summary.json",
+      "origins/isac-kkt/receiving/final/README.md",
+      "origins/isac/DATA.md",
+      "origins/isac/RESULTS.md",
+      "origins/mis/ECHO.md",
+      "origins/mis/geometry-fields/README.md",
+      "origins/mis/geometry-fields/fields.py",
+      "origins/mis/geometry-fields/settings.csv",
+      "origins/mis/geometry-fields/summary.json",
+      "origins/mis/geometry-fields/targets.csv",
+      "origins/mis/illumination/README.md",
+      "origins/mis/peaks/README.md",
+      "refinements.py",
+      "value_table.py",
+      "values.csv",
+      "verify.py"
+    ],
+    "final_checks": {
+      "mis-communications": {
+        "checked": 1,
+        "seconds": 38.0311,
+        "equal": true,
+        "numbers": 136,
+        "max_absolute": 0
+      },
+      "mis-sensing": {
+        "checked": 1,
+        "seconds": 37.8806,
+        "equal": true,
+        "numbers": 159,
+        "max_absolute": 0
+      },
+      "rotatable-isac": {
+        "checked": 1,
+        "seconds": 118.824,
+        "equal": true,
+        "numbers": 989,
+        "max_absolute": 0
+      },
+      "two-timescale-ma": {
+        "checked": 1,
+        "seconds": 133.9414,
+        "equal": true,
+        "numbers": 531,
+        "max_absolute": 0
+      },
+      "cooperative-satcom": {
+        "checked": 1,
+        "seconds": 196.0622,
+        "equal": true,
+        "numbers": 1459,
+        "max_absolute": 0
+      },
+      "hotspot-satcom": {
+        "checked": 1,
+        "seconds": 137.2992,
+        "equal": true,
+        "numbers": 492,
+        "max_absolute": 0
+      }
+    },
+    "assigned_risk_check": {
+      "sha256": {
+        "origins/hotspot/channel_bank.m": "25d046389bddbceb9d08d1c7cfd41de9ea1534b8b55530108fa205934f9e4d7e",
+        "origins/hotspot/common-fields/field-18.json": "a207b35cb01825c172808de810f074cdda8724a2ae9290ff3c30f6bb651ffd3e",
+        "origins/hotspot/count_cdf.m": "7d19a2e78986d74bb162b7cc4b179e76433d3bb7fa06ab7997db67c8629fbb3f",
+        "origins/hotspot/frame-plan.json": "936398e6280bca795b8dbfed70df417cac09ba677e66bde50925826a2dcf5fa9",
+        "origins/hotspot/frame-risk/design-00.json": "bc6f10ee14d5668f850fdb1034e9a60d5a678d95285e724d57cdb7192e164240",
+        "origins/hotspot/frame-risk/design-01.json": "129a51ee7e3457580b1c8c4851b77caf4a306e40ef06085e3381ade9dca09179",
+        "origins/hotspot/frame-risk/design-02.json": "9dcbe54e1df7c9e2f23bfb7add991c36204889bb2b6c153c83ed68c333219198",
+        "origins/hotspot/frame-risk/design-03.json": "e6a0eaf1856f81e133b9b1c24c6d1fccc7d3211baccb37724d8e3c6debb634d6",
+        "origins/hotspot/frame-risk/design-04.json": "fc3bd38af6f4f46d434e709e371fd6081d0ae322aee552e8685c51ea77e85af5",
+        "origins/hotspot/frame-risk/design-05.json": "534937e30325333919ee5aaeacf6f42c2fade29680aa958af647f004f3fdcf64",
+        "origins/hotspot/frame-risk/design-06.json": "1f1227ea5a9807edc7b14f48b44d8e7c27c3855037988d0f6249276ef1cab503",
+        "origins/hotspot/frame-risk/design-07.json": "25c3f2a83a150cdaadc6417e4e64109da8abbe81c95aa54733787f2a2105cfd4",
+        "origins/hotspot/frame-risk/design-08.json": "f24c405a889ba49b3b3c9282ced6eb14868bb36b560f0ce3d1c3915f9866eebc",
+        "origins/hotspot/frame-risk/design-09.json": "957c2bf8273224492f64c63c132a83674b4fda465beeb9e8442596b3cda85809",
+        "origins/hotspot/frame-risk/design-10.json": "70bf22c746aaf3bd22ab9e46b5bd319431db342f807636e4d4e71f37765783da",
+        "origins/hotspot/frame-risk/design-11.json": "39f3135253c8342b287ccf923bdfc15cd4bdba52047f9b094db3c42b59b3cb1e",
+        "origins/hotspot/frame-risk/design-12.json": "08219ef7034b1939a888f7090fc0e089a7e2af5d2d516824697992c1d3050f29",
+        "origins/hotspot/frame-risk/design-13.json": "8dbda52f28ac5425a0bcbbefc6b65caca3b897a1c2001f84ed0f1215e7c3a234",
+        "origins/hotspot/frame-risk/design-14.json": "e2235d5ad7351d77bb528ffb0adb5cfad3e007a91e78b0acb04ca39cbb1c043a",
+        "origins/hotspot/frame-risk/design-15.json": "4e0ee058f9d3cc56e57e8d00efd23a2a270d421e9bca6136d02839eeb725eca9",
+        "origins/hotspot/frame-risk/design-16.json": "188b2104997d99e327c43d82fe41ccd8bea0098d2d6d49755afd360b29c64d95",
+        "origins/hotspot/frame-risk/design-17.json": "8a94f22f50fcbcba3ad9e2450d15ed0a1d39975bb7d1a7bb34b35bc16eced93a",
+        "origins/hotspot/frames/slot-00.json": "663b1aae6d48301272628a282386f13bbd89e1a9c4acd5ca11a890f79e8bcfb1",
+        "origins/hotspot/frames/slot-01.json": "fdc96dea824c8a2600c40b10c151cf278a20467ba874e4cf25d5585e2fb1ef5b",
+        "origins/hotspot/frames/slot-02.json": "eb959667d82dc6afa606e3222002af0c382a053c410875c5999fea3ccaf7da0e",
+        "origins/hotspot/frames/slot-03.json": "1669f249005dc77800c7966359944ae9570b2ee11161d8b8f7f346f8267d3ea7",
+        "origins/hotspot/frames/slot-04.json": "bdfc4ce484738256b6de2c84a9f132a853a9f381ce18534dc3b64c4966d7fd59",
+        "origins/hotspot/frames/slot-05.json": "af914ae9bb7e0d43e487d916041745f48dcc24bffc3f9eac2b05d7fa62318540",
+        "origins/hotspot/frames/slot-06.json": "5b4879d7de60c4ef58275e716dc80ad7e2f70b6e40c0ffc63b388f8e4f143a71",
+        "origins/hotspot/frames/slot-07.json": "8a0275a3dc0bf71a5e5be30a1b194d679abae7e258c8ff90022ebeebf4e8d1e2",
+        "origins/hotspot/frames/slot-08.json": "487c8b11d3a172cc25b03fbae89152e0896d69cbec6f82c8bec2f03d560eb26c",
+        "origins/hotspot/frames/slot-09.json": "16c5a47a25958c1a0b7a8a3e8b10bfe206a85fa1e1eb100917586e6ea3a5b95f",
+        "origins/hotspot/frames/slot-10.json": "5009e134c5b5a8794581316b8e95cb054d200bbdc0a05d024d99bce26d3f8b28",
+        "origins/hotspot/frames/slot-11.json": "412fdf715b089f50266600e7b74f20d598767d72ce0c5dabdeeb5948be632b24",
+        "origins/hotspot/frames/slot-12.json": "dddb0ebd678acaae304f3d1cd52140d4ace071251b551dab24f80e59bcb46458",
+        "origins/hotspot/frames/slot-13.json": "6f9671875c68aa2688432a59dcc6ad91b31f8fd43d1d6146ff7c31cc474d5a4a",
+        "origins/hotspot/frames/slot-14.json": "868b6ac9ff45e896643153112cc24197451dc0dadb5d0d35c56be2451e3e1080",
+        "origins/hotspot/frames/slot-15.json": "9b464edf8092d01aae2f2147b3d157687f92400859bae2f6b7bff3f924883b0d",
+        "origins/hotspot/frames/slot-16.json": "548b1cedcc19cbeab265977bf326cddf1ea3577f6aed09e267c287f72062d1ca",
+        "origins/hotspot/frames/slot-17.json": "5965c0af6eab3cb7436b985c44e216c586ffd2dd2cb307cc088faddba2c93175",
+        "origins/hotspot/frames/slot-18.json": "92f7d1a13278aad886397fe439e01856b8f4f16ec02a07f2c75959af7dec2eb7",
+        "origins/hotspot/frames/slot-19.json": "88f850dfdb4fbde6480dd502edc5e229b3e12f221330ccc96023668d325fb33f",
+        "origins/hotspot/frames/slot-20.json": "b32cd52f20b6115203a22f96b818cfa2910ba0729cffc4c832cc21222a217fa9",
+        "origins/hotspot/frames/slot-21.json": "09f063d8589d5489650f81474b25e91a16ff19c62c1c9cbd8c52336f1a9e80be",
+        "origins/hotspot/frames/slot-22.json": "c4de1a6959d15e890b1c1d2c0063e8579a7f7d98d7b99b4906f14705a8bf712c",
+        "origins/hotspot/frames/slot-23.json": "212cc70a60aad0a916102e21cd49ff0ab57e9b562218f35a375a9cb131ab7a55",
+        "origins/hotspot/frames/slot-24.json": "39043084dc2f1bc413324320d627b5fe3c5d93fb731bbbbc8cc7fc8a20535893",
+        "origins/hotspot/frames/slot-25.json": "0352c535a641c5bbe3e08e85f825043093fa33d1c8f3c7a012db1668344a7e63",
+        "origins/hotspot/frames/slot-26.json": "9ce31a20c66f3b801acd61a8203b98565a6000174df5ae48da5987bd1fd76649",
+        "origins/hotspot/frames/slot-27.json": "3c1b9dd2dad3d807c1d5e6b1f8fa19e6c73285c665b25831cc640c76c7af7f9e",
+        "origins/hotspot/frames/slot-28.json": "b34d0fde65083e23b5b3035b6705ce3c6c6a4f4c55be3c5da088c017b604dd9d",
+        "origins/hotspot/frames/slot-29.json": "9ebb690e5e30111c59eae569a33654ea92eb4860c9d710dac534f4610d815017",
+        "origins/hotspot/frames/slot-30.json": "22b28627bef4a06c3190e5c137da5992ec8fd76c5266a3a25a425825d5d4ef24",
+        "origins/hotspot/frames/slot-31.json": "e8abe14cb5573df7ae3eeb0b8e194424be813358d218383260ce4e5816bd0dd6",
+        "origins/hotspot/frames/slot-32.json": "c27331fa50e7e6d4629983308e4633af1112ac01b52018a9816e0d2a4a39c965",
+        "origins/hotspot/frames/slot-33.json": "377b80565a579f2d93699d36d4cbe6ac172a45365e7c0c4436e5c1983b587aac",
+        "origins/hotspot/frames/slot-34.json": "18e56367951dfd1637b6fb1efb4c1ad2b3a1b883e878273de793c89a4ffef1a9",
+        "origins/hotspot/frames/slot-35.json": "dfc78257674ae96f0e8e8a110e8faf8451209e433c8e2c590693867958ade94b",
+        "origins/hotspot/frames/slot-36.json": "dbbb5030e4ea1900600a8d2dd43027a341516522d0e0d47bd25c8a2a97111f10",
+        "origins/hotspot/frames/slot-37.json": "0af9b88807615b1e539bb770df4c0941f36a4eab87735b7b74fa8114e7148049",
+        "origins/hotspot/frames/slot-38.json": "0526e164610a79563ed107a0b2726b7f91e7a5a1b96c9be93e579f93929edbc5",
+        "origins/hotspot/instant-inputs.json": "72a3b902b82fd820b81b20c6a1325e5327c0779e2a7973cf32bc9ad2bdf6c893",
+        "origins/hotspot/reliability/design-00.json": "0eeb01d3c5f9f57674740d32b3f2ddb7f19b15ade5e6394a4bb889fd8804ad26",
+        "origins/hotspot/reliability/design-01.json": "6d82611c0f688de64e2c65bd4a11514e951589172aecb86778ef0a0ad31e4228",
+        "origins/hotspot/reliability/design-02.json": "51cdfdda0480037291ced0617f06c13d860338ac0194fdfd152997588488b8b0",
+        "origins/hotspot/reliability/design-03.json": "d75ce8b4773eafea0b071c140243d0ebfd9e8f5daaf619b3a8c8282be6306f6d",
+        "origins/hotspot/reliability/design-04.json": "6509425657a938e46471625dd150a2c7855a972edd078b89af00a2d61df31a5d",
+        "origins/hotspot/reliability/design-05.json": "6a28d9b8eb8d0fd1092088347d01bfa742874af8135babd701664e1cc70dc038",
+        "origins/hotspot/reliability/design-06.json": "da16d1739a1c2ce8864f925a65e88a20ed896e24b98c948b9da3319dfd12fe0d",
+        "origins/hotspot/reliability/design-07.json": "6065d5477613e705484c6bdb3599c1f074f93233370def761897b98dc5381e85",
+        "origins/hotspot/reliability/design-08.json": "9544a28f36bfe8f7068bd692e1daaecd047856ef284d87aeb1eddeaf7e138b19",
+        "origins/hotspot/reliability/design-09.json": "832a846b50b83f7bfcac4b75e2308fc3ed30b49d5fe76b35d3654f25a6293372",
+        "origins/hotspot/reliability/design-10.json": "636fd299e925dc3ae4f845b9d11f3357848bd15a43957ad6b9c1ab8b63d80704",
+        "origins/hotspot/reliability/design-11.json": "d6868d6e8fc1ef1b51ceaebb5d3456e919823fcc8775a0c5219522dd65fd7889",
+        "origins/hotspot/reliability/design-12.json": "a41047795499e7160c0f6cc8cdb29e7454200a1b9f2f88ff9f9e619fdff39701",
+        "origins/hotspot/reliability/design-13.json": "23d001a6bf05a196b03f5d6fe1ffabf0be473b797dfa78d463ca19ca1385cf71",
+        "origins/hotspot/reliability/design-14.json": "175c27d6e804d75a966ef4b7a70665adc541b1ee7c7eeb4756d4e4eb82930273",
+        "origins/hotspot/reliability/design-15.json": "01b70500115a47e17378ba23b5cec1d1dc996b350386f05e991a57baf6d20394",
+        "origins/hotspot/reliability/design-16.json": "9b9b28b22c829fb3310c41fdf71fad2ff50f1191ff8895356233ca0c6c7daa4e",
+        "origins/hotspot/reliability/design-17.json": "d2930be3bdcfc4c209733965685c483201ffc0ad1d46ea4d7143fba786243175",
+        "origins/hotspot/risk-target/check_risk.m": "8ba2122e0758fa0ad07e167a2cd5f6f1e6e3646abfd4a7987528a6e9e43a8aac",
+        "origins/hotspot/risk-target/frames.csv": "23c22b1c26197a9c54ec786fe0e46e4acc661856b3d3a2a60e90fd090dd40151",
+        "origins/hotspot/risk-target/goal-links.csv": "d2f682f36563fe2c0e33750791c0786f3b1f0ff89b3f7686980b4b7d871efe9f",
+        "origins/hotspot/risk-target/goal-slots.csv": "0593ec7be2d811540a096f1a03afa8ce03f65d65bf77affdd948c9f8c06120bb",
+        "origins/hotspot/risk-target/limit-links.csv": "a8fb9192b99a0ac878f29a58253a56b658d72bb5f1f9583fddd2edd22d01370f",
+        "origins/hotspot/risk-target/limit-slots.csv": "7339c7b33771c508e56cead49de0ee48f4a5a6daf79ca369cc56173bb07cb10f",
+        "origins/hotspot/risk-target/summary.json": "5b49df72146ec5833579b30452b166c06e630acefb582b62fad267f3691164c3"
+      },
+      "seconds": 28.0507,
+      "counts": 6750
+    }
+  }
+}

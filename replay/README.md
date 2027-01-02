@@ -1,26 +1,27 @@
-# Numerical replay · 数值复核
+# Numerical replay · 六篇论文的仿真与核验
 
-[多星多 RIS 图 2–13](origins/coop/updated/README.md)采用带符号的阵列方向余弦，保留有限迭代造成的五处局部回落。相邻的功率或干扰预算间复用相位，440 次中有 84 次改善。三星与单星比较采用相同总功率和天线总数，改变单星纬度会改变结论。[旋转阵列追加优化](origins/isac-polish/README.md)重新求解 16,210 个同信道转用的候选，将追加搜索与各设置独立求解的结果分开报告。
+[按图号浏览](coverage/GALLERY.md) · [75 个图号的求解记录](coverage/RECOMPUTED.zh.md) · [版本对照](VERSIONS.zh.md) · [72 项数值变化](NUMBERS.zh.md) · [公式与推导](THEORY.zh.md) · [问题清单](ISSUES.zh.md) · [勘误和改进算法](CORRECTIONS.zh.md) · [从头计算](RUN.md) · [六个独立样例](EXAMPLES.md) · [MATLAB](MATLAB.md) · [图表与参数表](coverage/README.md) · [逐项证据 CSV](coverage/ledger.csv)
 
-[Plot verification](coverage/proof_geometry.py) reads the tick labels and coordinates from the primary figures for [cooperative downlinks](origins/coop/updated/README.md), [movable antennas](origins/ma/GUIDE.zh.md) and [joint rotation](origins/isac/REVISED.md). The test covers 36 SVG files for 46 numbered figures. The movable antenna plots combine related panels. It compares plotted paths or symbols against the numerical tables using a 0.023-pixel tolerance on these SVG viewports. Run `python -B coverage/proof_geometry.py` from this directory. Separate tests check how the underlying values were calculated.
+每幅主图都配有可读数据或状态表。先确定论文版本、参数、几何和指标，再计算物理量。历史图上的坐标可帮助辨认曾用过的设置，不能作为优化目标、正确性门限或缺失数据的补丁。原始实测和硬件校准无法补全的部分仍保留空缺。
 
-[双时间尺度可移动天线图 3–20](origins/ma/GUIDE.zh.md)与[旋转阵列通感图 2–17](origins/isac/REVISED.md)都从数值表重绘。曲线值由仿真产生，旧图只用于诊断。可移动天线保留原更新顺序，另查最小间距、快时标功率和独立样本性能。通感给出 100 条配对信道上的独立优化，以及追加搜索同信道可行候选后的结果。两种预算分别报告。
+| 论文及主图 | 改进和检查 | 可进一步核查的条件 |
+|---|---|---|
+| [卫星热点 2–10](origins/hotspot/INSTANT.md) | 完整干扰与噪声、和速率与最低服务、保护用户准入 | [case 13](origins/hotspot/CASE13.md) 的 +3 dB 约束、[半帧中断概率](origins/hotspot/RELIABILITY.md)、[六热点公平性](origins/hotspot/fairness/README.md)、[62 阶段全预算复算](origins/hotspot/replicate/independent/README.md) · [发射前未知间距](origins/hotspot/pitch/static/README.md) · [图 10 终点精度](origins/hotspot/precision/README.md) |
+| [多星多 RIS 2–13](origins/coop/propagation/README.md) | 按接收式统一传播相位，复算六位用户的最小 SINR 和逐星功率 | [干扰与几何对照](origins/coop/propagation/REPORT.zh.md) · [精修前后](origins/coop/polish-figures/README.md) · [图 13 计时](origins/coop/clock9/README.md) · [面板朝向](origins/coop/mount/README.md) · [净空](origins/coop/elevated/README.md) · [球面波重算](origins/coop/spherical/regenerate/README.md) · [AP](origins/coop/spherical/pool/finish/global/interval/README.md) 与 [MR-TTS](origins/coop/spherical/pool/finish/matching-bound/interval/README.md) 的全相位界 |
+| [双时间尺度可移动天线 3–20](origins/ma/GUIDE.zh.md) | 慢几何选位，快衰落评估。按同一种功率策略比较 | [新快衰落](origins/ma/robust/README.md)、[穷举网格](origins/ma/fullgrid/GUIDE.zh.md)、[连续多起点](origins/ma/restart/GUIDE.zh.md)、[等功率迫零积分](origins/ma/inverse/README.md)、[几何上界](origins/ma/inverse/MULTISTART.zh.md) · [共享孔径](origins/ma/inverse/aperture/README.md) · [从慢几何计算](origins/ma/regeneration/README.md) |
+| [旋转阵列通感 2–17](origins/isac-kkt/README.md) | 联合调整波束、反射相位和机械角。效用、速率和误差取自同一状态 | [同照射要求](origins/isac-kkt/service/README.md)、[整个目标区域](origins/isac-kkt/sector/README.md)、[角度精度](origins/isac-kkt/commands/README.md)、[跨档再优化](origins/isac-kkt/receiving/README.md)、[后续轮次](origins/isac-kkt/receiving/rounds/README.md) · [合并图重算](origins/isac-kkt/regeneration/combined/README.md) · [同侧多轴更新](origins/isac-kkt/receiving/coupled/README.md) · [桥径相位](origins/isac-kkt/bridge/README.md) |
+| [滑动超表面通信 7–11](origins/mis/LINKS.md) | 每组相位重新遍历全部合法平移。区分一行和一列的实际方向 | [独立 MATLAB 优化](origins/mis/independent/README.md)、[移动距离](origins/mis/travel/README.md) · [停点和相位联合优化](origins/mis/travel/joint/README.md) · [静止与滑动的上下界](origins/mis/travel/joint/interval/README.md) |
+| [滑动超表面感知 2–16](origins/mis/ECHO.md) | 分开求两种噪声解释下的最弱目标回波。逐起点记录迭代和约束 | [全部起点](origins/mis/allstarts/README.md)、[保护九处功率的连续角域检查](origins/mis/peaks/METHODS.md) · [两段路径和相位字](origins/mis/illumination/README.md) · [全部硬件比较](origins/mis/illumination/ceiling/comparison/README.md) |
 
-[Movable antennas](origins/ma/README.md) and [rotatable arrays](origins/isac/README.md) have new figure sets. To check the drawings directly, use `python -B origins/ma/test_ma_origin.py` and `python -B origins/isac/revised.py`. The movable-array cases use a numerical rate table. Each ISAC row identifies the channel bank, method, design weight and three metrics. Independent optimization and reuse of candidates have separate budgets.
+The [gallery](coverage/GALLERY.md) links all 75 numbered simulation figures to their current data. The [record index](coverage/README.md) includes two parameter tables and separates Python and MATLAB evidence. A numerical match to an earlier figure is a provenance observation. Feasibility, stationarity and independent recalculation are separate checks. No claim of a global optimum is made without a stated bound.
 
-[多星多 RIS](origins/coop/README.md)按三颗卫星、六位用户重新计算图 2–13。修正了干扰交叉项、双时间尺度功率归一化和四阶矩。图 4、5 的用户数由作者确认。其他图保留此前的重建和六用户新结果。图 11、12 的单星自适应方案采用 4 × 12 排布时，72 个读数的误差均小于 0.001。正文没有明确单星阵列长宽比，6 × 8 对照同样公开。
-
-**[热点卫星通信 · 历史结果与修正后的设计](origins/hotspot/README.md)**　图 10 按旧程序的评分方式核对了 50/54 个点。修正版保留全部 4,950 次尝试和两次迭代触顶，另有 MATLAB 对 165 个设计、165,000 次信道评估的独立复算。原文参数重建依然单列。
-
-[图表逐项进度 · 75 figures and 2 tables](coverage/README.md) · [Offline explorer](coverage/explore.html) · [Python and MATLAB status CSV](coverage/ledger.csv) · [Machine-readable records](coverage/ledger.json)
-
-The checks below work offline with this directory and its listed dependencies. Fresh optimizer runs may also use the original implementations at the root of this repository. Each reported check has a stated numerical population and scope.
-
-**当前可复算**　热点卫星的瞬时信道实验给出逐信道速率上界。在重建的信道样本上，图 4b 六用户的 5 个读数和图 9 的 35 个读数均超出上界。[图 9](strict/validation/hotspot-fig9-20261229/aperture/README.md) 七档各 1,000 个样本，Python 和 MATLAB 分别有 6,973、6,967 组满足全部停止条件。[图 7 两档信道的速率分布](strict/validation/hotspot-instantaneous-20261229/factor-ten/README.md)按文件名和图注两种标法分别核对。10 dB 下，Python 有 988 组、MATLAB 有 979 组满足全部停止条件。图 10 的 18 个场景已全部独立求解。每种语言有 243 个起点和 54,000 个样本速率，两种语言共 108,000 个。每种语言只有 10 dB、U＝2 的无 RIS 均值在读图容差内。可移动天线图 5、6 各 900 组已有核验依据，图 7、8、11 的 3,400 组全部核对，图 9、10、12 的 4,800 组已双语言核验。图 12 中有一组的 687 个 ZF 样本差异超过 10⁻⁶，另附标量求解对照。图 13 至 16 每种语言核过 474,290,000 个逐样速率。图 17、18 各有 204 个平均值。图 19、20 的统计排序覆盖 26 档网格，每档各有 100 组几何。3 × 3 网格的第一组几何另做有序穷举。多星图 2 至 12 的 1,128 个坐标均从两种语言的逐用户结果复算。ISAC 核过 95 次线搜索试探和 27 个终态，另核了图 2 至 17 的 664 个读数和标记。关闭反射的固定基站各有 2,000 个终态，1,886 个满足内外层停止条件。图 17 固定基站直达对照的 37 档权重每档各 100 组，Python 有 3,645 组、MATLAB 有 3,645 组满足全部停止条件。MIS 通信已核对 75,452 个起点摘要，并求出两用户的最优相位。MIS 感知保留了两种语言各 6,000 个起点及所有失败分类。另附 90 组闭式解和两处公式奇点。若采用单 PRI 和共享相位，首版预印本有 145 个 SINR 读数超过上界。
+Use [RUN.md](RUN.md) to choose between redrawing, re-evaluating a saved design and solving a new channel. The [plot check](coverage/proof_geometry.py) reads tick labels, matches all numbered panels to their numerical tables and checks points, line segments and sampled field colors. The [geometry report](coverage/GEOMETRY.zh.md) counts 92,876 coordinate checks and 2,693,331 field samples across 271 chart inspections. [Mutation tests](coverage/test_graphics.py) deliberately change data, scales, legends or coordinates in memory and require the check to fail.
 
 ## Quick start
 
 从本地检出目录打开 `replay/coverage/explore.html`，即可逐图筛选证据，同时查看 Python 与 MATLAB 的记录、限制和本地文件。网页离线运行。GitHub 上可直接阅读[同一组数据生成的表格](coverage/README.md)。
+
+要逐条看问题和修正，在本地打开 `replay/coverage/changes.html`。可按论文、类别或关键词筛选，例如 `图 10 保护`。每项列出依据，涉及仿真的记录还附相关图和数表。实测部分单独说明缺失输入。也可运行 `python -B replay/coverage/findings.py --category 原程序错误`。
 
 在基础 MATLAB 中，进入 `replay` 目录后运行 `r = verify_native();`。六篇论文各选取一组或多组可独立复核的记录。[检查范围和运行方法](MATLAB.md)列出了每篇的输入、断言及缺项。
 
@@ -28,11 +29,18 @@ Use Python 3.12 from the repository root. These commands run offline after depen
 
 ```sh
 python -m pip install -r replay/requirements.txt
+python -B replay/verify.py --files-only
+python -B replay/redraw.py --output fresh-figures
+python -B replay/solve_one.py hotspot-satcom
 python -B replay/verify.py
 python -B replay/coverage/inventory.py --paper hotspot-satcom --figure 10
 ```
 
 For a single paper use `python -B replay/verify.py --paper hotspot-satcom`. The other identifiers are `cooperative-satcom`, `rotatable-isac`, `two-timescale-ma`, `mis-sensing` and `mis-communications`. Each command verifies the whole manifest first. Use `--files-only` for a dependency-free integrity check.
+
+## Earlier model checks and reference readings
+
+The table below records earlier experiments, including failed starts, input reconstructions, image readings and checks on alternate manuscript versions. Use the study links above for the plotted results. A setting or an old metric here may differ from the current implementation even for the same figure number.
 
 | Evidence | What can be checked |
 |---|---|
@@ -71,4 +79,4 @@ For a single paper use `python -B replay/verify.py --paper hotspot-satcom`. The 
 | [Two satellite parameter tables](tables/README.md) | 36 source rows, 39 numeric bindings, 30 rejected mutations, 18 journal-default settings and a comparison with the published cooperative table |
 | [Earlier research branch](https://github.com/zhengziyuan/wireless-paper-reproductions/tree/3c90ac18549e82651c3ee5ac411a60a0ae71056c/strict) | Fixed source and evidence snapshot before this release, including retained failures |
 
-[The manifest](MANIFEST.json) records the bytes used by this replay. Check it against a trusted commit. A successful replay means that the included evidence passed the listed tests. It cannot recover private experiment inputs or establish agreement with every published figure.
+[The manifest](MANIFEST.json) groups files by directory. Each value gives the byte count and the full SHA-256 digest in standard Base64 in that order (schema v3). Use `python -B replay/verify.py --files-only` from the repository root to check it without numerical packages. Check it against a trusted commit. A successful replay means that the included evidence passed the listed tests. It cannot recover private experiment inputs or establish agreement with every published figure.

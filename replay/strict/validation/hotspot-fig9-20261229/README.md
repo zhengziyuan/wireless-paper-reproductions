@@ -1,5 +1,7 @@
 # Hotspot satellites · Figure 9 initial checkpoints and continuations
 
+**Numerical scope.** The [lifted solver](lifted.py) includes the additive one in the constant of each log argument. Its cone bounds apply to that relaxation. When testing rounded phases, comparing the resulting argument with one can discard a weak positive increment that passes a comparison made before adding one. The recovered source makes the latter comparison. See the [source-order check](../../../origins/hotspot/qrcontrast/README.md) and the [affine control](../../../origins/hotspot/rounding/README.md) for separate experiments on the six-stream 100 W case. The records here retain their original settings.
+
 [图 9](aperture/README.md) 七档各 1,000 个样本，Python 和 MATLAB 分别有 6,973、6,967 组满足全部停止条件。 本页保留换机前的记录和四处修复。完整结果见[七档对照表](aperture/README.md)。
 
 [Original checkpoints and method](EVIDENCE.md) · [4,000 elements](results-4000.json) · [8,000 elements](results-8000.json) · [Inputs for the four interrupted phase steps](recovery.json)

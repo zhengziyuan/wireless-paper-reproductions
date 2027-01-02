@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="1644" viewBox="0 0 1180 1644" role="img">
+<title>Test the sign before adding one</title><desc>Same six-user channels, surrogate, solver budget and random streams  /  100 complete cycles  /  Rates in bit/s/Hz</desc>
+<rect width="1180" height="100%" fill="white"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<text x="48.00" y="48.00" font-size="29" fill="#19344A" font-weight="650" text-anchor="start">Test the sign before adding one</text>
+<text x="48.00" y="82.00" font-size="16" fill="#486174" font-weight="400" text-anchor="start">Same six-user channels, surrogate, solver budget and random streams  /  100 complete cycles  /  Rates in bit/s/Hz</text>
+<line x1="48.00" y1="105.00" x2="1132.00" y2="105.00" stroke="#D5E1E5" stroke-width="1" stroke-dasharray="none"/>
+<text x="50.00" y="147.00" font-size="21" fill="#19344A" font-weight="650" text-anchor="start">1    Compare the two tests on unshifted b</text>
+<text x="50.00" y="176.00" font-size="15" fill="#486174" font-weight="400" text-anchor="start">Both paths use log1p(b). The incoming phase is the first candidate. A strict rejection assigns zero to the whole vector.</text>
+<rect x="49" y="205" width="527" height="169" fill="#F2F7F8" rx="6"/>
+<text x="72.00" y="242.00" font-size="20" fill="#325F9B" font-weight="650" text-anchor="start">Strict test in binary64</text>
+<text x="547.00" y="242.00" font-size="16" fill="#325F9B" font-weight="550" text-anchor="end">All six b &gt; 0</text>
+<text x="72.00" y="294.00" font-size="16" fill="#486174" font-weight="400" text-anchor="start">Cycle 20</text>
+<text x="176.00" y="294.00" font-size="21" fill="#19344A" font-weight="650" text-anchor="start">18.144882</text>
+<text x="546.00" y="294.00" font-size="16" fill="#19344A" font-weight="500" text-anchor="end">[18.0733, 18.2165]</text>
+<text x="72.00" y="339.00" font-size="16" fill="#486174" font-weight="400" text-anchor="start">Cycle 100</text>
+<text x="176.00" y="339.00" font-size="21" fill="#19344A" font-weight="650" text-anchor="start">22.001659</text>
+<text x="546.00" y="339.00" font-size="16" fill="#19344A" font-weight="500" text-anchor="end">[21.8835, 22.1198]</text>
+<rect x="603" y="205" width="527" height="169" fill="#F2F7F8" rx="6"/>
+<text x="626.00" y="242.00" font-size="20" fill="#00756B" font-weight="650" text-anchor="start">Full logarithm domain</text>
+<text x="1101.00" y="242.00" font-size="16" fill="#00756B" font-weight="550" text-anchor="end">All six b &gt; −1</text>
+<text x="626.00" y="294.00" font-size="16" fill="#486174" font-weight="400" text-anchor="start">Cycle 20</text>
+<text x="730.00" y="294.00" font-size="21" fill="#19344A" font-weight="650" text-anchor="start">18.144882</text>
+<text x="1100.00" y="294.00" font-size="16" fill="#19344A" font-weight="500" text-anchor="end">[18.0733, 18.2165]</text>
+<text x="626.00" y="339.00" font-size="16" fill="#486174" font-weight="400" text-anchor="start">Cycle 100</text>
+<text x="730.00" y="339.00" font-size="21" fill="#19344A" font-weight="650" text-anchor="start">22.018686</text>
+<text x="1100.00" y="339.00" font-size="16" fill="#19344A" font-weight="500" text-anchor="end">[21.9002, 22.1372]</text>
+<text x="50.00" y="421.00" font-size="19" fill="#19344A" font-weight="600" text-anchor="start">Full domain minus sign test at cycle 100</text>
+<text x="1130.00" y="421.00" font-size="18" fill="#00756B" font-weight="650" text-anchor="end">Mean  +0.0170265     95% interval  [+0.0087362, +0.0253167]</text>
+<text x="50.00" y="456.00" font-size="17" fill="#19344A" font-weight="550" text-anchor="start">Paired draws    72 higher      928 tied      0 lower</text>
+<text x="1130.00" y="456.00" font-size="16" fill="#486174" font-weight="550" text-anchor="end">Different choices at least once    72 / 1,000</text>
+<line x1="49.00" y1="491.00" x2="1130.00" y2="491.00" stroke="#D5E1E5" stroke-width="1" stroke-dasharray="none"/>
+<text x="50.00" y="534.00" font-size="21" fill="#19344A" font-weight="650" text-anchor="start">2    Separate the arithmetic effect</text>
+<text x="50.00" y="568.00" font-size="15" fill="#486174" font-weight="400" text-anchor="start">An older reconstruction folded 1 into an affine constant. Testing that rounded z against 1 can reject a positive b.</text>
+<rect x="49" y="591" width="1082" height="96" fill="#F2F7F8" rx="6"/>
+<text x="69.00" y="629.00" font-size="18" fill="#19344A" font-weight="600" text-anchor="start">Shifted domain minus shifted strict</text>
+<text x="1110.00" y="629.00" font-size="18" fill="#B44924" font-weight="650" text-anchor="end">Mean  +1.9416903     95% interval  [+1.8131548, +2.0702257]</text>
+<text x="69.00" y="664.00" font-size="15" fill="#486174" font-weight="400" text-anchor="start">This second difference also reflects rounding in the reconstructed test. It cannot isolate the original gate.</text>
+<text x="50.00" y="739.00" font-size="21" fill="#19344A" font-weight="650" text-anchor="start">3    Inspect the first split of two shifted-control paths</text>
+<text x="50.00" y="772.00" font-size="15" fill="#486174" font-weight="400" text-anchor="start">At the incoming phase the weakest b is positive. Both examples round to 1 when the unit offset is added.</text>
+<text x="60.00" y="822.00" font-size="15" fill="#19344A" font-weight="650" text-anchor="start">Draw</text>
+<text x="185.00" y="822.00" font-size="15" fill="#19344A" font-weight="650" text-anchor="start">Cycle</text>
+<text x="303.00" y="822.00" font-size="15" fill="#19344A" font-weight="650" text-anchor="start">User</text>
+<text x="414.00" y="822.00" font-size="15" fill="#19344A" font-weight="650" text-anchor="start">Minimum b</text>
+<text x="609.00" y="822.00" font-size="15" fill="#19344A" font-weight="650" text-anchor="start">Rounded 1 + b</text>
+<text x="831.00" y="822.00" font-size="15" fill="#19344A" font-weight="650" text-anchor="start">Shifted strict</text>
+<text x="1013.00" y="822.00" font-size="15" fill="#19344A" font-weight="650" text-anchor="start">Test b &gt; 0</text>
+<line x1="49.00" y1="839.00" x2="1130.00" y2="839.00" stroke="#D5E1E5" stroke-width="1" stroke-dasharray="none"/>
+<text x="60.00" y="878.00" font-size="17" fill="#19344A" font-weight="450" text-anchor="start">0</text>
+<text x="185.00" y="878.00" font-size="17" fill="#19344A" font-weight="450" text-anchor="start">46</text>
+<text x="303.00" y="878.00" font-size="17" fill="#19344A" font-weight="450" text-anchor="start">3</text>
+<text x="414.00" y="878.00" font-size="17" fill="#19344A" font-weight="450" text-anchor="start">8.791976e-17</text>
+<text x="609.00" y="878.00" font-size="17" fill="#19344A" font-weight="450" text-anchor="start">1</text>
+<text x="831.00" y="878.00" font-size="17" fill="#B44924" font-weight="600" text-anchor="start">Reject</text>
+<text x="1013.00" y="878.00" font-size="17" fill="#00756B" font-weight="600" text-anchor="start">Accept</text>
+<text x="60.00" y="926.00" font-size="17" fill="#19344A" font-weight="450" text-anchor="start">973</text>
+<text x="185.00" y="926.00" font-size="17" fill="#19344A" font-weight="450" text-anchor="start">27</text>
+<text x="303.00" y="926.00" font-size="17" fill="#19344A" font-weight="450" text-anchor="start">1</text>
+<text x="414.00" y="926.00" font-size="17" fill="#19344A" font-weight="450" text-anchor="start">7.201077e-17</text>
+<text x="609.00" y="926.00" font-size="17" fill="#19344A" font-weight="450" text-anchor="start">1</text>
+<text x="831.00" y="926.00" font-size="17" fill="#B44924" font-weight="600" text-anchor="start">Reject</text>
+<text x="1013.00" y="926.00" font-size="17" fill="#00756B" font-weight="600" text-anchor="start">Accept</text>
+<line x1="49.00" y1="963.00" x2="1130.00" y2="963.00" stroke="#D5E1E5" stroke-width="1" stroke-dasharray="none"/>
+<text x="50.00" y="1008.00" font-size="18" fill="#19344A" font-weight="600" text-anchor="start">On the new strict path</text>
+<text x="50.00" y="1046.00" font-size="16" fill="#00756B" font-weight="600" text-anchor="start">40,861 positive incoming minima round to 1 after the shift across 100,000 channel–cycles.</text>
+<line x1="49.00" y1="1086.00" x2="1130.00" y2="1086.00" stroke="#D5E1E5" stroke-width="1" stroke-dasharray="none"/>
+<text x="50.00" y="1132.00" font-size="21" fill="#19344A" font-weight="650" text-anchor="start">4    A genuine negative log term on a shared physical state</text>
+<text x="50.00" y="1170.00" font-size="15" fill="#486174" font-weight="400" text-anchor="start">Draw 76, cycle 29    /    Candidate 41 has b = -0.004873 for user 5. All six log arguments remain positive.</text>
+<text x="50.00" y="1208.00" font-size="17" fill="#325F9B" font-weight="600" text-anchor="start">Strict test    0 proposals accepted    /    Incoming phase retained at 21.107348 bit/s/Hz</text>
+<text x="50.00" y="1246.00" font-size="17" fill="#00756B" font-weight="600" text-anchor="start">Full domain    2,000 accepted    /    Updated phase gives 21.229826 bit/s/Hz    /    Gain  +0.122477</text>
+<text x="50.00" y="1284.00" font-size="15" fill="#486174" font-weight="400" text-anchor="start">This example was selected after inspecting the first batch. Its gain is a single update on one draw.</text>
+<line x1="49.00" y1="1316.00" x2="1130.00" y2="1316.00" stroke="#D5E1E5" stroke-width="1" stroke-dasharray="none"/>
+<text x="50.00" y="1358.00" font-size="21" fill="#19344A" font-weight="650" text-anchor="start">5    Check products too small for double precision</text>
+<text x="50.00" y="1396.00" font-size="15" fill="#486174" font-weight="400" text-anchor="start">If a nonzero auxiliary gives b = 0 through underflow, test the sign after dividing out its magnitude.</text>
+<text x="50.00" y="1434.00" font-size="16" fill="#19344A" font-weight="600" text-anchor="start">Additional paths    72    /    Unchanged by nesting    928    /    Restored incumbents    374</text>
+<text x="50.00" y="1472.00" font-size="17" fill="#19344A" font-weight="600" text-anchor="start">Full domain minus rescaled strict at 100</text>
+<text x="1130.00" y="1472.00" font-size="18" fill="#00756B" font-weight="650" text-anchor="end">Mean  +0.0159144     95% interval  [+0.0076461, +0.0241828]</text>
+<text x="50.00" y="1510.00" font-size="16" fill="#19344A" font-weight="550" text-anchor="start">Paired draws    20 higher      980 tied      0 lower</text>
+<line x1="49.00" y1="1541.00" x2="1130.00" y2="1541.00" stroke="#D5E1E5" stroke-width="1" stroke-dasharray="none"/>
+<text x="50.00" y="1580.00" font-size="15" fill="#486174" font-weight="400" text-anchor="start">Intervals for means use 1,000 draws. Contrasts use within-draw differences. Ties allow 0.0000001 bit/s/Hz.</text>
+<text x="50.00" y="1611.00" font-size="15" fill="#486174" font-weight="400" text-anchor="start">Results are conditional on this model and finite search. A truly zero stream still fails the original strict test.</text>
+</g></svg>

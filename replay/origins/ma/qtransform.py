@@ -66,6 +66,49 @@ def scalar_inner(a, e, y2, x0):
     return safe_ball(sol.x[None])[0]
 
 
+def finish_inner(a, e, y2, guess, previous):
+    """Polish a rare SLSQP miss without changing the concave subproblem.
+
+    The certificate is the maximum linearized improvement over the entire
+    nonnegative ball. A small SLSQP step or function change is insufficient.
+    First try the same ray on the sphere, then projected ascent with a
+    safeguarded secant step and a domain-preserving backtrack.
+    """
+    a, e, y2 = a[None], e[None], y2[None]
+    x = safe_ball(guess[None])
+    f, g = frozen(x, a, e, y2)
+    if not np.isfinite(f+g).all():
+        x = safe_ball(previous[None])
+    f, g, H = frozen(x, a, e, y2, True)
+    require(np.isfinite(f+g).all(), "refinement domain")
+    if np.linalg.norm(x)>0.:
+        ray = x/np.linalg.norm(x)
+        r, v = frozen(ray, a, e, y2)
+        if np.isfinite(r+v).all() and r[0]>=f[0]:
+            x, f, g = ray, r, v
+    scale = 1./max(1.e-15, np.linalg.norm(H[0], ord=np.inf))
+    for _ in range(10000):
+        if certify(x, a, e, y2)[1][0] <= GAP*.75:
+            break
+        for _ in range(65):
+            trial = safe_ball(x+scale*g)
+            step = trial-x
+            r, v = frozen(trial, a, e, y2)
+            if (np.isfinite(r+v).all() and
+                    r[0] >= f[0]+.05*np.sum(g*step)-5.e-15*max(1.,abs(f[0]))):
+                break
+            scale *= .5
+        else:
+            break
+        if np.array_equal(trial, x):
+            break
+        curvature = np.sum(step*(g-v))
+        scale = (np.clip(np.sum(step**2)/curvature, 1.e-18, 1.e14)
+                 if curvature>0. else min(2*scale, 1.e14))
+        x, f, g = trial, r, v
+    return x[0]
+
+
 def inner(a, e, y2, x0):
     x = x0/np.linalg.norm(x0, axis=1, keepdims=True)
     f, g = frozen(x, a, e, y2)
@@ -114,6 +157,9 @@ def inner(a, e, y2, x0):
     redo = np.flatnonzero((gap > GAP) | ~np.isfinite(f+gap))
     for i in redo:
         x[i] = scalar_inner(a[i], e[i], y2[i], x0[i])
+        value, bound = certify(x[i:i+1], a[i:i+1], e[i:i+1], y2[i:i+1])
+        if not np.isfinite(value+bound).all() or bound[0]>GAP:
+            x[i] = finish_inner(a[i], e[i], y2[i], x[i], x0[i])
     f, gap = certify(x, a, e, y2)
     require(np.isfinite(f+gap).all() and gap.max() <= GAP and gap.min() >= -1e-10,
             f"amplitude certificate {gap.max()}")

@@ -1,10 +1,10 @@
 # Low-Altitude ISAC with Rotatable Active and Passive Arrays
 
-[Ziyuan Zheng et al., preprint v2](https://arxiv.org/abs/2512.20987v2) · [Corrected Figs. 2–17](REVISED.md) · [Reference comparisons](GALLERY.md) · [Numerical findings](RESULTS.md) · [Run Python and MATLAB](RUN.md) · [Parameters](PROVENANCE.md) · [Method](METHOD.md) · [Data](DATA.md)
+[Ziyuan Zheng et al., preprint v2](https://arxiv.org/abs/2512.20987v2) · [Figs. 2–17](../isac-kkt/receiving/final/README.md) · [Reference comparisons](GALLERY.md) · [Numerical findings](RESULTS.md) · [Run Python and MATLAB](RUN.md) · [Parameters](PROVENANCE.md) · [Method](METHOD.md) · [Data](DATA.md)
 
-**Recommended figures.** The [16 corrected figures](REVISED.md) use a shared bank of feasible designs under an extra search budget. The [706 plotted values](revised.csv) come from the new simulation, with each selection made within the same channel. At 30 dBm, b = 2 and ρ = 10, the mean utility is 6.697 when both arrays can rotate and 2.762 when the RIS cannot turn. These estimates include the benefit of cross-setting search.
+**Recommended figures.** The [combined Figs. 2–17](../isac-kkt/receiving/final/README.md) and [706 plot rows](../isac-kkt/receiving/final/coordinates.csv) include further optimization at the receiving settings and tests near angular limits. Each draw uses one feasible design for rate, sensing error and utility. To compare budgets, follow the [first transfer](REVISED.md), [fourth-stage rescan](FINAL.md), [first joint selection](../isac-kkt/README.md) and [receiving-setting search](../isac-kkt/receiving/README.md).
 
-![Revised utility curves over directional transmit powers](charts/revised-03.svg)
+![Utility over transmit power after combining the receiving-setting refinements](../isac-kkt/receiving/final/charts/final-03.svg)
 
 **How much does joint rotation help in independent runs?** At 30 dBm with directional elements, two users and sensing weight 10, allowing both arrays to turn raises mean utility from 1.820 to 3.979 compared with rotating only the base station. Mean sum rate rises from 8.954 to 10.025 bit/s/Hz and beampattern NMSE falls from 0.713 to 0.605. Those are independent designs on the same 100 simulated channels, before sharing any feasible states across settings.
 
@@ -14,13 +14,15 @@
 
 核心思路是把基站和 RIS 的机械姿态纳入通感联合设计。基站旋转既会改变用户直达信道，也会改变照射到 RIS 的信号。RIS 旋转会再改变入射和出射的阵列响应。代码联合优化两端的六个欧拉角、36 个反射相位、通信及感知波束和方向图缩放系数。
 
-建议使用[独立的修订图册](REVISED.md)和[无旧读数的数值表](revised.csv)。主图在相同信道和相容约束内比较已算出的可行设计，增加了候选搜索的预算。39,000 个主实验终态中共有 16,210 个被同信道的更高效用方案替换，3,348 次涉及功率换算。在 30 dBm、b = 2、ρ = 10 下，双转效用为 6.697，和速率为 9.076，NMSE 为 0.238。100 个信道中有 90 个换用了更高效用的可行设计。所有替换均有[逐信道来源](selection/)。
+建议使用[合并后的图 2–17](../isac-kkt/receiving/final/README.md)和[对应数表](../isac-kkt/receiving/final/coordinates.csv)。在相同信道与相容约束内，第一次复用替换了 39,000 个终态中的 16,210 个，含 3,348 次功率换算。对这些方案再优化，并在同一信道上重新比较。30 dBm、b = 2、ρ = 10 的双端旋转组（设置 42），前四阶段平均效用依次为 3.979、6.697、6.970 和 7.018。查看[首次复用记录](selection/)和[第四阶段来源](../isac-polish/rescan-sources.csv)可以区分架构本身与追加搜索的影响。
+
+随后用联合二阶法更新发射波束、反射相位和转角，再做[首次联合选择](../isac-kkt/selection.csv)和[逐项复核](../isac-kkt/selected/README.md)。这个设置的平均效用达到 7.12744。按接收档重新优化和交换、补算限位难例再合并，平均效用为 7.20461，和速率为 9.44007 bit/s/Hz，NMSE 为 0.22355。各阶段额外计算量不同。
 
 这里保留三种证据。第一种是可以直接对应历史文件的数值。图 8–10 中固定基站和固定 RIS 的三条线，按论文的前 100 个信道取均值，15 个读数均在读图精度内。第二种是按核实后的参数重新求解的 16 张仿真图。更正求解方式及边界条件后，图 2–16 的 558 个独立新均值均超出旧图极窄的读数余量，差值[逐图列出](RESULTS.md)。第三种是用相同信道检查参数口径和求解策略对结果的影响。
 
 | 关注的问题 | 查看位置 |
 |---|---|
-| 功率、天线数、用户数、转角范围与感知权重的新版数据 | [修订主图](REVISED.md) |
+| 功率、天线数、用户数、转角范围与感知权重的新版数据 | [合并主图](../isac-kkt/receiving/final/README.md) · [首次联合选择](../isac-kkt/README.md) · [第四阶段](FINAL.md) · [首次复用](REVISED.md) |
 | 旧图、独立求解和复用的差别 | [逐图比较](GALLERY.md) |
 | 当年使用的噪声、随机信道、目标区域和分支归属 | [参数来源与分组](PROVENANCE.md) |
 | 共轭、感知项符号、角度单位、后向响应和迭代策略 | [公式推导和修正](METHOD.md) |
@@ -92,6 +94,7 @@ A finite solution and an objective stop answer different questions. At the direc
 ```sh
 python -B test_isac_origin.py
 python -B revised.py
+python -B rescanned.py
 python -B experiments.py 42 --seeds 1 10 --exchange example.mat
 ```
 

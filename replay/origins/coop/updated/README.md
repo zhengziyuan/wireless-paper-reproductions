@@ -1,5 +1,9 @@
 # Cooperative downlink with signed array directions
 
+**Earlier signed-angle comparison.** For the main figures with consistent propagation phases, see [Figures 2–13](../propagation/README.md) and the [updated checks](../propagation/REPORT.zh.md). The stop counts, local decreases and timings on this page refer only to the signed-angle control.
+
+**本页记录较早的有符号角度对照。** [当前主图](../propagation/REPORT.zh.md)统一了传播相位约定，并在新约定下重新求解。以下各图的计算预算、计时和收敛统计只适用于本页的对照。
+
 [中文说明](README.md#中文说明) · [All simulation points](curves.csv) · [Processing times](clock-summary.csv) · [Checks](audit.json) · [MATLAB replay](native.json)
 
 These twelve panels come from fresh six-terminal calculations. The solver takes physical settings, channel equations and starting phases. The plotting code uses only the new states in `states/` and [new clock groups](clocks.json). No published curve or archived phase vector supplies an ordinate. The older [reconstruction and historical comparison](../README.md) remain available separately.
@@ -102,7 +106,7 @@ Figure 13 times a single-start kernel after channel construction and precomputat
 
 **收敛与复核**　共 1,656 次相位优化尝试，有 1 个 AP 候选在功率更新中未达到间隙阈值，已留在明细中。全部 1,152 个最终功率解通过核验。独立 MATLAB 几何复算的最大单用户 SINR 差约 2.01e-7，最大每星功率超量约 1.08e-7 W，最大保护门限超量约 1.74e-9。此处保留跨平台残差。
 
-这里给出多星、多 RIS 论文图 2 至图 13 的新主图。程序从卫星、六个终端和地面保护站的几何位置出发，独立构造信道、生成初相位并优化。画图直接读取本目录的新解和实测时间。旧图读数、旧图坐标表和存档相位均不参与这条计算链路。[旧复现与差异对照](../README.md) 单独保留。
+这里给出多星、多 RIS 论文图 2 至图 13 的有符号角度对照。程序从卫星、六个终端和地面保护站的几何位置出发，独立构造信道、生成初相位并优化。画图直接读取本目录的新解和实测时间。旧图读数、旧图坐标表和存档相位均不参与这条计算链路。[旧复现与差异对照](../README.md) 单独保留。
 
 **保留的研究问题**　三颗低轨卫星非相干协作，为每个用户部署一块 RIS，在每星功率和受保护地面站干扰预算下提高最弱用户的 SINR。新图分别呈现自适应预编码、统计匹配波束和双时间尺度匹配波束。PA 复用自适应方案的 RIS 相位后重新分配功率，TS 采用自己的两阶段相位设计。每种方法都有相同物理约束下的无 RIS 对照。
 
@@ -112,7 +116,7 @@ Figure 13 times a single-start kernel after channel construction and precomputat
 
 **阵列与速率**　[图 11](figure-11.svg) 的三颗卫星各有 16 单元、50 W，单颗卫星有 48 单元、150 W。单星阵列的行列比例未确定，图中同时列出 6×8 与 4×12，并分别检查纬度 1.25° 和 2.5°。[图 12](figure-12.svg) 复用相同波束与相位，按六个用户各自的 SINR 求和速率，单星对照取 1.25°。六终端设置在后期干扰实验有直接依据，延用到其他图时属于条件化仿真。
 
-**为什么个别点会回落**　图 2 至图 5 中，预算放宽后有 5 个相邻点出现小幅回落，最大 0.00707。独立的局部求解可能进入不同相位解，PA 还会受到上游自适应相位变化的影响。为检查这类偏差，[补充实验](continuation.csv) 对每一个放宽预算的步骤都保留上一点的可行相位，在新预算下重新分配功率，并按物理公式复算信号与干扰。440 个额外候选全部通过固定相位检查，84 次选择了沿用相位的候选。图 4 门限 0.12 处，统计 TS 从 9.170642 提高到 9.487397。主图仍完整呈现原定三起点算法。补充表记录了额外计算的作用。
+**为什么个别点会回落**　图 2 至图 5 中，预算放宽后有 5 个相邻点出现小幅回落，最大 0.00707。独立的局部求解可能进入不同相位解，PA 还会受到上游自适应相位变化的影响。为检查这类偏差，[补充实验](continuation.csv) 对每一个放宽预算的步骤都保留上一点的可行相位，在新预算下重新分配功率，并按物理公式复算信号与干扰。440 个额外候选全部通过固定相位检查，84 次选择了沿用相位的候选。图 4 门限 0.12 处，统计 TS 从 9.170642 提高到 9.487397。本页图表保留原定三起点算法。补充表记录了额外计算的作用。
 
 **实际耗时**　[图 13](figure-13.svg) 比较单起点核心操作的 CPU 时间和墙钟时间。每种方法、每种配置先预热一次，再做 5 组成组计时，每组两种计时均至少累计 0.5 秒。先按调用次数折算，再给出中位数与范围。计时不含预建信道和已有输入的生成，例如 PA 计时不含此前自适应相位设计。[原始计时记录](clocks.json) 公开每组用时及调用次数。
 

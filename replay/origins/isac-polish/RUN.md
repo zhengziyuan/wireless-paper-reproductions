@@ -42,7 +42,15 @@ python -B run_refinement.py study ../primary-run ../target-run --mat
 python -B transfer_charts.py --source ../target-run
 ~~~
 
-The first command runs the entire physical study. The fresh state files are necessary for a full experiment. The primary CSVs omit most complex beam matrices. The pilot and single-ID commands are optional smaller checks on the new primary run. A destination with no eligible transfer requires no extra steps. The full target command first checks the candidate bank, then uses a single pass per transferred start. It writes the tables, representative examples, additional signal components, secondary comparison and all charts. The pilot configurations also occur once in a full run. Do not add pilot counts to the full counts.
+The first command runs the entire physical study, including historical diagnostics that read `isac/reference-v2.json`. To omit those diagnostics, **replace only that command** with the following block. Run either route once, then execute the remaining commands beginning with `run_refinement.py` from this directory.
+
+~~~sh
+cd ../isac-kkt
+python -B -m regeneration.primary ../primary-run
+cd ../isac-polish
+~~~
+
+The [channel-only route](../isac-kkt/regeneration/README.md) writes the same required input format, including complex matrices. The fresh state files are necessary for a full experiment. The primary CSVs omit most complex beam matrices. The pilot and single-ID commands are optional smaller checks on the new primary run. A destination with no eligible transfer requires no extra steps. The full target command first checks the candidate bank, then uses a single pass per transferred start. It writes the tables, representative examples, additional signal components, secondary comparison and all charts. The pilot configurations also occur once in a full run. Do not add pilot counts to the full counts. This stage supplies a starting bank for the [first joint selection](../isac-kkt/README.md). The [combined figures](../isac-kkt/receiving/final/README.md) include additional optimization at the receiving settings.
 
 For a new MATLAB check over **every** fresh before and after state, use the primary verification routine on the local exchange files.
 

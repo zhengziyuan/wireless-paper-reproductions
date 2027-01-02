@@ -1,0 +1,144 @@
+{
+  "coverage": {
+    "terminals": 240,
+    "initial_pass": 201,
+    "updated": 39,
+    "coordinates": 36000
+  },
+  "maxima": {
+    "ap_fixed_beam_bound": 3.799804915161076e-11,
+    "source_error": 4.231281991451397e-12,
+    "metric_error": 5.4072302191343624e-12,
+    "gradient": 4.9858025765354136e-08,
+    "ap_block": 4.655714437739902e-06,
+    "shift_error": 7.48931633084912e-14,
+    "hessian_error": 7.978152860577126e-12
+  },
+  "totals": {
+    "first": 14400,
+    "second": 20160,
+    "local_trials": 5769,
+    "local_accepted": 4628,
+    "angle_steps": 325,
+    "block_steps": 17,
+    "block_tests": 102,
+    "last_trials": 378,
+    "last_accepted": 342,
+    "newton_steps": 1150,
+    "general": 0,
+    "unclosed": 0,
+    "all_trials": 6147,
+    "final_pass": 240
+  },
+  "updated_by_method": {
+    "AP-AO": 17,
+    "MR-TTS-TS": 22
+  },
+  "last_exits": {
+    "target": 39,
+    "passed_at_entry": 201
+  },
+  "safety": 0.9999999,
+  "min_power_margin": 4.9999999873762135e-06,
+  "min_gt_margin": 9.999995016080065e-10,
+  "max_strict_gap": 9.971673710547329e-08,
+  "max_menu_gap": 3.497512033948433e-13,
+  "min_change": -2.6556534749033744e-12,
+  "max_change": 3.075753947967552e-05,
+  "exceeds_prior_menu": 18,
+  "slight_decreases": [
+    [
+      "S083",
+      "AP-AO",
+      -2.6556534749033744e-12
+    ],
+    [
+      "S087",
+      "AP-AO",
+      -9.14823772291129e-13
+    ]
+  ],
+  "ratios": {
+    "total": 192,
+    "undecided": 0,
+    "changed_from_previous": 0,
+    "changed_from_three_start": 0,
+    "sum_changed_from_previous": 0,
+    "sum_changed_from_three_start": 0,
+    "strict_sum_disagreements": 0,
+    "min_ratio_decreases": 109,
+    "sum_ratio_decreases": 146,
+    "crossings": 0,
+    "sum_crossings": 0,
+    "1.25": {
+      "multi": 96,
+      "single": 0,
+      "median": 4.4984331562458015,
+      "low": 1.9773193960087945,
+      "high": 19.68273634608253,
+      "sum_multi": 96,
+      "sum_single": 0
+    },
+    "2.5": {
+      "multi": 12,
+      "single": 84,
+      "median": 0.7914844046131303,
+      "low": 0.45988675120531114,
+      "high": 1.3306541485268413,
+      "sum_multi": 12,
+      "sum_single": 84
+    }
+  },
+  "M045_S088": {
+    "multi": "M045",
+    "single": "S088",
+    "method": "MR-TTS-Joint",
+    "latitude": 1.25,
+    "rows": 6,
+    "leo_db": 20,
+    "limit": 0.11,
+    "three_start": 39.527829953365554,
+    "previous": 19.663570891234627,
+    "multi_final": 9.227843169077293,
+    "single_final": 0.4692862359598562,
+    "minimum_ratio": 19.663570891234627,
+    "ratio_low": 19.663569410574667,
+    "ratio_high": 19.663572854925853,
+    "order": 1,
+    "three_start_sum": 11.418746120995658,
+    "previous_sum": 6.0427607699832,
+    "sum_multi": 20.126580233170884,
+    "sum_single": 3.330692873553364,
+    "sum_ratio": 6.0427607699832,
+    "sum_order": 1,
+    "strict_sum_ratio": 6.042760995798374,
+    "pre_trials_multi": 50,
+    "pre_trials_single": 6,
+    "last_trials_multi": 0,
+    "last_trials_single": 0
+  },
+  "thresholds": {
+    "all": {
+      "tests": 1320,
+      "raw_min_drops": 0,
+      "raw_sum_drops": 0,
+      "min_drops": 0,
+      "sum_drops": 0,
+      "smallest_min_step": 4.084893582501081e-06,
+      "smallest_sum_step": 7.772128407523837e-06,
+      "low_minus_upper": -4.239506929959447e-06,
+      "high_minus_scaled": -0.004451765943699226
+    },
+    "adjacent": {
+      "tests": 220,
+      "raw_min_drops": 0,
+      "raw_sum_drops": 0,
+      "min_drops": 0,
+      "sum_drops": 0,
+      "smallest_min_step": 4.084893582501081e-06,
+      "smallest_sum_step": 7.772128407523837e-06,
+      "low_minus_upper": -4.239506929959447e-06,
+      "high_minus_scaled": -0.004451765943699226
+    }
+  }
+}

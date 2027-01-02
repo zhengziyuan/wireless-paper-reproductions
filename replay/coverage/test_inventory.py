@@ -8,6 +8,25 @@ from scope import HERE, LANGUAGES, COLUMNS, read, verify_index, validate_isac
 
 
 class Registry(unittest.TestCase):
+    def test_sensing_design_and_coverage(self):
+        from gallery import SENSE, title
+        records = read(HERE/'ledger.json')
+        for number, count in ((8,24),(10,20),(11,18),(12,18),(14,24)):
+            optimized = number in (11,12)
+            expected = 'optimized' if optimized else 'geometric'
+            topic = title(SENSE,'figure',number)
+            self.assertIn('optimized' if optimized else 'closed form',topic)
+            rows = [r for r in records if r['paper']==SENSE and r['kind']=='figure' and r['number']==number]
+            self.assertEqual(len(rows),len(LANGUAGES))
+            self.assertEqual({r['title'] for r in rows},{topic})
+            path = HERE.parent/'origins'/'mis'/'figures'/f'echo-{number:02d}.csv'
+            with path.open(encoding='utf8',newline='') as stream:
+                actual = [(v['scale'],int(v['point']),v['design']) for v in csv.DictReader(stream)]
+            self.assertCountEqual(actual,[(s,i,expected) for s in ('single_PRI','archive') for i in range(count)])
+            if number==12:
+                self.assertEqual({r['observed'] for r in rows},{17})
+                self.assertEqual({r['evidence_type'] for r in rows},{'earlier closed-form control'})
+
     def test_public_files(self):
         r = verify()
         self.assertEqual(154, len(r))

@@ -66,8 +66,12 @@ def panel(root,f,substitutions):
                 if f in (9,10):
                     continue
                 if f in (11,12):
-                    data = source["qt"]["mean"]
-                    means(group,"FPA-MRT",x,unit,data,"nonnegative_mrt_quadratic_transform")
+                    data = get(root,"loading/"+key)["fixed"]["mean"]
+                    if key.startswith("p-"):
+                        original = get(root,"retained/"+key)["MRT"]["mean"]
+                        require(np.max(abs(np.subtract(data,original)))<1.e-7,"shared MRT policy")
+                        data = original
+                    means(group,"FPA-MRT",x,unit,data,"instantaneous_feasible_candidates")
                 else:
                     strong = get(root,"retained/"+key)
                     for mode in ("MRT","OPT"):

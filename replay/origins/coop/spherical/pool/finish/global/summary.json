@@ -1,0 +1,49 @@
+{
+  "checks": 1584,
+  "stream_tests": 41472,
+  "methods": {
+    "paid": 131,
+    "raw": 36,
+    "scaled": 49
+  },
+  "source": {
+    "auxiliary": 161,
+    "original": 55
+  },
+  "multi": {
+    "count": 120,
+    "below_one": 40,
+    "below_five": 79,
+    "median": 2.933727434756217,
+    "worst": 9.117183199397093,
+    "where": "M003",
+    "largest_original": 61.312834382910154,
+    "min_w": 9.999999961429751e-08,
+    "min_gt": 9.999999994736442e-10
+  },
+  "single": {
+    "count": 96,
+    "below_one": 83,
+    "below_five": 96,
+    "median": 0.5025650340836463,
+    "worst": 4.838929082138077,
+    "where": "S092",
+    "largest_original": 4.838918598246211,
+    "min_w": 1.4999999933706931e-05,
+    "min_gt": 9.999995016080065e-10
+  },
+  "1.25": {
+    "winners": {
+      "multi": 48
+    },
+    "lowest": 2.3010874694341745,
+    "highest": 4.68936550598775
+  },
+  "2.5": {
+    "winners": {
+      "single": 48
+    },
+    "lowest": 0.514728220986023,
+    "highest": 0.9813155425440319
+  }
+}

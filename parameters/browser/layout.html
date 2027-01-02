@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'sha256-{{C}}'; script-src 'sha256-{{J}}'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>仿真参数对照 · 六篇无线通信论文</title>
+<style>{{CSS}}</style>
+</head>
+<body>
+<header class="mast">
+<div class="shell">
+<div class="byline"><span lang="en">Ziyuan Zheng · Wireless paper reproductions</span><a id="version" rel="noreferrer" target="_blank"></a></div>
+<div class="titleline"><h1>仿真参数对照</h1><p>6 篇论文　75 个图号　4,160 行设置</p></div>
+<nav id="papers" aria-label="选择论文"></nav>
+</div>
+</header>
+<main class="shell">
+<noscript>请启用本地脚本以筛选，或直接查看 settings.csv。</noscript>
+<section id="pick" aria-label="筛选设置">
+<div class="controls">
+<label>图号<select id="figure"></select></label>
+<label>筛选字段<select id="field"></select></label>
+<label>取值<select id="value"></select></label>
+<label>查找参数<input type="search" id="query" autocomplete="off" placeholder="字段=值 或关键词"></label>
+<button id="reset" type="button">重置</button>
+</div>
+<p id="hint"></p>
+</section>
+<div class="split">
+<section aria-label="参数对照" class="paper">
+<div class="sectionHead"><h2>当前设置</h2><output id="count" aria-live="polite"></output></div>
+<div class="pager"><button id="prev" aria-label="上一行">‹</button><select id="row" aria-label="切换设置"></select><button id="next" aria-label="下一行">›</button></div>
+<div class="actions">
+<button id="pin">固定这行作对照</button>
+<button id="drop" hidden>取消对照</button>
+<label class="compact" id="compare" hidden><input id="only" type="checkbox">只看不同项</label>
+<button id="export">导出筛选结果</button>
+</div>
+<p class="small" id="position"></p>
+<div id="empty" role="status" hidden>没有匹配的设置。请更换筛选条件或重置。</div>
+<table id="grid" aria-label="逐项参数">
+<thead><tr><th scope="col">字段</th><th scope="col" id="present">当前值</th><th scope="col" id="fixed" hidden>对照值</th></tr></thead>
+<tbody id="properties"></tbody>
+</table>
+</section>
+<section aria-label="论文主图和记录" class="figure">
+<article>
+<span class="kicker" id="focus"></span>
+<h2 id="topic"></h2>
+<p class="summary" id="scope"></p>
+<div class="plot"><img id="visual" alt=""><p id="missing" hidden>当前目录缺少主图。请在完整仓库内打开，或使用下方的 GitHub 链接。</p></div>
+<div class="plotnav"><button id="large">放大主图</button><a id="params" target="_blank" rel="noreferrer">图中参数</a><a id="sheet" target="_blank" rel="noreferrer">绘图数据</a><a id="allrows" target="_blank" rel="noreferrer">整表 CSV</a></div>
+<p class="small">显示该图号的完整主图。左侧可能包含旧版或补充对照，筛选不改变图中曲线。</p>
+</article>
+<aside><h3>怎样比两行</h3><p>选定第一行，点击“固定这行作对照”，再切换另一行。浅色行标出原始字段不同之处。只在单位、样本及算法预算可比时判断差异。</p><p>同一论文里可以跨图比较。CSV 行号含表头，空字段显示为 “—”。导出保留筛选出的原始字段和字符串精度。</p></aside>
+</section>
+</div>
+</main>
+<dialog id="zoom" aria-labelledby="zoomTitle"><div class="bar"><h2 id="zoomTitle"></h2><button id="close">关闭</button></div><div class="zoomframe"><img id="big" alt=""></div></dialog>
+<script type="application/json" id="source">{{DATA}}</script>
+<script>{{SCRIPT}}</script>
+</body>
+</html>

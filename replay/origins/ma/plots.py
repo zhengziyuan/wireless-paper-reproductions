@@ -213,7 +213,7 @@ def area(source):
 
 def users(source):
     a = Frame("MA   /   User loading","Figs. 11–12    ·    1 W    ·    bit/s/Hz",
-              "Fixed MRT uses a quadratic transform in nonnegative amplitudes. Fixed ZF uses water filling.",4)
+              "Fixed MRT retains the better feasible power allocation on each channel. Fixed ZF uses water filling.",4)
     labels = ["MA-MRT","MA-ZF","FPA-MRT","FPA-ZF"]
     a.legend([(k,c,k.startswith("FPA")) for k,c in zip(labels,PALETTE)])
     for f in (11,12):

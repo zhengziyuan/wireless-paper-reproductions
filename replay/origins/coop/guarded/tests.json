@@ -1,0 +1,20 @@
+{
+  "real_lp": {
+    "case": "S075",
+    "call": 1264,
+    "warning": "invalid value encountered in divide",
+    "historical_warnings": 1,
+    "skipped": 1,
+    "steps": 5,
+    "same_return": true
+  },
+  "tests": [
+    "positive target and original update",
+    "skip and halve",
+    "zero until iteration limit",
+    "invalid prices and reported roundoff",
+    "both bindings and restoration",
+    "recorded LP with warning promoted to error"
+  ],
+  "repeated_zero_steps": 20
+}

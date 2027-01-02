@@ -2,7 +2,11 @@
 
 The experimental unit is a channel realization. Pair only equal seed indices within a shared propagation bank. A larger number of parameter settings gives more solves on the same channels. It does not by itself increase the independent sample size for a method comparison.
 
-## Recommended figure data
+## Which figures to use
+
+For the extended search budget, use the [combined Figures 2–17](../isac-kkt/receiving/final/README.md) and the corresponding [706 plot rows](../isac-kkt/receiving/final/coordinates.csv). The gallery opens the [first joint selection](../isac-kkt/README.md) for comparison. For Figure 3 at setting 42, mean utility progresses from 3.97942 for the independent joint solve to 6.69668 after the first reuse, 7.01776 for the first joint selection and 7.20461 for the combined design. All four values average the same 100 channels.
+
+## First reuse budget
 
 [revised.csv](revised.csv) contains 558 points across Figs. 2–16 and 148 across the four 37-point paths of Fig. 17. Columns `x` and `y` are in plotting units. In the first 15 figures `x` is a prescribed setting and its standard error is zero by definition. In the last figure `coordinate` holds the weight, `x` is mean NMSE and `y` is mean rate. The file includes the utility, rate and NMSE of each point, their standard errors, the number of changed selections and the subset that change transmit power. The `id` links to [run.json](run.json) and the per-seed [selections](selection/).
 
@@ -11,7 +15,7 @@ The experimental unit is a channel realization. Pair only equal seed indices wit
 | Column family | Question | Appropriate comparison |
 |---|---|---|
 | `block` | What does the revised alternating solver achieve in its own budget? | Same input, same geometry constraints |
-| `joint` | How much does the joint improvement add? | Compare with the same `block` row. This is the primary result |
+| `joint` | How much does the joint improvement add? | Compare with the same `block` row. This is the independent joint baseline |
 | `reuse` | Can a previously computed state with compatible bounds do better under this utility? | Same underlying channel, compatible feasibility set, explicit power and weight adjustment |
 
 [panels.csv](panels.csv) contains 558 scalar associations for Figs. 2–16. The published coordinates are in `paper`. The reconstruction columns share the plotted coordinates and scheme names. They use the conventions in [PROVENANCE.md](PROVENANCE.md). The historical reference uses “no RIS” as a label for zero user-side taps. Here that label on the primary curves denotes physical absence. Use [gates.json](gates.json) and [equal.json](equal.json) for the tap-only results. [agreement.json](agreement.json) supplies reading tolerances, mean absolute differences and point counts in block, joint and reuse order.

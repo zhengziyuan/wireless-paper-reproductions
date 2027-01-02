@@ -1,5 +1,13 @@
 # Cooperative multi-satellite and multi-RIS beamforming
 
+**新版[图 2–12](propagation/README.md)、[图 13](clock9/README.md)与[算法对照](propagation/REPORT.zh.md)** 统一各路径的符号，按终端与每个反射单元之间的实际距离设计相位。图 13 按原刊图注的 10/9 dB 重新计时，早期的 10/10 dB 对照也可查阅。[推导与独立算例](theory/README.md)从输入重算图 4 一组八个端点。
+
+[只用 18 个源文件重新求解](regeneration/README.md)时，暴露出一个中间量的零除风险。利用对偶恒等式[修正零边际处理](guarded/README.md)后，从头重算 3,494 个线性规划步骤。60 次零值直接回退，216 个配置和 1,152 个端点全部重现。11 幅主图与曲线表均逐字节相同。首次遇到零值的[实际输入](guarded/witness.json)可核对。此处修复的是公开 Python 求解器。
+
+[Recompute from source only](regeneration/README.md) · [Zero-price correction and the dual argument](guarded/README.md) · [All 1,152 numerical endpoints](guarded/endpoints.csv) · [Additional refinement of Figures 4 and 5](polish-figures/README.md)
+
+**[保留主图，另看相位精修](polish-figures/README.md)**　图 4、5 的 72 个配置从 152 条路径继续搜索。图 4 统计匹配与瞬时匹配的最弱 SINR 中位增幅分别为 5.42% 和 5.26%，两档相对次序改变。图 5 的两种匹配中位增幅均低于 0.05%。[重求功率的相位导数、上界和停止条件](polish/README.md)解释这些结果。
+
 [IEEE JSAC article](https://doi.org/10.1109/JSAC.2024.3460068) · [Parameter evidence](SOURCES.md) · [Derivations](METHODS.md) · [All readings](comparison.csv) · [Checks and comparisons](summary.json)
 
 三颗低轨卫星为六个终端发送相互独立的数据流。每个终端附近部署一面 RIS，三颗卫星共享该面板的相位设置。目标是在逐星功率和对地球同步系统的总干扰约束下，提高最弱用户的 SINR。本文重新实现了统计信道下的自适应预编码、统计和双时间尺度下的匹配预编码，以及相位复用和独立两阶段设计。
@@ -18,7 +26,7 @@ The simulation evaluates the weakest of six terminals sharing a protected band. 
 
 ## Which method helps the weakest user?
 
-At 50 W per LEO, a normalized GT limit of 0.06 and terrestrial Rician factor 10 dB, the signed-angle reconstruction gives the following minimum SINRs. These are independently optimized points in Figures 4 and 5.
+At 50 W per LEO, a normalized GT limit of 0.06 and terrestrial Rician factor 10 dB, the signed-angle reconstruction gives the following minimum SINRs. This table uses the **earlier signed geometry** for Figures 4 and 5. The [revised model](propagation/README.md) gives an AP-AO value of 6.83954 at 20 dB instead of 6.8418.
 
 | LEO factor | AP direct | AP-AO | MR-S direct | MR-S-TS | MR-TTS direct | MR-TTS-TS |
 |---|---:|---:|---:|---:|---:|---:|
@@ -29,7 +37,13 @@ At 50 W per LEO, a normalized GT limit of 0.06 and terrestrial Rician factor 10 
 
 The results support different choices in different propagation regimes. Statistical adaptive precoding leads at the stronger line of sight. With more scattering, instantaneous matching benefits from information unavailable to a purely statistical beam. Channel acquisition and signaling overhead are outside these rates.
 
-## Reproduce locally  /  本地运行
+## Reproduce the corrected model  /  新版复算
+
+从本目录进入 [guarded](guarded/README.md)，运行 `python -B run_prices.py --out fresh`。它从源码计算图 2–12，并在价格为零时执行回退。图 13 按 10/9 dB 重新计时，另见[计时脚本](clock9/README.md)。
+
+For the corrected propagation model, run `python -B run_prices.py --out fresh` inside `guarded/`. These are the 216 settings and 1,152 endpoints. Use [the separate clock measurement](clock9/README.md) for Figure 13.
+
+## Reproduce the earlier geometries  /  旧版两套几何
 
 Run in this directory with NumPy and SciPy. The recorded environment used Python 3.12.16, NumPy 2.3.5, SciPy 1.18.1 and one BLAS thread. Use a fresh name for each output directory or file. The scripts need no network access, proprietary data or external optimizer.
 
@@ -41,7 +55,7 @@ python -B charts.py new-figures
 
 第一条命令核验已发布数据。第二条从坐标、链路增益和信道统计量重新优化图 4 中干扰上限为 0.06 的点，并生成独立的信道样本。第三条按照对照表重绘全部图。只需查看单个方法或设置时可运行 `python -B experiment.py --list` 和 `python -B experiment.py --case 29`。
 
-For the full recomputation use `python -B study.py new-study --all`. This resolves the two 157-setting banks and the additional antenna-shape controls. It remeasures the kernels for Figure 13, checks the endpoints and writes new tables and SVGs. Floating-point libraries can change the selected local solution. Timings depend on the machine. The [reference folder](../../strict/validation/cooperative-figures-20261229/README.md) must stay in the repository for the article comparison. Individual designs can run independently of it.
+For both earlier banks use `python -B study.py new-study --all`. This resolves the two 157-setting banks and the additional antenna-shape controls. It remeasures the kernels for Figure 13, checks the endpoints and writes new tables and SVGs. Floating-point libraries can change the selected local solution. Timings depend on the machine. The [reference folder](../../strict/validation/cooperative-figures-20261229/README.md) must stay in the repository for the article comparison. Individual designs can run independently of it.
 
 In base MATLAB R2022b run `report = check_study()` here. The [results](matlab-entry.json) separately identify 314 main settings, 96 alternative aperture settings and eight row/column orientation checks. For a second check using identical inputs, create `python -B shared.py geometry-data.mat` and run `check_six('geometry-data.mat')`. These routines reconstruct the beamformers, received powers, per-satellite loads, protected-link interference and fixed-phase price bounds. Python performs the optimization. The MATLAB code uses independent dense formulas for verification.
 
@@ -96,6 +110,8 @@ One of 872 extra association starts missed its checks. One signed-angle joint re
 随机多启动的收益不大。按赤道两位用户与边缘卫星的不同配对方式构造初值，能更有效地探索不同解。另一个改进是放宽功率或干扰上限时，同时保留上一步的可行相位，按新上限重算功率，并与当前解比较。440 对相邻设置中有 43 个点得到改进，每个替换点都有可核验的设计参数。改进结果单独存放，图中仍能看到原方法的局部回落。
 
 ## Figure 13  /  耗时复测
+
+Use the [10/9 dB measurements](clock9/README.md) for the journal caption. The following benchmark records an earlier implementation.
 
 [Figure 13](figure-13.svg) compares the article's 36 historical bar readings with new measurements. The table gives median wall time / process CPU time in **milliseconds per call**. Each of the 18 cells uses five groups. Both clocks accumulate at least 0.5 s in every group before division by the number of calls. The [90 group records](grouped.json) cover 23,266 timed calls.
 

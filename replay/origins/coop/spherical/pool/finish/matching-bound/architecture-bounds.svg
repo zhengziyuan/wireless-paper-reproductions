@@ -1,0 +1,542 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1060" viewBox="0 0 1500 1060" role="img" aria-labelledby="heading details" font-family="Segoe UI, Arial, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<title id="heading">Bounds on the three-to-one LEO minimum SINR ratio</title>
+<desc id="details">Points show ratios for feasible MR-TTS designs. Each interval bounds the ratio after optimizing both systems over all phases and powers. Ratios above one favor three spacecraft. Each panel has its own linear scale.</desc>
+<rect x="0" y="0" width="1500" height="1060" fill="#F3F7F8"/>
+<rect x="0" y="0" width="1500" height="6" fill="#007763"/>
+<text x="40" y="40" font-size="16" fill="#007763" text-anchor="start" font-weight="700">COOPERATIVE DOWNLINK    /    MR-TTS</text>
+<text x="1460" y="40" font-size="16" fill="#41586B" text-anchor="end" font-weight="700">OPTIMIZATION BOUNDS    /    96 PAIRS</text>
+<text x="40" y="83" font-size="34" fill="#102F43" text-anchor="start" font-weight="700">The single-spacecraft array can change which design wins</text>
+<text x="40" y="117" font-size="19" fill="#41586B" text-anchor="start" font-weight="400">Minimum linear SINR ratio   =   three spacecraft at 50 W each   /   one at 150 W      ·      Six users      ·      25 control phases per user</text>
+<line x1="43.00000" y1="153.00000" x2="81.00000" y2="153.00000" stroke="#115B91" stroke-width="2.5"/>
+<circle id="example-a" cx="62.00000" cy="153.00000" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<text x="94" y="159" font-size="17" fill="#102F43" text-anchor="start" font-weight="700">6 x 8 array</text>
+<line x1="232.00000" y1="153.00000" x2="270.00000" y2="153.00000" stroke="#B54A18" stroke-width="2.5"/>
+<circle id="example-b" cx="251.00000" cy="153.00000" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<text x="283" y="159" font-size="17" fill="#102F43" text-anchor="start" font-weight="700">4 x 12 array</text>
+<line x1="467.00000" y1="141.00000" x2="467.00000" y2="163.00000" stroke="#41586B" stroke-width="2"/>
+<line x1="460.00000" y1="141.00000" x2="474.00000" y2="141.00000" stroke="#41586B" stroke-width="2"/>
+<line x1="460.00000" y1="163.00000" x2="474.00000" y2="163.00000" stroke="#41586B" stroke-width="2"/>
+<text x="488" y="159" font-size="17" fill="#41586B" text-anchor="start" font-weight="400">Vertical bars bound the optimum ratio</text>
+<text x="1460" y="159" font-size="17" fill="#007763" text-anchor="end" font-weight="700">Above 1 favors three spacecraft</text>
+<rect x="34" y="182" width="704" height="370" fill="#FFFFFF"/>
+<text x="57" y="217" font-size="21" fill="#007763" text-anchor="start" font-weight="700">A</text>
+<text x="96" y="217" font-size="21" fill="#102F43" text-anchor="start" font-weight="700">LEO K = 0 dB</text>
+<text x="714" y="217" font-size="18" fill="#41586B" text-anchor="end" font-weight="400">Single LEO latitude 1.25 deg</text>
+<line x1="95.00000" y1="484.00000" x2="722.00000" y2="484.00000" stroke="#007763" stroke-width="1.8"/>
+<text x="83" y="489.0" font-size="16" fill="#007763" text-anchor="end" font-weight="400">1</text>
+<line x1="95.00000" y1="444.66667" x2="722.00000" y2="444.66667" stroke="#D9E3E8" stroke-width="1.0"/>
+<text x="83" y="449.6667" font-size="16" fill="#41586B" text-anchor="end" font-weight="400">2</text>
+<line x1="95.00000" y1="405.33333" x2="722.00000" y2="405.33333" stroke="#D9E3E8" stroke-width="1.0"/>
+<text x="83" y="410.3333" font-size="16" fill="#41586B" text-anchor="end" font-weight="400">3</text>
+<line x1="95.00000" y1="366.00000" x2="722.00000" y2="366.00000" stroke="#D9E3E8" stroke-width="1.0"/>
+<text x="83" y="371.0" font-size="16" fill="#41586B" text-anchor="end" font-weight="400">4</text>
+<line x1="95.00000" y1="326.66667" x2="722.00000" y2="326.66667" stroke="#D9E3E8" stroke-width="1.0"/>
+<text x="83" y="331.6667" font-size="16" fill="#41586B" text-anchor="end" font-weight="400">5</text>
+<line x1="95.00000" y1="287.33333" x2="722.00000" y2="287.33333" stroke="#D9E3E8" stroke-width="1.0"/>
+<text x="83" y="292.3333" font-size="16" fill="#41586B" text-anchor="end" font-weight="400">6</text>
+<line x1="95.00000" y1="248.00000" x2="722.00000" y2="248.00000" stroke="#D9E3E8" stroke-width="1.0"/>
+<text x="83" y="253.0" font-size="16" fill="#41586B" text-anchor="end" font-weight="400">7</text>
+<text x="117" y="509" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.01</text>
+<text x="170" y="509" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.02</text>
+<text x="223" y="509" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.03</text>
+<text x="276" y="509" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.04</text>
+<text x="329" y="509" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.05</text>
+<text x="382" y="509" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.06</text>
+<text x="435" y="509" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.07</text>
+<text x="488" y="509" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.08</text>
+<text x="541" y="509" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.09</text>
+<text x="594" y="509" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.10</text>
+<text x="647" y="509" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.11</text>
+<text x="700" y="509" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.12</text>
+<text x="399" y="537" font-size="16" fill="#41586B" text-anchor="middle" font-weight="400">Protected-station limit / receiver noise</text>
+<polyline id="curve-0-6" points="117.00000,273.40330 170.00000,310.69364 223.00000,337.12985 276.00000,356.85557 329.00000,372.14056 382.00000,384.33356 435.00000,394.28692 488.00000,402.56585 541.00000,410.56171 594.00000,419.63362 647.00000,427.13817 700.00000,433.39133" fill="none" stroke="#115B91" stroke-width="2.3"/>
+<line id="range-S000" x1="117.00000" y1="268.09810" x2="117.00000" y2="275.50853" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S000" x1="110.00000" y1="268.09810" x2="124.00000" y2="268.09810" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S000" x1="110.00000" y1="275.50853" x2="124.00000" y2="275.50853" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S000" cx="117.00000" cy="273.40330" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<line id="range-S004" x1="170.00000" y1="305.21390" x2="170.00000" y2="312.41781" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S004" x1="163.00000" y1="305.21390" x2="177.00000" y2="305.21390" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S004" x1="163.00000" y1="312.41781" x2="177.00000" y2="312.41781" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S004" cx="170.00000" cy="310.69364" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<line id="range-S008" x1="223.00000" y1="330.47738" x2="223.00000" y2="338.61921" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S008" x1="216.00000" y1="330.47738" x2="230.00000" y2="330.47738" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S008" x1="216.00000" y1="338.61921" x2="230.00000" y2="338.61921" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S008" cx="223.00000" cy="337.12985" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<line id="range-S012" x1="276.00000" y1="349.22553" x2="276.00000" y2="358.20550" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S012" x1="269.00000" y1="349.22553" x2="283.00000" y2="349.22553" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S012" x1="269.00000" y1="358.20550" x2="283.00000" y2="358.20550" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S012" cx="276.00000" cy="356.85557" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<line id="range-S016" x1="329.00000" y1="363.75942" x2="329.00000" y2="373.36623" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S016" x1="322.00000" y1="363.75942" x2="336.00000" y2="363.75942" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S016" x1="322.00000" y1="373.36623" x2="336.00000" y2="373.36623" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S016" cx="329.00000" cy="372.14056" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<line id="range-S020" x1="382.00000" y1="375.41755" x2="382.00000" y2="385.45712" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S020" x1="375.00000" y1="375.41755" x2="389.00000" y2="375.41755" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S020" x1="375.00000" y1="385.45712" x2="389.00000" y2="385.45712" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S020" cx="382.00000" cy="384.33356" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<line id="range-S024" x1="435.00000" y1="385.00329" x2="435.00000" y2="395.33879" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S024" x1="428.00000" y1="385.00329" x2="442.00000" y2="385.00329" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S024" x1="428.00000" y1="395.33879" x2="442.00000" y2="395.33879" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S024" cx="435.00000" cy="394.28692" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<line id="range-S028" x1="488.00000" y1="393.12277" x2="488.00000" y2="403.55276" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S028" x1="481.00000" y1="393.12277" x2="495.00000" y2="393.12277" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S028" x1="481.00000" y1="403.55276" x2="495.00000" y2="403.55276" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S028" cx="488.00000" cy="402.56585" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<line id="range-S032" x1="541.00000" y1="399.99833" x2="541.00000" y2="411.49163" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S032" x1="534.00000" y1="399.99833" x2="548.00000" y2="399.99833" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S032" x1="534.00000" y1="411.49163" x2="548.00000" y2="411.49163" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S032" cx="541.00000" cy="410.56171" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<line id="range-S036" x1="594.00000" y1="409.07821" x2="594.00000" y2="420.49509" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S036" x1="587.00000" y1="409.07821" x2="601.00000" y2="409.07821" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S036" x1="587.00000" y1="420.49509" x2="601.00000" y2="420.49509" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S036" cx="594.00000" cy="419.63362" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<line id="range-S040" x1="647.00000" y1="417.34595" x2="647.00000" y2="427.94529" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S040" x1="640.00000" y1="417.34595" x2="654.00000" y2="417.34595" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S040" x1="640.00000" y1="427.94529" x2="654.00000" y2="427.94529" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S040" cx="647.00000" cy="427.13817" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<line id="range-S044" x1="700.00000" y1="424.23503" x2="700.00000" y2="434.15013" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S044" x1="693.00000" y1="424.23503" x2="707.00000" y2="424.23503" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S044" x1="693.00000" y1="434.15013" x2="707.00000" y2="434.15013" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S044" cx="700.00000" cy="433.39133" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<polyline id="curve-0-4" points="117.00000,310.62534 170.00000,342.02543 223.00000,364.28716 276.00000,380.89925 329.00000,393.77266 382.00000,404.04290 435.00000,412.42755 488.00000,419.40244 541.00000,426.15878 594.00000,433.86654 647.00000,440.24415 700.00000,445.55877" fill="none" stroke="#B54A18" stroke-width="2.3"/>
+<line id="range-S001" x1="117.00000" y1="306.11025" x2="117.00000" y2="311.80150" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S001" x1="110.00000" y1="306.11025" x2="124.00000" y2="306.11025" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S001" x1="110.00000" y1="311.80150" x2="124.00000" y2="311.80150" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S001" cx="117.00000" cy="310.62534" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<line id="range-S005" x1="170.00000" y1="337.35311" x2="170.00000" y2="343.02865" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S005" x1="163.00000" y1="337.35311" x2="177.00000" y2="337.35311" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S005" x1="163.00000" y1="343.02865" x2="177.00000" y2="343.02865" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S005" cx="170.00000" cy="342.02543" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<line id="range-S009" x1="223.00000" y1="358.60494" x2="223.00000" y2="365.16858" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S009" x1="216.00000" y1="358.60494" x2="230.00000" y2="358.60494" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S009" x1="216.00000" y1="365.16858" x2="230.00000" y2="365.16858" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S009" cx="223.00000" cy="364.28716" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<line id="range-S013" x1="276.00000" y1="374.37119" x2="276.00000" y2="381.69307" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S013" x1="269.00000" y1="374.37119" x2="283.00000" y2="374.37119" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S013" x1="269.00000" y1="381.69307" x2="283.00000" y2="381.69307" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S013" cx="276.00000" cy="380.89925" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<line id="range-S017" x1="329.00000" y1="386.59067" x2="329.00000" y2="394.49376" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S017" x1="322.00000" y1="386.59067" x2="336.00000" y2="386.59067" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S017" x1="322.00000" y1="394.49376" x2="336.00000" y2="394.49376" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S017" cx="329.00000" cy="393.77266" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<line id="range-S021" x1="382.00000" y1="396.39113" x2="382.00000" y2="404.71512" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S021" x1="375.00000" y1="396.39113" x2="389.00000" y2="396.39113" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S021" x1="375.00000" y1="404.71512" x2="389.00000" y2="404.71512" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S021" cx="382.00000" cy="404.04290" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<line id="range-S025" x1="435.00000" y1="404.44896" x2="435.00000" y2="413.05623" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S025" x1="428.00000" y1="404.44896" x2="442.00000" y2="404.44896" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S025" x1="428.00000" y1="413.05623" x2="442.00000" y2="413.05623" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S025" cx="435.00000" cy="412.42755" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<line id="range-S029" x1="488.00000" y1="411.27585" x2="488.00000" y2="419.99565" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S029" x1="481.00000" y1="411.27585" x2="495.00000" y2="411.27585" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S029" x1="481.00000" y1="419.99565" x2="495.00000" y2="419.99565" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S029" cx="488.00000" cy="419.40244" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<line id="range-S033" x1="541.00000" y1="417.05640" x2="541.00000" y2="426.71451" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S033" x1="534.00000" y1="417.05640" x2="548.00000" y2="417.05640" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S033" x1="534.00000" y1="426.71451" x2="548.00000" y2="426.71451" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S033" cx="541.00000" cy="426.15878" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<line id="range-S037" x1="594.00000" y1="424.75987" x2="594.00000" y2="434.38413" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S037" x1="587.00000" y1="424.75987" x2="601.00000" y2="424.75987" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S037" x1="587.00000" y1="434.38413" x2="601.00000" y2="434.38413" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S037" cx="594.00000" cy="433.86654" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<line id="range-S041" x1="647.00000" y1="431.78606" x2="647.00000" y2="440.73268" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S041" x1="640.00000" y1="431.78606" x2="654.00000" y2="431.78606" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S041" x1="640.00000" y1="440.73268" x2="654.00000" y2="440.73268" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S041" cx="647.00000" cy="440.24415" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<line id="range-S045" x1="700.00000" y1="437.64114" x2="700.00000" y2="446.01483" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S045" x1="693.00000" y1="437.64114" x2="707.00000" y2="437.64114" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S045" x1="693.00000" y1="446.01483" x2="707.00000" y2="446.01483" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S045" cx="700.00000" cy="445.55877" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<rect x="762" y="182" width="704" height="370" fill="#FFFFFF"/>
+<text x="785" y="217" font-size="21" fill="#007763" text-anchor="start" font-weight="700">B</text>
+<text x="824" y="217" font-size="21" fill="#102F43" text-anchor="start" font-weight="700">LEO K = 0 dB</text>
+<text x="1442" y="217" font-size="18" fill="#41586B" text-anchor="end" font-weight="400">Single LEO latitude 2.5 deg</text>
+<line x1="823.00000" y1="484.00000" x2="1450.00000" y2="484.00000" stroke="#D9E3E8" stroke-width="1.0"/>
+<text x="811" y="489.0" font-size="16" fill="#41586B" text-anchor="end" font-weight="400">0.4</text>
+<line x1="823.00000" y1="444.66667" x2="1450.00000" y2="444.66667" stroke="#D9E3E8" stroke-width="1.0"/>
+<text x="811" y="449.6667" font-size="16" fill="#41586B" text-anchor="end" font-weight="400">0.5</text>
+<line x1="823.00000" y1="405.33333" x2="1450.00000" y2="405.33333" stroke="#D9E3E8" stroke-width="1.0"/>
+<text x="811" y="410.3333" font-size="16" fill="#41586B" text-anchor="end" font-weight="400">0.6</text>
+<line x1="823.00000" y1="366.00000" x2="1450.00000" y2="366.00000" stroke="#D9E3E8" stroke-width="1.0"/>
+<text x="811" y="371.0" font-size="16" fill="#41586B" text-anchor="end" font-weight="400">0.7</text>
+<line x1="823.00000" y1="326.66667" x2="1450.00000" y2="326.66667" stroke="#D9E3E8" stroke-width="1.0"/>
+<text x="811" y="331.6667" font-size="16" fill="#41586B" text-anchor="end" font-weight="400">0.8</text>
+<line x1="823.00000" y1="287.33333" x2="1450.00000" y2="287.33333" stroke="#D9E3E8" stroke-width="1.0"/>
+<text x="811" y="292.3333" font-size="16" fill="#41586B" text-anchor="end" font-weight="400">0.9</text>
+<line x1="823.00000" y1="248.00000" x2="1450.00000" y2="248.00000" stroke="#007763" stroke-width="1.8"/>
+<text x="811" y="253.0" font-size="16" fill="#007763" text-anchor="end" font-weight="400">1</text>
+<text x="845" y="509" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.01</text>
+<text x="898" y="509" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.02</text>
+<text x="951" y="509" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.03</text>
+<text x="1004" y="509" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.04</text>
+<text x="1057" y="509" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.05</text>
+<text x="1110" y="509" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.06</text>
+<text x="1163" y="509" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.07</text>
+<text x="1216" y="509" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.08</text>
+<text x="1269" y="509" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.09</text>
+<text x="1322" y="509" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.10</text>
+<text x="1375" y="509" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.11</text>
+<text x="1428" y="509" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.12</text>
+<text x="1127" y="537" font-size="16" fill="#41586B" text-anchor="middle" font-weight="400">Protected-station limit / receiver noise</text>
+<polyline id="curve-1-6" points="845.00000,391.14362 898.00000,405.24911 951.00000,414.54956 1004.00000,421.06264 1057.00000,425.83796 1110.00000,429.46777 1163.00000,432.30809 1216.00000,434.58417 1269.00000,438.24846 1322.00000,446.45534 1375.00000,454.07499 1428.00000,460.44454" fill="none" stroke="#115B91" stroke-width="2.3"/>
+<line id="range-S002" x1="845.00000" y1="385.83291" x2="845.00000" y2="391.41598" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S002" x1="838.00000" y1="385.83291" x2="852.00000" y2="385.83291" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S002" x1="838.00000" y1="391.41598" x2="852.00000" y2="391.41598" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S002" cx="845.00000" cy="391.14362" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<line id="range-S006" x1="898.00000" y1="399.16519" x2="898.00000" y2="405.63625" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S006" x1="891.00000" y1="399.16519" x2="905.00000" y2="399.16519" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S006" x1="891.00000" y1="405.63625" x2="905.00000" y2="405.63625" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S006" cx="898.00000" cy="405.24911" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<line id="range-S010" x1="951.00000" y1="406.44728" x2="951.00000" y2="415.02420" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S010" x1="944.00000" y1="406.44728" x2="958.00000" y2="406.44728" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S010" x1="944.00000" y1="415.02420" x2="958.00000" y2="415.02420" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S010" cx="951.00000" cy="414.54956" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<line id="range-S014" x1="1004.00000" y1="410.96715" x2="1004.00000" y2="421.60546" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S014" x1="997.00000" y1="410.96715" x2="1011.00000" y2="410.96715" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S014" x1="997.00000" y1="421.60546" x2="1011.00000" y2="421.60546" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S014" cx="1004.00000" cy="421.06264" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<line id="range-S018" x1="1057.00000" y1="413.89231" x2="1057.00000" y2="426.43493" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S018" x1="1050.00000" y1="413.89231" x2="1064.00000" y2="413.89231" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S018" x1="1050.00000" y1="426.43493" x2="1064.00000" y2="426.43493" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S018" cx="1057.00000" cy="425.83796" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<line id="range-S022" x1="1110.00000" y1="415.87785" x2="1110.00000" y2="430.10846" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S022" x1="1103.00000" y1="415.87785" x2="1117.00000" y2="415.87785" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S022" x1="1103.00000" y1="430.10846" x2="1117.00000" y2="430.10846" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S022" cx="1110.00000" cy="429.46777" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<line id="range-S026" x1="1163.00000" y1="417.27077" x2="1163.00000" y2="432.98463" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S026" x1="1156.00000" y1="417.27077" x2="1170.00000" y2="417.27077" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S026" x1="1156.00000" y1="432.98463" x2="1170.00000" y2="432.98463" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S026" cx="1163.00000" cy="432.30809" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<line id="range-S030" x1="1216.00000" y1="418.41799" x2="1216.00000" y2="435.29050" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S030" x1="1209.00000" y1="418.41799" x2="1223.00000" y2="418.41799" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S030" x1="1209.00000" y1="435.29050" x2="1223.00000" y2="435.29050" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S030" cx="1216.00000" cy="434.58417" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<line id="range-S034" x1="1269.00000" y1="419.22540" x2="1269.00000" y2="438.97337" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S034" x1="1262.00000" y1="419.22540" x2="1276.00000" y2="419.22540" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S034" x1="1262.00000" y1="438.97337" x2="1276.00000" y2="438.97337" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S034" cx="1269.00000" cy="438.24846" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<line id="range-S038" x1="1322.00000" y1="426.61904" x2="1322.00000" y2="447.11230" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S038" x1="1315.00000" y1="426.61904" x2="1329.00000" y2="426.61904" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S038" x1="1315.00000" y1="447.11230" x2="1329.00000" y2="447.11230" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S038" cx="1322.00000" cy="446.45534" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<line id="range-S042" x1="1375.00000" y1="435.01297" x2="1375.00000" y2="454.72408" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S042" x1="1368.00000" y1="435.01297" x2="1382.00000" y2="435.01297" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S042" x1="1368.00000" y1="454.72408" x2="1382.00000" y2="454.72408" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S042" cx="1375.00000" cy="454.07499" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<line id="range-S046" x1="1428.00000" y1="442.02965" x2="1428.00000" y2="461.08635" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S046" x1="1421.00000" y1="442.02965" x2="1435.00000" y2="442.02965" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S046" x1="1421.00000" y1="461.08635" x2="1435.00000" y2="461.08635" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S046" cx="1428.00000" cy="460.44454" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<polyline id="curve-1-4" points="845.00000,376.30348 898.00000,391.45614 951.00000,401.58750 1004.00000,408.77538 1057.00000,414.10822 1110.00000,418.20527 1163.00000,421.44204 1216.00000,424.05817 1269.00000,428.10705 1322.00000,436.10460 1375.00000,442.77547 1428.00000,448.31259" fill="none" stroke="#B54A18" stroke-width="2.3"/>
+<line id="range-S003" x1="845.00000" y1="370.67776" x2="845.00000" y2="376.55668" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S003" x1="838.00000" y1="370.67776" x2="852.00000" y2="370.67776" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S003" x1="838.00000" y1="376.55668" x2="852.00000" y2="376.55668" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S003" cx="845.00000" cy="376.30348" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<line id="range-S007" x1="898.00000" y1="385.01678" x2="898.00000" y2="391.78254" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S007" x1="891.00000" y1="385.01678" x2="905.00000" y2="385.01678" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S007" x1="891.00000" y1="391.78254" x2="905.00000" y2="391.78254" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S007" cx="898.00000" cy="391.45614" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<line id="range-S011" x1="951.00000" y1="393.02213" x2="951.00000" y2="401.97249" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S011" x1="944.00000" y1="393.02213" x2="958.00000" y2="393.02213" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S011" x1="944.00000" y1="401.97249" x2="958.00000" y2="401.97249" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S011" cx="951.00000" cy="401.58750" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<line id="range-S015" x1="1004.00000" y1="398.11674" x2="1004.00000" y2="409.20759" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S015" x1="997.00000" y1="398.11674" x2="1011.00000" y2="398.11674" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S015" x1="997.00000" y1="409.20759" x2="1011.00000" y2="409.20759" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S015" cx="1004.00000" cy="408.77538" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<line id="range-S019" x1="1057.00000" y1="401.51235" x2="1057.00000" y2="414.57870" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S019" x1="1050.00000" y1="401.51235" x2="1064.00000" y2="401.51235" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S019" x1="1050.00000" y1="414.57870" x2="1064.00000" y2="414.57870" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S019" cx="1057.00000" cy="414.10822" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<line id="range-S023" x1="1110.00000" y1="403.89293" x2="1110.00000" y2="418.70615" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S023" x1="1103.00000" y1="403.89293" x2="1117.00000" y2="403.89293" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S023" x1="1103.00000" y1="418.70615" x2="1117.00000" y2="418.70615" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S023" cx="1110.00000" cy="418.20527" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<line id="range-S027" x1="1163.00000" y1="405.62301" x2="1163.00000" y2="421.96753" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S027" x1="1156.00000" y1="405.62301" x2="1170.00000" y2="405.62301" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S027" x1="1156.00000" y1="421.96753" x2="1170.00000" y2="421.96753" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S027" cx="1163.00000" cy="421.44204" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<line id="range-S031" x1="1216.00000" y1="407.06894" x2="1216.00000" y2="424.60390" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S031" x1="1209.00000" y1="407.06894" x2="1223.00000" y2="407.06894" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S031" x1="1209.00000" y1="424.60390" x2="1223.00000" y2="424.60390" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S031" cx="1216.00000" cy="424.05817" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<line id="range-S035" x1="1269.00000" y1="408.13404" x2="1269.00000" y2="428.66470" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S035" x1="1262.00000" y1="408.13404" x2="1276.00000" y2="408.13404" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S035" x1="1262.00000" y1="428.66470" x2="1276.00000" y2="428.66470" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S035" cx="1269.00000" cy="428.10705" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<line id="range-S039" x1="1322.00000" y1="415.21471" x2="1322.00000" y2="436.65957" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S039" x1="1315.00000" y1="415.21471" x2="1329.00000" y2="415.21471" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S039" x1="1315.00000" y1="436.65957" x2="1329.00000" y2="436.65957" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S039" cx="1322.00000" cy="436.10460" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<line id="range-S043" x1="1375.00000" y1="422.56322" x2="1375.00000" y2="443.32767" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S043" x1="1368.00000" y1="422.56322" x2="1382.00000" y2="422.56322" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S043" x1="1368.00000" y1="443.32767" x2="1382.00000" y2="443.32767" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S043" cx="1375.00000" cy="442.77547" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<line id="range-S047" x1="1428.00000" y1="428.66264" x2="1428.00000" y2="448.86233" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S047" x1="1421.00000" y1="428.66264" x2="1435.00000" y2="428.66264" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S047" x1="1421.00000" y1="448.86233" x2="1435.00000" y2="448.86233" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S047" cx="1428.00000" cy="448.31259" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<rect x="34" y="568" width="704" height="370" fill="#FFFFFF"/>
+<text x="57" y="603" font-size="21" fill="#007763" text-anchor="start" font-weight="700">C</text>
+<text x="96" y="603" font-size="21" fill="#102F43" text-anchor="start" font-weight="700">LEO K = 20 dB</text>
+<text x="714" y="603" font-size="18" fill="#41586B" text-anchor="end" font-weight="400">Single LEO latitude 1.25 deg</text>
+<line x1="95.00000" y1="870.00000" x2="722.00000" y2="870.00000" stroke="#D9E3E8" stroke-width="1.0"/>
+<text x="83" y="875.0" font-size="16" fill="#41586B" text-anchor="end" font-weight="400">10</text>
+<line x1="95.00000" y1="830.66667" x2="722.00000" y2="830.66667" stroke="#D9E3E8" stroke-width="1.0"/>
+<text x="83" y="835.6667" font-size="16" fill="#41586B" text-anchor="end" font-weight="400">12</text>
+<line x1="95.00000" y1="791.33333" x2="722.00000" y2="791.33333" stroke="#D9E3E8" stroke-width="1.0"/>
+<text x="83" y="796.3333" font-size="16" fill="#41586B" text-anchor="end" font-weight="400">14</text>
+<line x1="95.00000" y1="752.00000" x2="722.00000" y2="752.00000" stroke="#D9E3E8" stroke-width="1.0"/>
+<text x="83" y="757.0" font-size="16" fill="#41586B" text-anchor="end" font-weight="400">16</text>
+<line x1="95.00000" y1="712.66667" x2="722.00000" y2="712.66667" stroke="#D9E3E8" stroke-width="1.0"/>
+<text x="83" y="717.6667" font-size="16" fill="#41586B" text-anchor="end" font-weight="400">18</text>
+<line x1="95.00000" y1="673.33333" x2="722.00000" y2="673.33333" stroke="#D9E3E8" stroke-width="1.0"/>
+<text x="83" y="678.3333" font-size="16" fill="#41586B" text-anchor="end" font-weight="400">20</text>
+<line x1="95.00000" y1="634.00000" x2="722.00000" y2="634.00000" stroke="#D9E3E8" stroke-width="1.0"/>
+<text x="83" y="639.0" font-size="16" fill="#41586B" text-anchor="end" font-weight="400">22</text>
+<text x="117" y="895" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.01</text>
+<text x="170" y="895" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.02</text>
+<text x="223" y="895" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.03</text>
+<text x="276" y="895" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.04</text>
+<text x="329" y="895" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.05</text>
+<text x="382" y="895" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.06</text>
+<text x="435" y="895" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.07</text>
+<text x="488" y="895" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.08</text>
+<text x="541" y="895" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.09</text>
+<text x="594" y="895" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.10</text>
+<text x="647" y="895" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.11</text>
+<text x="700" y="895" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.12</text>
+<text x="399" y="923" font-size="16" fill="#41586B" text-anchor="middle" font-weight="400">Protected-station limit / receiver noise</text>
+<polyline id="curve-2-6" points="117.00000,796.89032 170.00000,780.19735 223.00000,764.87259 276.00000,750.81708 329.00000,737.93131 382.00000,726.11673 435.00000,715.27776 488.00000,705.32349 541.00000,696.16876 594.00000,687.73487 647.00000,679.94977 700.00000,679.57285" fill="none" stroke="#115B91" stroke-width="2.3"/>
+<line id="range-S048" x1="117.00000" y1="796.57274" x2="117.00000" y2="797.15398" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S048" x1="110.00000" y1="796.57274" x2="124.00000" y2="796.57274" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S048" x1="110.00000" y1="797.15398" x2="124.00000" y2="797.15398" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S048" cx="117.00000" cy="796.89032" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<line id="range-S052" x1="170.00000" y1="779.54196" x2="170.00000" y2="780.54714" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S052" x1="163.00000" y1="779.54196" x2="177.00000" y2="779.54196" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S052" x1="163.00000" y1="780.54714" x2="177.00000" y2="780.54714" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S052" cx="170.00000" cy="780.19735" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<line id="range-S056" x1="223.00000" y1="763.84980" x2="223.00000" y2="765.30352" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S056" x1="216.00000" y1="763.84980" x2="230.00000" y2="763.84980" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S056" x1="216.00000" y1="765.30352" x2="230.00000" y2="765.30352" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S056" cx="223.00000" cy="764.87259" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<line id="range-S060" x1="276.00000" y1="749.45345" x2="276.00000" y2="751.32430" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S060" x1="269.00000" y1="749.45345" x2="283.00000" y2="749.45345" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S060" x1="269.00000" y1="751.32430" x2="283.00000" y2="751.32430" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S060" cx="276.00000" cy="750.81708" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<line id="range-S064" x1="329.00000" y1="736.18640" x2="329.00000" y2="738.51012" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S064" x1="322.00000" y1="736.18640" x2="336.00000" y2="736.18640" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S064" x1="322.00000" y1="738.51012" x2="336.00000" y2="738.51012" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S064" cx="329.00000" cy="737.93131" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<line id="range-S068" x1="382.00000" y1="723.85287" x2="382.00000" y2="726.76264" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S068" x1="375.00000" y1="723.85287" x2="389.00000" y2="723.85287" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S068" x1="375.00000" y1="726.76264" x2="389.00000" y2="726.76264" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S068" cx="382.00000" cy="726.11673" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<line id="range-S072" x1="435.00000" y1="712.51487" x2="435.00000" y2="715.98653" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S072" x1="428.00000" y1="712.51487" x2="442.00000" y2="712.51487" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S072" x1="428.00000" y1="715.98653" x2="442.00000" y2="715.98653" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S072" cx="435.00000" cy="715.27776" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<line id="range-S076" x1="488.00000" y1="702.07298" x2="488.00000" y2="706.09113" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S076" x1="481.00000" y1="702.07298" x2="495.00000" y2="702.07298" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S076" x1="481.00000" y1="706.09113" x2="495.00000" y2="706.09113" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S076" cx="488.00000" cy="705.32349" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<line id="range-S080" x1="541.00000" y1="692.41213" x2="541.00000" y2="696.99158" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S080" x1="534.00000" y1="692.41213" x2="548.00000" y2="692.41213" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S080" x1="534.00000" y1="696.99158" x2="548.00000" y2="696.99158" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S080" cx="541.00000" cy="696.16876" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<line id="range-S084" x1="594.00000" y1="683.51511" x2="594.00000" y2="688.60939" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S084" x1="587.00000" y1="683.51511" x2="601.00000" y2="683.51511" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S084" x1="587.00000" y1="688.60939" x2="601.00000" y2="688.60939" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S084" cx="594.00000" cy="687.73487" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<line id="range-S088" x1="647.00000" y1="675.31745" x2="647.00000" y2="680.87279" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S088" x1="640.00000" y1="675.31745" x2="654.00000" y2="675.31745" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S088" x1="640.00000" y1="680.87279" x2="654.00000" y2="680.87279" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S088" cx="647.00000" cy="679.94977" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<line id="range-S092" x1="700.00000" y1="673.37832" x2="700.00000" y2="680.52461" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S092" x1="693.00000" y1="673.37832" x2="707.00000" y2="673.37832" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S092" x1="693.00000" y1="680.52461" x2="707.00000" y2="680.52461" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S092" cx="700.00000" cy="679.57285" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<polyline id="curve-2-4" points="117.00000,845.74499 170.00000,834.30172 223.00000,823.94410 276.00000,814.56028 329.00000,806.05160 382.00000,798.32848 435.00000,791.30907 488.00000,784.91871 541.00000,779.08966 594.00000,773.76083 647.00000,768.87744 700.00000,769.62761" fill="none" stroke="#B54A18" stroke-width="2.3"/>
+<line id="range-S049" x1="117.00000" y1="845.48493" x2="117.00000" y2="845.83679" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S049" x1="110.00000" y1="845.48493" x2="124.00000" y2="845.48493" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S049" x1="110.00000" y1="845.83679" x2="124.00000" y2="845.83679" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S049" cx="117.00000" cy="845.74499" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<line id="range-S053" x1="170.00000" y1="833.77012" x2="170.00000" y2="834.42520" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S053" x1="163.00000" y1="833.77012" x2="177.00000" y2="833.77012" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S053" x1="163.00000" y1="834.42520" x2="177.00000" y2="834.42520" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S053" cx="170.00000" cy="834.30172" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<line id="range-S057" x1="223.00000" y1="823.12151" x2="223.00000" y2="824.09705" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S057" x1="216.00000" y1="823.12151" x2="230.00000" y2="823.12151" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S057" x1="216.00000" y1="824.09705" x2="230.00000" y2="824.09705" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S057" cx="223.00000" cy="823.94410" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<line id="range-S061" x1="276.00000" y1="813.47185" x2="276.00000" y2="814.74074" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S061" x1="269.00000" y1="813.47185" x2="283.00000" y2="813.47185" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S061" x1="269.00000" y1="814.74074" x2="283.00000" y2="814.74074" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S061" cx="276.00000" cy="814.56028" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<line id="range-S065" x1="329.00000" y1="804.66827" x2="329.00000" y2="806.25773" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S065" x1="322.00000" y1="804.66827" x2="336.00000" y2="804.66827" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S065" x1="322.00000" y1="806.25773" x2="336.00000" y2="806.25773" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S065" cx="329.00000" cy="806.05160" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<line id="range-S069" x1="382.00000" y1="796.54466" x2="382.00000" y2="798.55860" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S069" x1="375.00000" y1="796.54466" x2="389.00000" y2="796.54466" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S069" x1="375.00000" y1="798.55860" x2="389.00000" y2="798.55860" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S069" cx="382.00000" cy="798.32848" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<line id="range-S073" x1="435.00000" y1="789.14399" x2="435.00000" y2="791.56160" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S073" x1="428.00000" y1="789.14399" x2="442.00000" y2="789.14399" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S073" x1="428.00000" y1="791.56160" x2="442.00000" y2="791.56160" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S073" cx="435.00000" cy="791.30907" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<line id="range-S077" x1="488.00000" y1="782.38420" x2="488.00000" y2="785.19218" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S077" x1="481.00000" y1="782.38420" x2="495.00000" y2="782.38420" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S077" x1="481.00000" y1="785.19218" x2="495.00000" y2="785.19218" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S077" cx="488.00000" cy="784.91871" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<line id="range-S081" x1="541.00000" y1="776.17380" x2="541.00000" y2="779.38272" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S081" x1="534.00000" y1="776.17380" x2="548.00000" y2="776.17380" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S081" x1="534.00000" y1="779.38272" x2="548.00000" y2="779.38272" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S081" cx="541.00000" cy="779.08966" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<line id="range-S085" x1="594.00000" y1="770.49905" x2="594.00000" y2="774.07224" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S085" x1="587.00000" y1="770.49905" x2="601.00000" y2="770.49905" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S085" x1="587.00000" y1="774.07224" x2="601.00000" y2="774.07224" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S085" cx="594.00000" cy="773.76083" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<line id="range-S089" x1="647.00000" y1="765.31035" x2="647.00000" y2="769.20604" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S089" x1="640.00000" y1="765.31035" x2="654.00000" y2="765.31035" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S089" x1="640.00000" y1="769.20604" x2="654.00000" y2="769.20604" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S089" cx="647.00000" cy="768.87744" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<line id="range-S093" x1="700.00000" y1="764.87420" x2="700.00000" y2="769.96635" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S093" x1="693.00000" y1="764.87420" x2="707.00000" y2="764.87420" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S093" x1="693.00000" y1="769.96635" x2="707.00000" y2="769.96635" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S093" cx="700.00000" cy="769.62761" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<rect x="762" y="568" width="704" height="370" fill="#FFFFFF"/>
+<text x="785" y="603" font-size="21" fill="#007763" text-anchor="start" font-weight="700">D</text>
+<text x="824" y="603" font-size="21" fill="#102F43" text-anchor="start" font-weight="700">LEO K = 20 dB</text>
+<text x="1442" y="603" font-size="18" fill="#41586B" text-anchor="end" font-weight="400">Single LEO latitude 2.5 deg</text>
+<line x1="823.00000" y1="870.00000" x2="1450.00000" y2="870.00000" stroke="#D9E3E8" stroke-width="1.0"/>
+<text x="811" y="875.0" font-size="16" fill="#41586B" text-anchor="end" font-weight="400">0.7</text>
+<line x1="823.00000" y1="836.28571" x2="1450.00000" y2="836.28571" stroke="#D9E3E8" stroke-width="1.0"/>
+<text x="811" y="841.2857" font-size="16" fill="#41586B" text-anchor="end" font-weight="400">0.8</text>
+<line x1="823.00000" y1="802.57143" x2="1450.00000" y2="802.57143" stroke="#D9E3E8" stroke-width="1.0"/>
+<text x="811" y="807.5714" font-size="16" fill="#41586B" text-anchor="end" font-weight="400">0.9</text>
+<line x1="823.00000" y1="768.85714" x2="1450.00000" y2="768.85714" stroke="#007763" stroke-width="1.8"/>
+<text x="811" y="773.8571" font-size="16" fill="#007763" text-anchor="end" font-weight="400">1</text>
+<line x1="823.00000" y1="735.14286" x2="1450.00000" y2="735.14286" stroke="#D9E3E8" stroke-width="1.0"/>
+<text x="811" y="740.1429" font-size="16" fill="#41586B" text-anchor="end" font-weight="400">1.1</text>
+<line x1="823.00000" y1="701.42857" x2="1450.00000" y2="701.42857" stroke="#D9E3E8" stroke-width="1.0"/>
+<text x="811" y="706.4286" font-size="16" fill="#41586B" text-anchor="end" font-weight="400">1.2</text>
+<line x1="823.00000" y1="667.71429" x2="1450.00000" y2="667.71429" stroke="#D9E3E8" stroke-width="1.0"/>
+<text x="811" y="672.7143" font-size="16" fill="#41586B" text-anchor="end" font-weight="400">1.3</text>
+<line x1="823.00000" y1="634.00000" x2="1450.00000" y2="634.00000" stroke="#D9E3E8" stroke-width="1.0"/>
+<text x="811" y="639.0" font-size="16" fill="#41586B" text-anchor="end" font-weight="400">1.4</text>
+<text x="845" y="895" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.01</text>
+<text x="898" y="895" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.02</text>
+<text x="951" y="895" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.03</text>
+<text x="1004" y="895" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.04</text>
+<text x="1057" y="895" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.05</text>
+<text x="1110" y="895" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.06</text>
+<text x="1163" y="895" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.07</text>
+<text x="1216" y="895" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.08</text>
+<text x="1269" y="895" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.09</text>
+<text x="1322" y="895" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.10</text>
+<text x="1375" y="895" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.11</text>
+<text x="1428" y="895" font-size="15" fill="#41586B" text-anchor="middle" font-weight="400">0.12</text>
+<text x="1127" y="923" font-size="16" fill="#41586B" text-anchor="middle" font-weight="400">Protected-station limit / receiver noise</text>
+<polyline id="curve-3-6" points="845.00000,779.76080 898.00000,784.78064 951.00000,789.98351 1004.00000,795.28703 1057.00000,800.62237 1110.00000,805.93323 1163.00000,811.17484 1216.00000,816.31255 1269.00000,821.32045 1322.00000,826.17993 1375.00000,830.87837 1428.00000,840.09609" fill="none" stroke="#115B91" stroke-width="2.3"/>
+<line id="range-S050" x1="845.00000" y1="779.37676" x2="845.00000" y2="779.83667" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S050" x1="838.00000" y1="779.37676" x2="852.00000" y2="779.37676" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S050" x1="838.00000" y1="779.83667" x2="852.00000" y2="779.83667" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S050" cx="845.00000" cy="779.76080" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<line id="range-S054" x1="898.00000" y1="784.04575" x2="898.00000" y2="784.90494" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S054" x1="891.00000" y1="784.04575" x2="905.00000" y2="784.04575" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S054" x1="891.00000" y1="784.90494" x2="905.00000" y2="784.90494" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S054" cx="898.00000" cy="784.78064" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<line id="range-S058" x1="951.00000" y1="788.91252" x2="951.00000" y2="790.15385" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S058" x1="944.00000" y1="788.91252" x2="958.00000" y2="788.91252" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S058" x1="944.00000" y1="790.15385" x2="958.00000" y2="790.15385" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S058" cx="951.00000" cy="789.98351" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<line id="range-S062" x1="1004.00000" y1="793.94558" x2="1004.00000" y2="795.50095" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S062" x1="997.00000" y1="793.94558" x2="1011.00000" y2="793.94558" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S062" x1="997.00000" y1="795.50095" x2="1011.00000" y2="795.50095" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S062" cx="1004.00000" cy="795.28703" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<line id="range-S066" x1="1057.00000" y1="799.00145" x2="1057.00000" y2="800.87735" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S066" x1="1050.00000" y1="799.00145" x2="1064.00000" y2="799.00145" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S066" x1="1050.00000" y1="800.87735" x2="1064.00000" y2="800.87735" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S066" cx="1057.00000" cy="800.62237" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<line id="range-S070" x1="1110.00000" y1="803.93849" x2="1110.00000" y2="806.22679" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S070" x1="1103.00000" y1="803.93849" x2="1117.00000" y2="803.93849" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S070" x1="1103.00000" y1="806.22679" x2="1117.00000" y2="806.22679" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S070" cx="1110.00000" cy="805.93323" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<line id="range-S074" x1="1163.00000" y1="808.85669" x2="1163.00000" y2="811.50455" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S074" x1="1156.00000" y1="808.85669" x2="1170.00000" y2="808.85669" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S074" x1="1156.00000" y1="811.50455" x2="1170.00000" y2="811.50455" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S074" cx="1163.00000" cy="811.17484" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<line id="range-S078" x1="1216.00000" y1="813.70663" x2="1216.00000" y2="816.67608" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S078" x1="1209.00000" y1="813.70663" x2="1223.00000" y2="813.70663" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S078" x1="1209.00000" y1="816.67608" x2="1223.00000" y2="816.67608" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S078" cx="1216.00000" cy="816.31255" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<line id="range-S082" x1="1269.00000" y1="818.43397" x2="1269.00000" y2="821.71556" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S082" x1="1262.00000" y1="818.43397" x2="1276.00000" y2="818.43397" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S082" x1="1262.00000" y1="821.71556" x2="1276.00000" y2="821.71556" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S082" cx="1269.00000" cy="821.32045" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<line id="range-S086" x1="1322.00000" y1="823.06387" x2="1322.00000" y2="826.60451" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S086" x1="1315.00000" y1="823.06387" x2="1329.00000" y2="823.06387" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S086" x1="1315.00000" y1="826.60451" x2="1329.00000" y2="826.60451" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S086" cx="1322.00000" cy="826.17993" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<line id="range-S090" x1="1375.00000" y1="827.58281" x2="1375.00000" y2="831.33043" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S090" x1="1368.00000" y1="827.58281" x2="1382.00000" y2="827.58281" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S090" x1="1368.00000" y1="831.33043" x2="1382.00000" y2="831.33043" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S090" cx="1375.00000" cy="830.87837" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<line id="range-S094" x1="1428.00000" y1="835.84092" x2="1428.00000" y2="840.56550" stroke="#115B91" stroke-width="2.0"/>
+<line id="high-S094" x1="1421.00000" y1="835.84092" x2="1435.00000" y2="835.84092" stroke="#115B91" stroke-width="2.0"/>
+<line id="low-S094" x1="1421.00000" y1="840.56550" x2="1435.00000" y2="840.56550" stroke="#115B91" stroke-width="2.0"/>
+<circle id="point-S094" cx="1428.00000" cy="840.09609" r="4" fill="#115B91" stroke="#115B91" stroke-width="2"/>
+<polyline id="curve-3-4" points="845.00000,734.08294 898.00000,719.15946 951.00000,706.71967 1004.00000,696.29278 1057.00000,687.52660 1110.00000,680.14446 1163.00000,673.92249 1216.00000,668.67635 1269.00000,664.25267 1322.00000,660.52301 1375.00000,657.37945 1428.00000,662.54945" fill="none" stroke="#B54A18" stroke-width="2.3"/>
+<line id="range-S051" x1="845.00000" y1="733.64513" x2="845.00000" y2="734.17803" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S051" x1="838.00000" y1="733.64513" x2="852.00000" y2="733.64513" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S051" x1="838.00000" y1="734.17803" x2="852.00000" y2="734.17803" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S051" cx="845.00000" cy="734.08294" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<line id="range-S055" x1="898.00000" y1="718.27444" x2="898.00000" y2="719.30250" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S055" x1="891.00000" y1="718.27444" x2="905.00000" y2="718.27444" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S055" x1="891.00000" y1="719.30250" x2="905.00000" y2="719.30250" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S055" cx="898.00000" cy="719.15946" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<line id="range-S059" x1="951.00000" y1="705.36651" x2="951.00000" y2="706.90329" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S059" x1="944.00000" y1="705.36651" x2="958.00000" y2="705.36651" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S059" x1="944.00000" y1="706.90329" x2="958.00000" y2="706.90329" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S059" cx="951.00000" cy="706.71967" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<line id="range-S063" x1="1004.00000" y1="694.52393" x2="1004.00000" y2="696.51147" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S063" x1="997.00000" y1="694.52393" x2="1011.00000" y2="694.52393" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S063" x1="997.00000" y1="696.51147" x2="1011.00000" y2="696.51147" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S063" cx="1004.00000" cy="696.29278" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<line id="range-S067" x1="1057.00000" y1="685.30538" x2="1057.00000" y2="687.77600" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S067" x1="1050.00000" y1="685.30538" x2="1064.00000" y2="685.30538" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S067" x1="1050.00000" y1="687.77600" x2="1064.00000" y2="687.77600" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S067" cx="1057.00000" cy="687.52660" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<line id="range-S071" x1="1110.00000" y1="677.31351" x2="1110.00000" y2="680.42099" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S071" x1="1103.00000" y1="677.31351" x2="1117.00000" y2="677.31351" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S071" x1="1103.00000" y1="680.42099" x2="1117.00000" y2="680.42099" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S071" cx="1110.00000" cy="680.14446" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<line id="range-S075" x1="1163.00000" y1="670.52515" x2="1163.00000" y2="674.22321" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S075" x1="1156.00000" y1="670.52515" x2="1170.00000" y2="670.52515" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S075" x1="1156.00000" y1="674.22321" x2="1170.00000" y2="674.22321" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S075" cx="1163.00000" cy="673.92249" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<line id="range-S079" x1="1216.00000" y1="664.74234" x2="1216.00000" y2="668.99874" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S079" x1="1209.00000" y1="664.74234" x2="1223.00000" y2="664.74234" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S079" x1="1209.00000" y1="668.99874" x2="1223.00000" y2="668.99874" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S079" cx="1216.00000" cy="668.67635" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<line id="range-S083" x1="1269.00000" y1="659.77361" x2="1269.00000" y2="664.59454" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S083" x1="1262.00000" y1="659.77361" x2="1276.00000" y2="659.77361" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S083" x1="1262.00000" y1="664.59454" x2="1276.00000" y2="664.59454" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S083" cx="1269.00000" cy="664.25267" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<line id="range-S087" x1="1322.00000" y1="655.56221" x2="1322.00000" y2="660.88248" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S087" x1="1315.00000" y1="655.56221" x2="1329.00000" y2="655.56221" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S087" x1="1315.00000" y1="660.88248" x2="1329.00000" y2="660.88248" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S087" cx="1322.00000" cy="660.52301" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<line id="range-S091" x1="1375.00000" y1="652.00562" x2="1375.00000" y2="657.75486" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S091" x1="1368.00000" y1="652.00562" x2="1382.00000" y2="652.00562" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S091" x1="1368.00000" y1="657.75486" x2="1382.00000" y2="657.75486" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S091" cx="1375.00000" cy="657.37945" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<line id="range-S095" x1="1428.00000" y1="655.45307" x2="1428.00000" y2="662.93260" stroke="#B54A18" stroke-width="2.0"/>
+<line id="high-S095" x1="1421.00000" y1="655.45307" x2="1435.00000" y2="655.45307" stroke="#B54A18" stroke-width="2.0"/>
+<line id="low-S095" x1="1421.00000" y1="662.93260" x2="1435.00000" y2="662.93260" stroke="#B54A18" stroke-width="2.0"/>
+<circle id="point-S095" cx="1428.00000" cy="662.54945" r="4" fill="#FFFFFF" stroke="#B54A18" stroke-width="2"/>
+<text x="43" y="980" font-size="17" fill="#41586B" text-anchor="start" font-weight="400">Lines join feasible designs. A narrow bound can fit within a marker.   Each panel has its own linear scale.</text>
+<text x="43" y="1012" font-size="18" fill="#102F43" text-anchor="start" font-weight="700">All 96 pairs separate. Three spacecraft win 60 pairs. One spacecraft wins 36, including the 6 x 8 cases in panel D.</text>
+<text x="43" y="1041" font-size="16" fill="#41586B" text-anchor="start" font-weight="400">RIS-to-user K = 10 dB. Both ends of each orbital path use finite-distance phases.   The intervals describe optimization uncertainty.</text>
+</svg>

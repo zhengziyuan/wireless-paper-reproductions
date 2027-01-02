@@ -1,14 +1,20 @@
 # Two-timescale movable arrays
 
+**Power allocation changes the comparison.** Figures 5–8 and 11–12 retain the study's combination of placement and loading policies. The moving array uses proportional powers for MRT and equal powers for ZF. The fixed array uses adaptive MRT and water filling for ZF. At the recorded 1 W example the paired MRT change is −0.1983 bit/s/Hz under the mixed rules. It is +2.8808 with adaptive powers at both sites and +6.5764 with proportional powers at both. See [the policy table](LOADING.md), [the matched controls](controls/README.md) and [fresh-sample uncertainty](robust/README.md).
+
 [中文实验指南](GUIDE.zh.md) · [Recovered parameters](PROVENANCE.md) · [Derivations](MATH.md) · Preprint arXiv 2410.05912v2 · [Earlier independent reconstruction](../../strict/validation/two-timescale-ma-20261229/README.md)
 
-**使用原作者仿真中保留的 50 组布局和每组 10 次散射，重算可移动阵列的慢尺度位置和快尺度波束。** 图 11 的八天线、七用户 MA-ZF 结果为 42.47184 bit/s/Hz，原图约 42.4720。此前独立重建为 35.4302。方向生成方式、阵元顺序和初始间距都会影响结论。保留两套实验使这些因素可以单独核查。
+**[仅用程序与三份输入从头计算](regeneration/GUIDE.zh.md)** · [Input-only run](regeneration/README.md) · [Verification record](regeneration/verification.json) · [公式与可执行算例](theory/README.md)
+
+本次另建只含求解代码、几何和散射输入的目录。图 3–20 共核对 29,628 行、55,756 个数值。九张主图与补充的排列图均一致。图 17 数值表出现的最大差异为 $1.42\times10^{-14}$ 量级，来自分块计算。图 19 和 20 用 Python 生成系数，并在本机编译 AVX2 网格搜索库。另行复算七列跨语言诊断时才需 MATLAB 生成独立系数。
+
+**使用原作者仿真中保留的 50 组布局和每组 10 次散射，重算可移动阵列的慢尺度位置和快尺度波束。** 图 11 的八天线、七用户 MA-ZF 原算法复算为 42.47184 bit/s/Hz，原图约 42.4720。改进位置后的主图为 44.54395 bit/s/Hz。此前独立重建为 35.4302。方向生成方式、阵元顺序和初始间距都会影响结论。保留两套实验使这些因素可以单独核查。
 
 The central question in *Two-Timescale Design for Movable Antenna-Enabled Multiuser MIMO Systems* by Ziyuan Zheng, Qingqing Wu, Wen Chen and Guojie Hu is whether array positions chosen on slow channel statistics can improve rates under simple instantaneous precoders. This release reconstructs the two position algorithms, evaluates simulated log rates separately from the objectives they optimize, and supplies matched controls and improved solvers.
 
 ## New simulation figures
 
-All principal rates below are numerical simulations. No hardware measurements are used. [curves.py](curves.py) reads the solved arrays, channel-rate summaries and feasible beam candidates, with no dependence on figure readings. [plots.py](plots.py) renders the primary tables. A separate [forensic comparison](comparisons.json) keeps the historical coordinates. A small difference from a published curve is evidence about implementation choices, with no bearing on feasibility by itself.
+All principal rates are numerical simulations. For **Figs. 3–18**, [curves.py](curves.py) reads the solved arrays, channel-rate summaries and feasible beam candidates, then [plots.py](plots.py) renders the tables. For **Figs. 19–20**, [fullgrid_report.py](fullgrid/fullgrid_report.py) and [fullgrid_plot.py](fullgrid/fullgrid_plot.py) use the full statistical search. No figure readings enter either calculation. A separate [comparison](comparisons.json) keeps the historical coordinates.
 
 | Figures | Data and units | Run definition |
 |---|---|---|
@@ -16,12 +22,14 @@ All principal rates below are numerical simulations. No hardware measurements ar
 | [5–6](plots/power.svg) | [5](curves/fig05.csv) · [6](curves/fig06.csv) · dBm | Joint positions with postchecks. Fixed MRT and joint beams retain the best instantaneous feasible candidates. Fixed ZF uses water filling. |
 | [7–8](plots/factor.svg) | [7](curves/fig07.csv) · [8](curves/fig08.csv) · dB | Same comparison over channel factors at 1 W. |
 | [9–10](plots/area.svg) | [9](curves/fig09.csv) · [10](curves/fig10.csv) · wavelengths | Coupled region and spread pitch. |
-| [11–12](plots/users.svg) | [11](curves/fig11.csv) · [12](curves/fig12.csv) · users | Jointly refined positions, physical amplitude-transform MRT and nonnegative fixed ZF. |
+| [11–12](plots/users.svg) | [11](curves/fig11.csv) · [12](curves/fig12.csv) · users | Jointly refined positions, the same fixed MRT comparison as Figs. 5–8, and nonnegative fixed ZF. [Power-policy controls](LOADING.md). |
 | [13–16](plots/spatial.svg) | [13](curves/fig13.csv) · [14](curves/fig14.csv) · [15](curves/fig15.csv) · [16](curves/fig16.csv) · sweep | Every scatter draw is scored. Independent, Bessel and sinc channels share the same slow array. |
 | [17–18](plots/position.svg) | [17](curves/fig17.csv) · metres · [18](curves/fig18.csv) · wavelengths | Position estimates enter the slow design. Actuator commands have worst-case reserves for both axes. |
-| [19–20](plots/grid.svg) | [19](curves/fig19.csv) · [20](curves/fig20.csv) · sites per axis | Complete set enumeration at D=3,4 and local search thereafter, with two continuous controls. |
+| [19](fullgrid/fig19.svg) · [20](fullgrid/fig20.svg) | [19](fullgrid/fig19.csv) · [20](fullgrid/fig20.csv) · sites per axis | [Full statistical search](fullgrid/README.md) with the recovered and fresh fading samples. |
 
-The `value` column is the plotted ordinate in bit/s/Hz. The `se` column uses the 50 layout means when available. The `calculation` column specifies the estimator or optimization policy. Horizontal reference lines for continuous placements repeat a single simulation across D. The main figure set has no historical chart values. The [unseen-layout panel](plots/validation.svg) takes paired differences from [its independent simulation](heldout/).
+For Figs. 3–18 use `value` in bit/s/Hz, `se` across 50 layout means where available, and `calculation` for the policy or estimator. For Figs. 19–20 use **`fullgrid/fig19.csv` and `fullgrid/fig20.csv`**. The abscissa `D` counts sites per axis. The achieved rates `original` and `fresh` use 10 and 1,000 draws per layout. Their layout standard errors are `original_se` and `fresh_se`. The placement criterion `stat` is distinct from achieved rate. The earlier-grid comparator uses the `sorted_prior_` columns for consistent site order. The continuous references repeat across `D`.
+
+[Earlier Fig. 19](curves/fig19.csv), [earlier Fig. 20](curves/fig20.csv) and [their plot](plots/grid.svg) retain a local search at `D≥5`. For six antennas with MRT at `D=12`, the earlier unsorted result on 10 draws is 15.84050, versus 18.80476 for the full grid on the same draws and 18.78619 for the full grid on fresh draws. The [unseen-layout panel](plots/validation.svg) takes paired differences from [its independent simulation](heldout/).
 
 ![Feasible mobile and fixed controls across transmit powers](plots/power.svg)
 
@@ -35,13 +43,15 @@ python -B recheck.py p-100-30
 python -B gradient_test.py
 ```
 
-To replay the power-panel operating point near the top of Fig. 5 including the independent multi-start controls, use the next command. It writes a new result only when an output path is requested. The design can take several minutes depending on the linear algebra library. For a quick example of the slow placement algorithm alone, run the two-layout command.
+These three commands have different scopes. The first runs the 30 dBm point including an independent multi-start control. Its printed `Stronger FPA-OPT`, 23.22444 bit/s/Hz, is one candidate. The second reads the published intermediate results and checks the per-channel choice used in Fig. 5, **23.62788 bit/s/Hz**. Of 500 channels, 69 select multi-start and 431 select the transform-seeded refinement. The third runs a short two-layout placement example.
 
 ```sh
 python -B reproduce.py p-100-30 --extended
 python -B retain_fixed.py p-100-30
 python -B historical.py k-6-0 --geometries 2
 ```
+
+To recompute the complete comparison from the inputs, run `python -B regenerate.py --key p-100-30 --output point` from [regeneration](regeneration/README.md) with a new output path. Use `--figures 5 6 --output power_run` in place of the key and output options for the whole power chart.
 
 Independent MATLAB checks run in base R2022b. The first call recomputes both 30 dBm points, including the recovered 50×10 sample set. The second checks physical endpoints, power and minimum spacing on refined designs. The remaining functions test conditional ZF rates, analytical gradients via numerical differences, beam witnesses and grid scores.
 
@@ -70,8 +80,8 @@ check_slow_design
 | 9–10 | `a-6-6-5`, `pitch-6-6-5` | N=6, κ=6 and 0.5 wavelength pitch. Coupled window versus fixed A=2. |
 | 11–12 | `m-8-100-7` | N=8, κ=100, seven users. The six-antenna five-user points reuse the 30 dBm solutions. |
 | 13–16 | `s-8-15`, `k-6-35` | Fifteen dB, eight or six antennas. Both use five users. |
-| 17–18 | `python -B sensitivity.py` | All 51 user and actuator displacements in each configuration. |
-| 19–20 | `python -B grids.py 6` | Exhaustive small grids and the additional dense-grid placement algorithm. |
+| 17–18 | `python -B measurement.py 6 50` and `python -B sensitivity.py` | Refit from one noisy location for Fig. 17. Evaluate the 51 actuator settings for Fig. 18 and a separate fixed-command drift control. |
+| 19–20 | `python -B fullgrid/test_fullgrid.py` | Full statistical grid comparison. Run `python -B grids.py 6` for the previous local placement control. |
 
 The [underlying statistics](inputs/checks.json) include conversion residuals. Where an original file pair is available, the optional converter compares independent fields by name and numeric shape.
 
@@ -90,12 +100,12 @@ The traces preserve **rate summaries for all 600 actual sweeps**, together with 
 | `source`, `difference` | Source-like replay or stated reconstruction and its signed difference from the reference. The power and factor panels use a frozen lower model for the iterative fixed comparators and a relaxed value for fixed ZF. |
 | `se` | Between-layout standard error of the source values when layout means are available. |
 | `physical` | Feasible simulated rates for the power, factor and loading panels. This includes recomputing the true rate after an iterative subproblem. |
-| `optimized` | First-pass joint array refinement, the independent multi-start fixed baseline, feasible ZF water filling or guarded placement for the error panels. The primary power and factor panels add per-draw retention. |
+| `optimized` | First-pass joint array refinement, the independent multi-start fixed baseline, feasible ZF water filling or guarded placement for the error panels. The main power, factor and user-count panels use per-draw retention for fixed MRT. |
 | `polished` | Refined mobile rate after the constrained second-order and contact checks on flagged designs. Changes are confined to the affected layouts. |
 | `paired_se` | Standard error of the optimized-minus-physical change for Figs. 5–12, or the original protocol's change from zero for Figs. 17–18. |
 | `alternative` | Updated slow objective in Figs. 3–4, earlier implementation of the fixed iterative benchmarks, pitch-only control, last correlated draw, or the refined unguarded array in the displacement tests. |
 
-The six scripts below recompute the endpoint audits, regenerate every comparison table and SVG in memory, and check the numerical summary. They leave retained files unchanged.
+The six scripts below recompute the endpoint audits, regenerate comparison tables and the earlier set of SVGs in memory, and check the numerical summary. They leave retained files unchanged.
 
 ```sh
 python -B quality.py --all
@@ -123,11 +133,13 @@ python -B retain_fixed.py p-100-30
 
 ## Interpreting the grid comparison
 
-The [earlier complete statistical enumeration](../../strict/validation/two-timescale-ma-20261229/sets/README.md) covers every grid size on independent layouts. This release adds an experiment on the recovered population. The two approaches use different simulated inputs and answer different questions.
+The [earlier complete statistical enumeration](../../strict/validation/two-timescale-ma-20261229/sets/README.md) covers every grid size on independent layouts. The [new search](fullgrid/README.md) covers all 26 grid sizes on the recovered population and retains the [earlier local comparison](plots/grid.svg). The two approaches use different simulated inputs and answer different questions.
+
+A [continuous restart study](restart/README.md) adds four feasible arrays from a statistical screen and four shapes from a coarse grid to the two lattice starts. At six antennas, ZF improves from 32.6470 to 33.0656 bit/s/Hz. Its paired difference from the finest grid is 0.0079 ± 0.0392 across 50 layouts. The [standalone solver](restart/practical.py) needs no prior solution. A [crossed check](robust/crossover/README.md) also separates the change of diffuse channel pairs from the effect of replacing the original ten samples.
 
 - [Continuous positioning](continuous.py) runs the paper's coordinate updates in the grid's actual bounding box. Both methods start at pitch 1.6. [A second continuous solution](grids.py) uses joint gradient refinement from two deterministic pitches.
 - The four-antenna window spans [−1.6, 1.6] on both axes. The six-antenna window extends the upper y limit to 2.4. All grid endpoints are included. When shifting a centered array to the rectangle's center, the slow criterion stays invariant. We recompute physical rates after the shift.
-- At D=3 and 4 the recovered-population search examines every unordered feasible set. At larger D it tests one-element moves, warm starts from the rounded continuous policy and includes coarser choices wherever the grids nest. Only these first two sizes receive an exhaustive claim on the recovered layouts.
+- All 50 layouts are tested for each grid size and each beamforming rule. The statistical objective is symmetric under permutations of antennas. The full search works on unordered sites. The antenna labels for the rate test are fixed in advance. A different ordering can give a different realized rate when a finite sample is reused.
 - For D=3 the [ordered experiment](finite.py) compares designs chosen using the slow objective with two selectors using all ten channel draws. The first keeps that set and chooses its best ordering. The other chooses both the set and its order. The full search has 3,024 assignments per four-antenna layout and 60,480 per six-antenna layout. Independent fast-channel evaluation follows all decisions.
 
 | N, method | Statistical selection | Order only | Full selection | Fresh statistical | Fresh order | Fresh full |

@@ -170,7 +170,7 @@ def translate(C,W,k):
     # Rebuild an uplink with the SINRs of the current downlink after a
     # phase step. Subsequent receiver refinement cannot lower those ratios.
     power=squared(W).sum(axis=0)
-    V=np.divide(W,np.sqrt(power)[None,:],where=power[None,:]>0,out=np.eye(16,dtype=complex))
+    V=np.divide(W,np.sqrt(power)[None,:],where=power[None,:]>0,out=np.eye(*W.shape,dtype=complex))
     G=np.einsum('ij,aij->ja',V.conj(),C@V).real
     p=inverse_power(G.T,power)
     err=np.max(abs(targets(G,p)-targets(G.T,power)))

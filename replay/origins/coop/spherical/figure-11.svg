@@ -1,0 +1,1356 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 940" width="1440" height="940" role="img" aria-labelledby="heading information" font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<title id="heading">Figure 11. How satellite placement and aperture shape affect fairness</title>
+<desc id="information">Minimum SINR, linear units   ·   48 transmit elements and 150 W total budget   ·   Terrestrial factor 10 dB Three satellites each use a 4 × 4 array. The single-satellite cases vary latitude and the row-by-column arrangement of all 48 elements.</desc>
+<rect x="0" y="0" width="1440" height="940" fill="#f4f7f7" rx="0"/>
+<rect x="0" y="0" width="1440" height="7" fill="#007367" rx="0"/>
+<text x="46" y="43" font-size="15" fill="#007367" font-weight="700" text-anchor="start">FIGURE 11     /     COOPERATIVE SATELLITE DOWNLINK</text>
+<text x="1394" y="43" font-size="15" fill="#425b66" font-weight="700" text-anchor="end">ALL PATHS · FINITE PHASE     /     SIX TERMINALS</text>
+<text x="46" y="88" font-size="34" fill="#132e3c" font-weight="700" text-anchor="start">How satellite placement and aperture shape affect fairness</text>
+<text x="46" y="120" font-size="18" fill="#425b66" font-weight="400" text-anchor="start">Minimum SINR, linear units   ·   48 transmit elements and 150 W total budget   ·   Terrestrial factor 10 dB</text>
+<text x="46" y="918" font-size="16" fill="#425b66" font-weight="400" text-anchor="start">Three satellites each use a 4 × 4 array. The single-satellite cases vary latitude and the row-by-column arrangement of all 48 elements.</text>
+<line x1="48.000" y1="155.000" x2="78.000" y2="155.000" stroke="#007367" stroke-width="2.4"/>
+<g transform="translate(63.000,155.000)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+<text x="87" y="160" font-size="16" fill="#132e3c" font-weight="600" text-anchor="start">Three satellites</text>
+<line x1="313.000" y1="155.000" x2="343.000" y2="155.000" stroke="#175baf" stroke-width="2.4"/>
+<g transform="translate(328.000,155.000)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+<text x="352" y="160" font-size="16" fill="#132e3c" font-weight="600" text-anchor="start">1.25° · 6 × 8</text>
+<line x1="578.000" y1="155.000" x2="608.000" y2="155.000" stroke="#175baf" stroke-width="2.4" stroke-dasharray="8 5"/>
+<g transform="translate(593.000,155.000)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+<text x="617" y="160" font-size="16" fill="#132e3c" font-weight="600" text-anchor="start">1.25° · 4 × 12</text>
+<line x1="843.000" y1="155.000" x2="873.000" y2="155.000" stroke="#a94910" stroke-width="2.4"/>
+<g transform="translate(858.000,155.000)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+<text x="882" y="160" font-size="16" fill="#132e3c" font-weight="600" text-anchor="start">2.5° · 6 × 8</text>
+<line x1="1108.000" y1="155.000" x2="1138.000" y2="155.000" stroke="#a94910" stroke-width="2.4" stroke-dasharray="8 5"/>
+<g transform="translate(1123.000,155.000)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+<text x="1147" y="160" font-size="16" fill="#132e3c" font-weight="600" text-anchor="start">2.5° · 4 × 12</text>
+<rect x="40" y="181" width="670" height="340" fill="#ffffff" rx="12"/>
+<text x="62" y="213" font-size="21" fill="#132e3c" font-weight="700" text-anchor="start">Adaptive AO   /   0 dB satellite factor</text>
+<line x1="106.000" y1="454.000" x2="678.000" y2="454.000" stroke="#a8babc" stroke-width="1.0"/>
+<text x="94" y="459" font-size="15" fill="#425b66" font-weight="400" text-anchor="end">0</text>
+<line x1="106.000" y1="410.600" x2="678.000" y2="410.600" stroke="#dce5e6" stroke-width="1.0"/>
+<text x="94" y="415.6" font-size="15" fill="#425b66" font-weight="400" text-anchor="end">3</text>
+<line x1="106.000" y1="367.200" x2="678.000" y2="367.200" stroke="#dce5e6" stroke-width="1.0"/>
+<text x="94" y="372.2" font-size="15" fill="#425b66" font-weight="400" text-anchor="end">6</text>
+<line x1="106.000" y1="323.800" x2="678.000" y2="323.800" stroke="#dce5e6" stroke-width="1.0"/>
+<text x="94" y="328.8" font-size="15" fill="#425b66" font-weight="400" text-anchor="end">9</text>
+<line x1="106.000" y1="280.400" x2="678.000" y2="280.400" stroke="#dce5e6" stroke-width="1.0"/>
+<text x="94" y="285.4" font-size="15" fill="#425b66" font-weight="400" text-anchor="end">12</text>
+<line x1="106.000" y1="237.000" x2="678.000" y2="237.000" stroke="#dce5e6" stroke-width="1.0"/>
+<text x="94" y="242" font-size="15" fill="#425b66" font-weight="400" text-anchor="end">15</text>
+<line x1="106.000" y1="454.000" x2="106.000" y2="459.000" stroke="#425b66" stroke-width="1.0"/>
+<text x="106" y="477" font-size="15" fill="#425b66" font-weight="400" text-anchor="middle">0.01</text>
+<line x1="210.000" y1="454.000" x2="210.000" y2="459.000" stroke="#425b66" stroke-width="1.0"/>
+<text x="210" y="477" font-size="15" fill="#425b66" font-weight="400" text-anchor="middle">0.03</text>
+<line x1="366.000" y1="454.000" x2="366.000" y2="459.000" stroke="#425b66" stroke-width="1.0"/>
+<text x="366" y="477" font-size="15" fill="#425b66" font-weight="400" text-anchor="middle">0.06</text>
+<line x1="522.000" y1="454.000" x2="522.000" y2="459.000" stroke="#425b66" stroke-width="1.0"/>
+<text x="522" y="477" font-size="15" fill="#425b66" font-weight="400" text-anchor="middle">0.09</text>
+<line x1="678.000" y1="454.000" x2="678.000" y2="459.000" stroke="#425b66" stroke-width="1.0"/>
+<text x="678" y="477" font-size="15" fill="#425b66" font-weight="400" text-anchor="middle">0.12</text>
+<text x="392" y="504" font-size="16" fill="#425b66" font-weight="400" text-anchor="middle">Protected-terminal limit / noise power</text>
+<polyline points="106.000,443.234 158.000,434.871 210.000,428.187 262.000,422.719 314.000,418.162 366.000,414.305 418.000,410.996 470.000,408.731 522.000,405.619 574.000,403.401 626.000,402.668 678.000,402.668" fill="none" stroke="#007367" stroke-width="2.6"/>
+<g><title>Three satellites · 0.01 · 0.7441865</title>
+<g transform="translate(106.000,443.234)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>Three satellites · 0.02 · 1.322249</title>
+<g transform="translate(158.000,434.871)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>Three satellites · 0.03 · 1.784324</title>
+<g transform="translate(210.000,428.187)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>Three satellites · 0.04 · 2.162273</title>
+<g transform="translate(262.000,422.719)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>Three satellites · 0.05 · 2.477269</title>
+<g transform="translate(314.000,418.162)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>Three satellites · 0.06 · 2.743919</title>
+<g transform="translate(366.000,414.305)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>Three satellites · 0.07 · 2.972623</title>
+<g transform="translate(418.000,410.996)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>Three satellites · 0.08 · 3.129191</title>
+<g transform="translate(470.000,408.731)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>Three satellites · 0.09 · 3.344278</title>
+<g transform="translate(522.000,405.619)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>Three satellites · 0.1 · 3.49761</title>
+<g transform="translate(574.000,403.401)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>Three satellites · 0.11 · 3.548297</title>
+<g transform="translate(626.000,402.668)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>Three satellites · 0.12 · 3.5483</title>
+<g transform="translate(678.000,402.668)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<polyline points="106.000,451.617 158.000,449.529 210.000,447.691 262.000,446.064 314.000,444.612 366.000,443.307 418.000,442.126 470.000,441.051 522.000,440.067 574.000,439.161 626.000,438.326 678.000,437.551" fill="none" stroke="#175baf" stroke-width="2.6"/>
+<g><title>1.25° · 6 × 8 · 0.01 · 0.1646994</title>
+<g transform="translate(106.000,451.617)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>1.25° · 6 × 8 · 0.02 · 0.3090683</title>
+<g transform="translate(158.000,449.529)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>1.25° · 6 × 8 · 0.03 · 0.4360836</title>
+<g transform="translate(210.000,447.691)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>1.25° · 6 × 8 · 0.04 · 0.5485697</title>
+<g transform="translate(262.000,446.064)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>1.25° · 6 × 8 · 0.05 · 0.6489378</title>
+<g transform="translate(314.000,444.612)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>1.25° · 6 × 8 · 0.06 · 0.7391528</title>
+<g transform="translate(366.000,443.307)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>1.25° · 6 × 8 · 0.07 · 0.8207908</title>
+<g transform="translate(418.000,442.126)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>1.25° · 6 × 8 · 0.08 · 0.8951148</title>
+<g transform="translate(470.000,441.051)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>1.25° · 6 × 8 · 0.09 · 0.9631438</title>
+<g transform="translate(522.000,440.067)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>1.25° · 6 × 8 · 0.1 · 1.025707</title>
+<g transform="translate(574.000,439.161)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>1.25° · 6 × 8 · 0.11 · 1.083489</title>
+<g transform="translate(626.000,438.326)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>1.25° · 6 × 8 · 0.12 · 1.137054</title>
+<g transform="translate(678.000,437.551)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<polyline points="106.000,451.355 158.000,448.914 210.000,446.655 262.000,444.557 314.000,442.601 366.000,440.770 418.000,439.051 470.000,437.432 522.000,435.904 574.000,434.459 626.000,433.088 678.000,431.786" fill="none" stroke="#175baf" stroke-width="2.6" stroke-dasharray="8 5"/>
+<g><title>1.25° · 4 × 12 · 0.01 · 0.182808</title>
+<g transform="translate(106.000,451.355)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<g><title>1.25° · 4 × 12 · 0.02 · 0.3515351</title>
+<g transform="translate(158.000,448.914)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<g><title>1.25° · 4 × 12 · 0.03 · 0.5076878</title>
+<g transform="translate(210.000,446.655)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<g><title>1.25° · 4 × 12 · 0.04 · 0.6527341</title>
+<g transform="translate(262.000,444.557)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<g><title>1.25° · 4 × 12 · 0.05 · 0.7879795</title>
+<g transform="translate(314.000,442.601)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<g><title>1.25° · 4 × 12 · 0.06 · 0.9145405</title>
+<g transform="translate(366.000,440.770)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<g><title>1.25° · 4 × 12 · 0.07 · 1.03336</title>
+<g transform="translate(418.000,439.051)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<g><title>1.25° · 4 × 12 · 0.08 · 1.145237</title>
+<g transform="translate(470.000,437.432)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<g><title>1.25° · 4 × 12 · 0.09 · 1.250848</title>
+<g transform="translate(522.000,435.904)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<g><title>1.25° · 4 × 12 · 0.1 · 1.350776</title>
+<g transform="translate(574.000,434.459)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<g><title>1.25° · 4 × 12 · 0.11 · 1.445523</title>
+<g transform="translate(626.000,433.088)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<g><title>1.25° · 4 × 12 · 0.12 · 1.535527</title>
+<g transform="translate(678.000,431.786)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<polyline points="106.000,440.287 158.000,428.174 210.000,417.371 262.000,407.660 314.000,398.873 366.000,390.875 418.000,383.559 470.000,376.837 522.000,370.635 574.000,364.893 626.000,359.559 678.000,354.589" fill="none" stroke="#a94910" stroke-width="2.6"/>
+<g><title>2.5° · 6 × 8 · 0.01 · 0.9478807</title>
+<g transform="translate(106.000,440.287)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<g><title>2.5° · 6 × 8 · 0.02 · 1.785186</title>
+<g transform="translate(158.000,428.174)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<g><title>2.5° · 6 × 8 · 0.03 · 2.531946</title>
+<g transform="translate(210.000,417.371)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<g><title>2.5° · 6 × 8 · 0.04 · 3.203202</title>
+<g transform="translate(262.000,407.660)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<g><title>2.5° · 6 × 8 · 0.05 · 3.810626</title>
+<g transform="translate(314.000,398.873)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<g><title>2.5° · 6 × 8 · 0.06 · 4.363468</title>
+<g transform="translate(366.000,390.875)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<g><title>2.5° · 6 × 8 · 0.07 · 4.869185</title>
+<g transform="translate(418.000,383.559)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<g><title>2.5° · 6 × 8 · 0.08 · 5.333873</title>
+<g transform="translate(470.000,376.837)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<g><title>2.5° · 6 × 8 · 0.09 · 5.762574</title>
+<g transform="translate(522.000,370.635)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<g><title>2.5° · 6 × 8 · 0.1 · 6.159501</title>
+<g transform="translate(574.000,364.893)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<g><title>2.5° · 6 × 8 · 0.11 · 6.528213</title>
+<g transform="translate(626.000,359.559)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<g><title>2.5° · 6 × 8 · 0.12 · 6.871734</title>
+<g transform="translate(678.000,354.589)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<polyline points="106.000,440.329 158.000,428.271 210.000,417.531 262.000,407.889 314.000,399.174 366.000,391.248 418.000,384.005 470.000,377.354 522.000,371.223 574.000,365.549 626.000,360.282 678.000,355.378" fill="none" stroke="#a94910" stroke-width="2.6" stroke-dasharray="8 5"/>
+<g><title>2.5° · 4 × 12 · 0.01 · 0.9450053</title>
+<g transform="translate(106.000,440.329)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<g><title>2.5° · 4 × 12 · 0.02 · 1.778503</title>
+<g transform="translate(158.000,428.271)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<g><title>2.5° · 4 × 12 · 0.03 · 2.520864</title>
+<g transform="translate(210.000,417.531)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<g><title>2.5° · 4 × 12 · 0.04 · 3.187366</title>
+<g transform="translate(262.000,407.889)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<g><title>2.5° · 4 × 12 · 0.05 · 3.789848</title>
+<g transform="translate(314.000,399.174)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<g><title>2.5° · 4 × 12 · 0.06 · 4.337673</title>
+<g transform="translate(366.000,391.248)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<g><title>2.5° · 4 × 12 · 0.07 · 4.838376</title>
+<g transform="translate(418.000,384.005)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<g><title>2.5° · 4 × 12 · 0.08 · 5.298104</title>
+<g transform="translate(470.000,377.354)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<g><title>2.5° · 4 × 12 · 0.09 · 5.721933</title>
+<g transform="translate(522.000,371.223)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<g><title>2.5° · 4 × 12 · 0.1 · 6.114101</title>
+<g transform="translate(574.000,365.549)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<g><title>2.5° · 4 × 12 · 0.11 · 6.478179</title>
+<g transform="translate(626.000,360.282)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<g><title>2.5° · 4 × 12 · 0.12 · 6.8172</title>
+<g transform="translate(678.000,355.378)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<rect x="730" y="181" width="670" height="340" fill="#ffffff" rx="12"/>
+<text x="752" y="213" font-size="21" fill="#132e3c" font-weight="700" text-anchor="start">Adaptive AO   /   20 dB satellite factor</text>
+<line x1="796.000" y1="454.000" x2="1368.000" y2="454.000" stroke="#a8babc" stroke-width="1.0"/>
+<text x="784" y="459" font-size="15" fill="#425b66" font-weight="400" text-anchor="end">0</text>
+<line x1="796.000" y1="410.600" x2="1368.000" y2="410.600" stroke="#dce5e6" stroke-width="1.0"/>
+<text x="784" y="415.6" font-size="15" fill="#425b66" font-weight="400" text-anchor="end">3</text>
+<line x1="796.000" y1="367.200" x2="1368.000" y2="367.200" stroke="#dce5e6" stroke-width="1.0"/>
+<text x="784" y="372.2" font-size="15" fill="#425b66" font-weight="400" text-anchor="end">6</text>
+<line x1="796.000" y1="323.800" x2="1368.000" y2="323.800" stroke="#dce5e6" stroke-width="1.0"/>
+<text x="784" y="328.8" font-size="15" fill="#425b66" font-weight="400" text-anchor="end">9</text>
+<line x1="796.000" y1="280.400" x2="1368.000" y2="280.400" stroke="#dce5e6" stroke-width="1.0"/>
+<text x="784" y="285.4" font-size="15" fill="#425b66" font-weight="400" text-anchor="end">12</text>
+<line x1="796.000" y1="237.000" x2="1368.000" y2="237.000" stroke="#dce5e6" stroke-width="1.0"/>
+<text x="784" y="242" font-size="15" fill="#425b66" font-weight="400" text-anchor="end">15</text>
+<line x1="796.000" y1="454.000" x2="796.000" y2="459.000" stroke="#425b66" stroke-width="1.0"/>
+<text x="796" y="477" font-size="15" fill="#425b66" font-weight="400" text-anchor="middle">0.01</text>
+<line x1="900.000" y1="454.000" x2="900.000" y2="459.000" stroke="#425b66" stroke-width="1.0"/>
+<text x="900" y="477" font-size="15" fill="#425b66" font-weight="400" text-anchor="middle">0.03</text>
+<line x1="1056.000" y1="454.000" x2="1056.000" y2="459.000" stroke="#425b66" stroke-width="1.0"/>
+<text x="1056" y="477" font-size="15" fill="#425b66" font-weight="400" text-anchor="middle">0.06</text>
+<line x1="1212.000" y1="454.000" x2="1212.000" y2="459.000" stroke="#425b66" stroke-width="1.0"/>
+<text x="1212" y="477" font-size="15" fill="#425b66" font-weight="400" text-anchor="middle">0.09</text>
+<line x1="1368.000" y1="454.000" x2="1368.000" y2="459.000" stroke="#425b66" stroke-width="1.0"/>
+<text x="1368" y="477" font-size="15" fill="#425b66" font-weight="400" text-anchor="middle">0.12</text>
+<text x="1082" y="504" font-size="16" fill="#425b66" font-weight="400" text-anchor="middle">Protected-terminal limit / noise power</text>
+<polyline points="796.000,437.281 848.000,420.794 900.000,404.449 952.000,388.216 1004.000,372.085 1056.000,356.048 1108.000,340.103 1160.000,324.250 1212.000,308.519 1264.000,292.975 1316.000,277.203 1368.000,261.712" fill="none" stroke="#007367" stroke-width="2.6"/>
+<g><title>Three satellites · 0.01 · 1.155709</title>
+<g transform="translate(796.000,437.281)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>Three satellites · 0.02 · 2.295315</title>
+<g transform="translate(848.000,420.794)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>Three satellites · 0.03 · 3.425175</title>
+<g transform="translate(900.000,404.449)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>Three satellites · 0.04 · 4.547253</title>
+<g transform="translate(952.000,388.216)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>Three satellites · 0.05 · 5.662357</title>
+<g transform="translate(1004.000,372.085)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>Three satellites · 0.06 · 6.770888</title>
+<g transform="translate(1056.000,356.048)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>Three satellites · 0.07 · 7.873081</title>
+<g transform="translate(1108.000,340.103)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>Three satellites · 0.08 · 8.968918</title>
+<g transform="translate(1160.000,324.250)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>Three satellites · 0.09 · 10.05626</title>
+<g transform="translate(1212.000,308.519)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>Three satellites · 0.1 · 11.13079</title>
+<g transform="translate(1264.000,292.975)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>Three satellites · 0.11 · 12.22101</title>
+<g transform="translate(1316.000,277.203)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>Three satellites · 0.12 · 13.29177</title>
+<g transform="translate(1368.000,261.712)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<polyline points="796.000,449.999 848.000,446.176 900.000,442.482 952.000,438.888 1004.000,435.372 1056.000,431.919 1108.000,428.520 1160.000,425.169 1212.000,421.859 1264.000,418.586 1316.000,415.345 1368.000,412.133" fill="none" stroke="#175baf" stroke-width="2.6"/>
+<g><title>1.25° · 6 × 8 · 0.01 · 0.2765933</title>
+<g transform="translate(796.000,449.999)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>1.25° · 6 × 8 · 0.02 · 0.5408466</title>
+<g transform="translate(848.000,446.176)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>1.25° · 6 × 8 · 0.03 · 0.7961657</title>
+<g transform="translate(900.000,442.482)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>1.25° · 6 × 8 · 0.04 · 1.044617</title>
+<g transform="translate(952.000,438.888)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>1.25° · 6 × 8 · 0.05 · 1.28765</title>
+<g transform="translate(1004.000,435.372)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>1.25° · 6 × 8 · 0.06 · 1.526315</title>
+<g transform="translate(1056.000,431.919)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>1.25° · 6 × 8 · 0.07 · 1.761293</title>
+<g transform="translate(1108.000,428.520)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>1.25° · 6 × 8 · 0.08 · 1.992937</title>
+<g transform="translate(1160.000,425.169)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>1.25° · 6 × 8 · 0.09 · 2.221723</title>
+<g transform="translate(1212.000,421.859)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>1.25° · 6 × 8 · 0.1 · 2.448005</title>
+<g transform="translate(1264.000,418.586)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>1.25° · 6 × 8 · 0.11 · 2.672037</title>
+<g transform="translate(1316.000,415.345)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>1.25° · 6 × 8 · 0.12 · 2.894006</title>
+<g transform="translate(1368.000,412.133)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<polyline points="796.000,450.338 848.000,446.741 900.000,443.192 952.000,439.680 1004.000,436.198 1056.000,432.740 1108.000,429.304 1160.000,425.885 1212.000,422.481 1264.000,419.092 1316.000,415.715 1368.000,412.349" fill="none" stroke="#175baf" stroke-width="2.6" stroke-dasharray="8 5"/>
+<g><title>1.25° · 4 × 12 · 0.01 · 0.2531051</title>
+<g transform="translate(796.000,450.338)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<g><title>1.25° · 4 × 12 · 0.02 · 0.5017585</title>
+<g transform="translate(848.000,446.741)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<g><title>1.25° · 4 × 12 · 0.03 · 0.7471007</title>
+<g transform="translate(900.000,443.192)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<g><title>1.25° · 4 × 12 · 0.04 · 0.9898678</title>
+<g transform="translate(952.000,439.680)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<g><title>1.25° · 4 × 12 · 0.05 · 1.230568</title>
+<g transform="translate(1004.000,436.198)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<g><title>1.25° · 4 × 12 · 0.06 · 1.469564</title>
+<g transform="translate(1056.000,432.740)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<g><title>1.25° · 4 × 12 · 0.07 · 1.707125</title>
+<g transform="translate(1108.000,429.304)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<g><title>1.25° · 4 × 12 · 0.08 · 1.943455</title>
+<g transform="translate(1160.000,425.885)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<g><title>1.25° · 4 × 12 · 0.09 · 2.178709</title>
+<g transform="translate(1212.000,422.481)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<g><title>1.25° · 4 × 12 · 0.1 · 2.41301</title>
+<g transform="translate(1264.000,419.092)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<g><title>1.25° · 4 × 12 · 0.11 · 2.646456</title>
+<g transform="translate(1316.000,415.715)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<g><title>1.25° · 4 × 12 · 0.12 · 2.879123</title>
+<g transform="translate(1368.000,412.349)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<polyline points="796.000,435.358 848.000,417.800 900.000,400.676 952.000,383.786 1004.000,367.045 1056.000,350.411 1108.000,333.861 1160.000,317.383 1212.000,300.968 1264.000,284.609 1316.000,268.304 1368.000,252.048" fill="none" stroke="#a94910" stroke-width="2.6"/>
+<g><title>2.5° · 6 × 8 · 0.01 · 1.288589</title>
+<g transform="translate(796.000,435.358)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<g><title>2.5° · 6 × 8 · 0.02 · 2.502278</title>
+<g transform="translate(848.000,417.800)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<g><title>2.5° · 6 × 8 · 0.03 · 3.685965</title>
+<g transform="translate(900.000,400.676)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<g><title>2.5° · 6 × 8 · 0.04 · 4.853502</title>
+<g transform="translate(952.000,383.786)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<g><title>2.5° · 6 × 8 · 0.05 · 6.010745</title>
+<g transform="translate(1004.000,367.045)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<g><title>2.5° · 6 × 8 · 0.06 · 7.160559</title>
+<g transform="translate(1056.000,350.411)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<g><title>2.5° · 6 × 8 · 0.07 · 8.304512</title>
+<g transform="translate(1108.000,333.861)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<g><title>2.5° · 6 × 8 · 0.08 · 9.443544</title>
+<g transform="translate(1160.000,317.383)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<g><title>2.5° · 6 × 8 · 0.09 · 10.57825</title>
+<g transform="translate(1212.000,300.968)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<g><title>2.5° · 6 × 8 · 0.1 · 11.70902</title>
+<g transform="translate(1264.000,284.609)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<g><title>2.5° · 6 × 8 · 0.11 · 12.83615</title>
+<g transform="translate(1316.000,268.304)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<g><title>2.5° · 6 × 8 · 0.12 · 13.95982</title>
+<g transform="translate(1368.000,252.048)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<polyline points="796.000,436.475 848.000,419.442 900.000,402.623 952.000,385.928 1004.000,369.323 1056.000,352.787 1108.000,336.313 1160.000,319.893 1212.000,303.523 1264.000,287.202 1316.000,270.927 1368.000,254.696" fill="none" stroke="#a94910" stroke-width="2.6" stroke-dasharray="8 5"/>
+<g><title>2.5° · 4 × 12 · 0.01 · 1.211394</title>
+<g transform="translate(796.000,436.475)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<g><title>2.5° · 4 × 12 · 0.02 · 2.388787</title>
+<g transform="translate(848.000,419.442)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<g><title>2.5° · 4 × 12 · 0.03 · 3.551434</title>
+<g transform="translate(900.000,402.623)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<g><title>2.5° · 4 × 12 · 0.04 · 4.705417</title>
+<g transform="translate(952.000,385.928)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<g><title>2.5° · 4 × 12 · 0.05 · 5.853274</title>
+<g transform="translate(1004.000,369.323)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<g><title>2.5° · 4 × 12 · 0.06 · 6.996257</title>
+<g transform="translate(1056.000,352.787)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<g><title>2.5° · 4 × 12 · 0.07 · 8.135057</title>
+<g transform="translate(1108.000,336.313)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<g><title>2.5° · 4 × 12 · 0.08 · 9.270089</title>
+<g transform="translate(1160.000,319.893)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<g><title>2.5° · 4 × 12 · 0.09 · 10.40162</title>
+<g transform="translate(1212.000,303.523)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<g><title>2.5° · 4 × 12 · 0.1 · 11.52983</title>
+<g transform="translate(1264.000,287.202)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<g><title>2.5° · 4 × 12 · 0.11 · 12.65484</title>
+<g transform="translate(1316.000,270.927)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<g><title>2.5° · 4 × 12 · 0.12 · 13.77676</title>
+<g transform="translate(1368.000,254.696)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<rect x="40" y="538" width="670" height="340" fill="#ffffff" rx="12"/>
+<text x="62" y="570" font-size="21" fill="#132e3c" font-weight="700" text-anchor="start">Two-timescale TS   /   0 dB satellite factor</text>
+<line x1="106.000" y1="811.000" x2="678.000" y2="811.000" stroke="#a8babc" stroke-width="1.0"/>
+<text x="94" y="816" font-size="15" fill="#425b66" font-weight="400" text-anchor="end">0</text>
+<line x1="106.000" y1="767.600" x2="678.000" y2="767.600" stroke="#dce5e6" stroke-width="1.0"/>
+<text x="94" y="772.6" font-size="15" fill="#425b66" font-weight="400" text-anchor="end">3</text>
+<line x1="106.000" y1="724.200" x2="678.000" y2="724.200" stroke="#dce5e6" stroke-width="1.0"/>
+<text x="94" y="729.2" font-size="15" fill="#425b66" font-weight="400" text-anchor="end">6</text>
+<line x1="106.000" y1="680.800" x2="678.000" y2="680.800" stroke="#dce5e6" stroke-width="1.0"/>
+<text x="94" y="685.8" font-size="15" fill="#425b66" font-weight="400" text-anchor="end">9</text>
+<line x1="106.000" y1="637.400" x2="678.000" y2="637.400" stroke="#dce5e6" stroke-width="1.0"/>
+<text x="94" y="642.4" font-size="15" fill="#425b66" font-weight="400" text-anchor="end">12</text>
+<line x1="106.000" y1="594.000" x2="678.000" y2="594.000" stroke="#dce5e6" stroke-width="1.0"/>
+<text x="94" y="599" font-size="15" fill="#425b66" font-weight="400" text-anchor="end">15</text>
+<line x1="106.000" y1="811.000" x2="106.000" y2="816.000" stroke="#425b66" stroke-width="1.0"/>
+<text x="106" y="834" font-size="15" fill="#425b66" font-weight="400" text-anchor="middle">0.01</text>
+<line x1="210.000" y1="811.000" x2="210.000" y2="816.000" stroke="#425b66" stroke-width="1.0"/>
+<text x="210" y="834" font-size="15" fill="#425b66" font-weight="400" text-anchor="middle">0.03</text>
+<line x1="366.000" y1="811.000" x2="366.000" y2="816.000" stroke="#425b66" stroke-width="1.0"/>
+<text x="366" y="834" font-size="15" fill="#425b66" font-weight="400" text-anchor="middle">0.06</text>
+<line x1="522.000" y1="811.000" x2="522.000" y2="816.000" stroke="#425b66" stroke-width="1.0"/>
+<text x="522" y="834" font-size="15" fill="#425b66" font-weight="400" text-anchor="middle">0.09</text>
+<line x1="678.000" y1="811.000" x2="678.000" y2="816.000" stroke="#425b66" stroke-width="1.0"/>
+<text x="678" y="834" font-size="15" fill="#425b66" font-weight="400" text-anchor="middle">0.12</text>
+<text x="392" y="861" font-size="16" fill="#425b66" font-weight="400" text-anchor="middle">Protected-terminal limit / noise power</text>
+<polyline points="106.000,794.309 158.000,783.357 210.000,775.607 262.000,769.828 314.000,765.350 366.000,761.775 418.000,758.121 470.000,755.435 522.000,753.825 574.000,753.782 626.000,753.782 678.000,753.782" fill="none" stroke="#007367" stroke-width="2.6"/>
+<g><title>Three satellites · 0.01 · 1.153753</title>
+<g transform="translate(106.000,794.309)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>Three satellites · 0.02 · 1.910833</title>
+<g transform="translate(158.000,783.357)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>Three satellites · 0.03 · 2.446549</title>
+<g transform="translate(210.000,775.607)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>Three satellites · 0.04 · 2.846017</title>
+<g transform="translate(262.000,769.828)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>Three satellites · 0.05 · 3.15554</title>
+<g transform="translate(314.000,765.350)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>Three satellites · 0.06 · 3.402623</title>
+<g transform="translate(366.000,761.775)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>Three satellites · 0.07 · 3.655256</title>
+<g transform="translate(418.000,758.121)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>Three satellites · 0.08 · 3.840932</title>
+<g transform="translate(470.000,755.435)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>Three satellites · 0.09 · 3.952181</title>
+<g transform="translate(522.000,753.825)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>Three satellites · 0.1 · 3.95515</title>
+<g transform="translate(574.000,753.782)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>Three satellites · 0.11 · 3.955161</title>
+<g transform="translate(626.000,753.782)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>Three satellites · 0.12 · 3.955173</title>
+<g transform="translate(678.000,753.782)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<polyline points="106.000,808.751 158.000,806.864 210.000,805.257 262.000,803.869 314.000,802.651 366.000,801.545 418.000,800.414 470.000,799.235 522.000,798.028 574.000,796.809 626.000,795.575 678.000,794.320" fill="none" stroke="#175baf" stroke-width="2.6"/>
+<g><title>1.25° · 6 × 8 · 0.01 · 0.1554628</title>
+<g transform="translate(106.000,808.751)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>1.25° · 6 × 8 · 0.02 · 0.2858971</title>
+<g transform="translate(158.000,806.864)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>1.25° · 6 × 8 · 0.03 · 0.3970119</title>
+<g transform="translate(210.000,805.257)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>1.25° · 6 × 8 · 0.04 · 0.4929559</title>
+<g transform="translate(262.000,803.869)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>1.25° · 6 × 8 · 0.05 · 0.5771531</title>
+<g transform="translate(314.000,802.651)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>1.25° · 6 × 8 · 0.06 · 0.6535945</title>
+<g transform="translate(366.000,801.545)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>1.25° · 6 × 8 · 0.07 · 0.7317725</title>
+<g transform="translate(418.000,800.414)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>1.25° · 6 × 8 · 0.08 · 0.8132608</title>
+<g transform="translate(470.000,799.235)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>1.25° · 6 × 8 · 0.09 · 0.8966742</title>
+<g transform="translate(522.000,798.028)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>1.25° · 6 × 8 · 0.1 · 0.9809745</title>
+<g transform="translate(574.000,796.809)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>1.25° · 6 × 8 · 0.11 · 1.066231</title>
+<g transform="translate(626.000,795.575)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>1.25° · 6 × 8 · 0.12 · 1.153027</title>
+<g transform="translate(678.000,794.320)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<polyline points="106.000,808.309 158.000,806.006 210.000,804.010 262.000,802.259 314.000,800.710 366.000,799.324 418.000,798.074 470.000,796.926 522.000,795.843 574.000,794.805 626.000,793.809 678.000,792.844" fill="none" stroke="#175baf" stroke-width="2.6" stroke-dasharray="8 5"/>
+<g><title>1.25° · 4 × 12 · 0.01 · 0.1860301</title>
+<g transform="translate(106.000,808.309)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<g><title>1.25° · 4 × 12 · 0.02 · 0.3451788</title>
+<g transform="translate(158.000,806.006)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<g><title>1.25° · 4 × 12 · 0.03 · 0.483183</title>
+<g transform="translate(210.000,804.010)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<g><title>1.25° · 4 × 12 · 0.04 · 0.6041838</title>
+<g transform="translate(262.000,802.259)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<g><title>1.25° · 4 × 12 · 0.05 · 0.7113092</title>
+<g transform="translate(314.000,800.710)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<g><title>1.25° · 4 × 12 · 0.06 · 0.8070642</title>
+<g transform="translate(366.000,799.324)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<g><title>1.25° · 4 × 12 · 0.07 · 0.8935357</title>
+<g transform="translate(418.000,798.074)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<g><title>1.25° · 4 × 12 · 0.08 · 0.9728519</title>
+<g transform="translate(470.000,796.926)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<g><title>1.25° · 4 × 12 · 0.09 · 1.04771</title>
+<g transform="translate(522.000,795.843)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<g><title>1.25° · 4 × 12 · 0.1 · 1.119475</title>
+<g transform="translate(574.000,794.805)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<g><title>1.25° · 4 × 12 · 0.11 · 1.188336</title>
+<g transform="translate(626.000,793.809)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<g><title>1.25° · 4 × 12 · 0.12 · 1.255033</title>
+<g transform="translate(678.000,792.844)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<polyline points="106.000,786.712 158.000,767.890 210.000,752.793 262.000,740.370 314.000,729.943 366.000,721.052 418.000,713.371 470.000,706.661 522.000,700.746 574.000,695.489 626.000,690.783 678.000,686.545" fill="none" stroke="#a94910" stroke-width="2.6"/>
+<g><title>2.5° · 6 × 8 · 0.01 · 1.678895</title>
+<g transform="translate(106.000,786.712)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<g><title>2.5° · 6 × 8 · 0.02 · 2.979951</title>
+<g transform="translate(158.000,767.890)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<g><title>2.5° · 6 × 8 · 0.03 · 4.023535</title>
+<g transform="translate(210.000,752.793)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<g><title>2.5° · 6 × 8 · 0.04 · 4.882252</title>
+<g transform="translate(262.000,740.370)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<g><title>2.5° · 6 × 8 · 0.05 · 5.602988</title>
+<g transform="translate(314.000,729.943)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<g><title>2.5° · 6 × 8 · 0.06 · 6.217591</title>
+<g transform="translate(366.000,721.052)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<g><title>2.5° · 6 × 8 · 0.07 · 6.748576</title>
+<g transform="translate(418.000,713.371)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<g><title>2.5° · 6 × 8 · 0.08 · 7.212365</title>
+<g transform="translate(470.000,706.661)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<g><title>2.5° · 6 × 8 · 0.09 · 7.621256</title>
+<g transform="translate(522.000,700.746)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<g><title>2.5° · 6 × 8 · 0.1 · 7.984661</title>
+<g transform="translate(574.000,695.489)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<g><title>2.5° · 6 × 8 · 0.11 · 8.30992</title>
+<g transform="translate(626.000,690.783)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<g><title>2.5° · 6 × 8 · 0.12 · 8.602848</title>
+<g transform="translate(678.000,686.545)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<polyline points="106.000,788.593 158.000,771.846 210.000,758.642 262.000,747.869 314.000,738.863 366.000,731.193 418.000,724.566 470.000,718.773 522.000,713.659 574.000,709.107 626.000,705.027 678.000,701.346" fill="none" stroke="#a94910" stroke-width="2.6" stroke-dasharray="8 5"/>
+<g><title>2.5° · 4 × 12 · 0.01 · 1.548846</title>
+<g transform="translate(106.000,788.593)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<g><title>2.5° · 4 × 12 · 0.02 · 2.7065</title>
+<g transform="translate(158.000,771.846)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<g><title>2.5° · 4 × 12 · 0.03 · 3.619192</title>
+<g transform="translate(210.000,758.642)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<g><title>2.5° · 4 × 12 · 0.04 · 4.363872</title>
+<g transform="translate(262.000,747.869)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<g><title>2.5° · 4 × 12 · 0.05 · 4.986453</title>
+<g transform="translate(314.000,738.863)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<g><title>2.5° · 4 × 12 · 0.06 · 5.51662</title>
+<g transform="translate(366.000,731.193)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<g><title>2.5° · 4 × 12 · 0.07 · 5.974682</title>
+<g transform="translate(418.000,724.566)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<g><title>2.5° · 4 × 12 · 0.08 · 6.375127</title>
+<g transform="translate(470.000,718.773)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<g><title>2.5° · 4 × 12 · 0.09 · 6.728628</title>
+<g transform="translate(522.000,713.659)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<g><title>2.5° · 4 × 12 · 0.1 · 7.043274</title>
+<g transform="translate(574.000,709.107)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<g><title>2.5° · 4 × 12 · 0.11 · 7.325329</title>
+<g transform="translate(626.000,705.027)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<g><title>2.5° · 4 × 12 · 0.12 · 7.579738</title>
+<g transform="translate(678.000,701.346)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<rect x="730" y="538" width="670" height="340" fill="#ffffff" rx="12"/>
+<text x="752" y="570" font-size="21" fill="#132e3c" font-weight="700" text-anchor="start">Two-timescale TS   /   20 dB satellite factor</text>
+<line x1="796.000" y1="811.000" x2="1368.000" y2="811.000" stroke="#a8babc" stroke-width="1.0"/>
+<text x="784" y="816" font-size="15" fill="#425b66" font-weight="400" text-anchor="end">0</text>
+<line x1="796.000" y1="767.600" x2="1368.000" y2="767.600" stroke="#dce5e6" stroke-width="1.0"/>
+<text x="784" y="772.6" font-size="15" fill="#425b66" font-weight="400" text-anchor="end">3</text>
+<line x1="796.000" y1="724.200" x2="1368.000" y2="724.200" stroke="#dce5e6" stroke-width="1.0"/>
+<text x="784" y="729.2" font-size="15" fill="#425b66" font-weight="400" text-anchor="end">6</text>
+<line x1="796.000" y1="680.800" x2="1368.000" y2="680.800" stroke="#dce5e6" stroke-width="1.0"/>
+<text x="784" y="685.8" font-size="15" fill="#425b66" font-weight="400" text-anchor="end">9</text>
+<line x1="796.000" y1="637.400" x2="1368.000" y2="637.400" stroke="#dce5e6" stroke-width="1.0"/>
+<text x="784" y="642.4" font-size="15" fill="#425b66" font-weight="400" text-anchor="end">12</text>
+<line x1="796.000" y1="594.000" x2="1368.000" y2="594.000" stroke="#dce5e6" stroke-width="1.0"/>
+<text x="784" y="599" font-size="15" fill="#425b66" font-weight="400" text-anchor="end">15</text>
+<line x1="796.000" y1="811.000" x2="796.000" y2="816.000" stroke="#425b66" stroke-width="1.0"/>
+<text x="796" y="834" font-size="15" fill="#425b66" font-weight="400" text-anchor="middle">0.01</text>
+<line x1="900.000" y1="811.000" x2="900.000" y2="816.000" stroke="#425b66" stroke-width="1.0"/>
+<text x="900" y="834" font-size="15" fill="#425b66" font-weight="400" text-anchor="middle">0.03</text>
+<line x1="1056.000" y1="811.000" x2="1056.000" y2="816.000" stroke="#425b66" stroke-width="1.0"/>
+<text x="1056" y="834" font-size="15" fill="#425b66" font-weight="400" text-anchor="middle">0.06</text>
+<line x1="1212.000" y1="811.000" x2="1212.000" y2="816.000" stroke="#425b66" stroke-width="1.0"/>
+<text x="1212" y="834" font-size="15" fill="#425b66" font-weight="400" text-anchor="middle">0.09</text>
+<line x1="1368.000" y1="811.000" x2="1368.000" y2="816.000" stroke="#425b66" stroke-width="1.0"/>
+<text x="1368" y="834" font-size="15" fill="#425b66" font-weight="400" text-anchor="middle">0.12</text>
+<text x="1082" y="861" font-size="16" fill="#425b66" font-weight="400" text-anchor="middle">Protected-terminal limit / noise power</text>
+<polyline points="796.000,794.982 848.000,779.782 900.000,765.550 952.000,753.506 1004.000,742.358 1056.000,731.707 1108.000,721.509 1160.000,711.752 1212.000,702.432 1264.000,693.543 1316.000,685.077 1368.000,679.844" fill="none" stroke="#007367" stroke-width="2.6"/>
+<g><title>Three satellites · 0.01 · 1.107268</title>
+<g transform="translate(796.000,794.982)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>Three satellites · 0.02 · 2.15791</title>
+<g transform="translate(848.000,779.782)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>Three satellites · 0.03 · 3.141676</title>
+<g transform="translate(900.000,765.550)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>Three satellites · 0.04 · 3.974256</title>
+<g transform="translate(952.000,753.506)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>Three satellites · 0.05 · 4.744824</title>
+<g transform="translate(1004.000,742.358)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>Three satellites · 0.06 · 5.481059</title>
+<g transform="translate(1056.000,731.707)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>Three satellites · 0.07 · 6.186018</title>
+<g transform="translate(1108.000,721.509)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>Three satellites · 0.08 · 6.86046</title>
+<g transform="translate(1160.000,711.752)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>Three satellites · 0.09 · 7.504681</title>
+<g transform="translate(1212.000,702.432)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>Three satellites · 0.1 · 8.119131</title>
+<g transform="translate(1264.000,693.543)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>Three satellites · 0.11 · 8.704341</title>
+<g transform="translate(1316.000,685.077)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>Three satellites · 0.12 · 9.066071</title>
+<g transform="translate(1368.000,679.844)" stroke="#007367" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<polyline points="796.000,809.832 848.000,808.857 900.000,808.029 952.000,807.318 1004.000,806.700 1056.000,806.158 1108.000,805.679 1160.000,805.252 1212.000,804.871 1264.000,804.558 1316.000,807.814 1368.000,807.597" fill="none" stroke="#175baf" stroke-width="2.6"/>
+<g><title>1.25° · 6 × 8 · 0.01 · 0.08071681</title>
+<g transform="translate(796.000,809.832)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>1.25° · 6 × 8 · 0.02 · 0.1481407</title>
+<g transform="translate(848.000,808.857)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>1.25° · 6 × 8 · 0.03 · 0.2053413</title>
+<g transform="translate(900.000,808.029)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>1.25° · 6 × 8 · 0.04 · 0.2544986</title>
+<g transform="translate(952.000,807.318)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>1.25° · 6 × 8 · 0.05 · 0.2972085</title>
+<g transform="translate(1004.000,806.700)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>1.25° · 6 × 8 · 0.06 · 0.3346688</title>
+<g transform="translate(1056.000,806.158)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>1.25° · 6 × 8 · 0.07 · 0.3678</title>
+<g transform="translate(1108.000,805.679)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>1.25° · 6 × 8 · 0.08 · 0.3973196</title>
+<g transform="translate(1160.000,805.252)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>1.25° · 6 × 8 · 0.09 · 0.423638</title>
+<g transform="translate(1212.000,804.871)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>1.25° · 6 × 8 · 0.1 · 0.4453072</title>
+<g transform="translate(1264.000,804.558)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>1.25° · 6 × 8 · 0.11 · 0.2202079</title>
+<g transform="translate(1316.000,807.814)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<g><title>1.25° · 6 × 8 · 0.12 · 0.2352012</title>
+<g transform="translate(1368.000,807.597)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<polyline points="796.000,809.574 848.000,808.358 900.000,807.307 952.000,806.387 1004.000,805.577 1056.000,804.856 1108.000,804.210 1160.000,803.629 1212.000,803.102 1264.000,802.623 1316.000,802.188 1368.000,801.806" fill="none" stroke="#175baf" stroke-width="2.6" stroke-dasharray="8 5"/>
+<g><title>1.25° · 4 × 12 · 0.01 · 0.09856517</title>
+<g transform="translate(796.000,809.574)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<g><title>1.25° · 4 × 12 · 0.02 · 0.1826308</title>
+<g transform="translate(848.000,808.358)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<g><title>1.25° · 4 × 12 · 0.03 · 0.25531</title>
+<g transform="translate(900.000,807.307)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<g><title>1.25° · 4 × 12 · 0.04 · 0.3188393</title>
+<g transform="translate(952.000,806.387)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<g><title>1.25° · 4 × 12 · 0.05 · 0.3748841</title>
+<g transform="translate(1004.000,805.577)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<g><title>1.25° · 4 × 12 · 0.06 · 0.4247178</title>
+<g transform="translate(1056.000,804.856)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<g><title>1.25° · 4 × 12 · 0.07 · 0.4693354</title>
+<g transform="translate(1108.000,804.210)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<g><title>1.25° · 4 × 12 · 0.08 · 0.5095293</title>
+<g transform="translate(1160.000,803.629)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<g><title>1.25° · 4 × 12 · 0.09 · 0.5459415</title>
+<g transform="translate(1212.000,803.102)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<g><title>1.25° · 4 × 12 · 0.1 · 0.5790552</title>
+<g transform="translate(1264.000,802.623)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<g><title>1.25° · 4 × 12 · 0.11 · 0.6090988</title>
+<g transform="translate(1316.000,802.188)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<g><title>1.25° · 4 × 12 · 0.12 · 0.6355199</title>
+<g transform="translate(1368.000,801.806)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<polyline points="796.000,794.446 848.000,778.236 900.000,762.369 952.000,746.845 1004.000,731.661 1056.000,716.811 1108.000,702.269 1160.000,688.646 1212.000,676.090 1264.000,664.023 1316.000,652.314 1368.000,640.901" fill="none" stroke="#a94910" stroke-width="2.6"/>
+<g><title>2.5° · 6 × 8 · 0.01 · 1.144262</title>
+<g transform="translate(796.000,794.446)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<g><title>2.5° · 6 × 8 · 0.02 · 2.264803</title>
+<g transform="translate(848.000,778.236)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<g><title>2.5° · 6 × 8 · 0.03 · 3.361593</title>
+<g transform="translate(900.000,762.369)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<g><title>2.5° · 6 × 8 · 0.04 · 4.434699</title>
+<g transform="translate(952.000,746.845)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<g><title>2.5° · 6 × 8 · 0.05 · 5.484286</title>
+<g transform="translate(1004.000,731.661)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<g><title>2.5° · 6 × 8 · 0.06 · 6.510765</title>
+<g transform="translate(1056.000,716.811)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<g><title>2.5° · 6 × 8 · 0.07 · 7.515981</title>
+<g transform="translate(1108.000,702.269)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<g><title>2.5° · 6 × 8 · 0.08 · 8.457679</title>
+<g transform="translate(1160.000,688.646)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<g><title>2.5° · 6 × 8 · 0.09 · 9.325595</title>
+<g transform="translate(1212.000,676.090)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<g><title>2.5° · 6 × 8 · 0.1 · 10.15971</title>
+<g transform="translate(1264.000,664.023)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<g><title>2.5° · 6 × 8 · 0.11 · 10.9691</title>
+<g transform="translate(1316.000,652.314)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<g><title>2.5° · 6 × 8 · 0.12 · 11.75802</title>
+<g transform="translate(1368.000,640.901)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.2 4,3.1 -4,3.1"/>
+</g>
+</g>
+<polyline points="796.000,796.479 848.000,783.793 900.000,772.509 952.000,762.344 1004.000,753.099 1056.000,744.696 1108.000,737.059 1160.000,730.030 1212.000,723.511 1264.000,717.447 1316.000,711.775 1368.000,706.450" fill="none" stroke="#a94910" stroke-width="2.6" stroke-dasharray="8 5"/>
+<g><title>2.5° · 4 × 12 · 0.01 · 1.003739</title>
+<g transform="translate(796.000,796.479)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<g><title>2.5° · 4 × 12 · 0.02 · 1.880666</title>
+<g transform="translate(848.000,783.793)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<g><title>2.5° · 4 × 12 · 0.03 · 2.660681</title>
+<g transform="translate(900.000,772.509)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<g><title>2.5° · 4 × 12 · 0.04 · 3.363348</title>
+<g transform="translate(952.000,762.344)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<g><title>2.5° · 4 × 12 · 0.05 · 4.002388</title>
+<g transform="translate(1004.000,753.099)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<g><title>2.5° · 4 × 12 · 0.06 · 4.583194</title>
+<g transform="translate(1056.000,744.696)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<g><title>2.5° · 4 × 12 · 0.07 · 5.111116</title>
+<g transform="translate(1108.000,737.059)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<g><title>2.5° · 4 × 12 · 0.08 · 5.597032</title>
+<g transform="translate(1160.000,730.030)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<g><title>2.5° · 4 × 12 · 0.09 · 6.047617</title>
+<g transform="translate(1212.000,723.511)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<g><title>2.5° · 4 × 12 · 0.1 · 6.466832</title>
+<g transform="translate(1264.000,717.447)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<g><title>2.5° · 4 × 12 · 0.11 · 6.858869</title>
+<g transform="translate(1316.000,711.775)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+<g><title>2.5° · 4 × 12 · 0.12 · 7.226982</title>
+<g transform="translate(1368.000,706.450)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<polygon points="0,-4.3 4.3,0 0,4.3 -4.3,0"/>
+</g>
+</g>
+</svg>

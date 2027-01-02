@@ -1,0 +1,542 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 940" width="1440" height="940" role="img" aria-labelledby="heading information" font-family="Arial, Liberation Sans, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<title id="heading">Figure 13. Measured processing time per call</title>
+<desc id="information">Five groups per method, median and range   ·   One phase start   ·   Logarithmic axis in milliseconds Each group lasts at least 0.5 s on both clocks. Times exclude channel setup and precomputed inputs. Local results depend on hardware and load.</desc>
+<rect x="0" y="0" width="1440" height="940" fill="#f4f7f7" rx="0"/>
+<rect x="0" y="0" width="1440" height="7" fill="#007367" rx="0"/>
+<text x="46" y="43" font-size="15" fill="#007367" font-weight="700" text-anchor="start">FIGURE 13     /     COOPERATIVE SATELLITE DOWNLINK</text>
+<text x="1394" y="43" font-size="15" fill="#425b66" font-weight="700" text-anchor="end">RIS–USER SPHERICAL PHASE     /     SIX TERMINALS</text>
+<text x="46" y="88" font-size="34" fill="#132e3c" font-weight="700" text-anchor="start">Measured processing time per call</text>
+<text x="46" y="120" font-size="18" fill="#425b66" font-weight="400" text-anchor="start">Five groups per method, median and range   ·   One phase start   ·   Logarithmic axis in milliseconds</text>
+<text x="46" y="918" font-size="16" fill="#425b66" font-weight="400" text-anchor="start">Each group lasts at least 0.5 s on both clocks. Times exclude channel setup and precomputed inputs. Local results depend on hardware and load.</text>
+<line x1="48.000" y1="155.000" x2="78.000" y2="155.000" stroke="#175baf" stroke-width="2.4"/>
+<g transform="translate(63.000,155.000)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+<text x="87" y="160" font-size="16" fill="#132e3c" font-weight="600" text-anchor="start">Wall time</text>
+<line x1="270.000" y1="155.000" x2="300.000" y2="155.000" stroke="#a94910" stroke-width="2.4"/>
+<g transform="translate(285.000,155.000)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+<text x="309" y="160" font-size="16" fill="#132e3c" font-weight="600" text-anchor="start">Process CPU time</text>
+<text x="1394" y="160" font-size="17" fill="#425b66" font-weight="400" text-anchor="end">LEO 10 dB   ·   RIS to user 9 dB   ·   GT limit 0.06</text>
+<rect x="40" y="181" width="670" height="340" fill="#fff" rx="12"/>
+<text x="58" y="213" font-size="20" fill="#132e3c" font-weight="700" text-anchor="start">Three satellites   /   25 subsurfaces</text>
+<text x="58" y="244" font-size="15" fill="#425b66" font-weight="600" text-anchor="start">Method</text>
+<text x="608" y="244" font-size="15" fill="#175baf" font-weight="700" text-anchor="end">Wall</text>
+<text x="686" y="244" font-size="15" fill="#a94910" font-weight="700" text-anchor="end">CPU</text>
+<line x1="192.000" y1="253.000" x2="192.000" y2="488.000" stroke="#dce5e6" stroke-width="1.0"/>
+<text x="192" y="244" font-size="15" fill="#425b66" font-weight="400" text-anchor="middle">0.1</text>
+<line x1="275.250" y1="253.000" x2="275.250" y2="488.000" stroke="#dce5e6" stroke-width="1.0"/>
+<text x="275.25" y="244" font-size="15" fill="#425b66" font-weight="400" text-anchor="middle">1</text>
+<line x1="358.500" y1="253.000" x2="358.500" y2="488.000" stroke="#dce5e6" stroke-width="1.0"/>
+<text x="358.5" y="244" font-size="15" fill="#425b66" font-weight="400" text-anchor="middle">10</text>
+<line x1="441.750" y1="253.000" x2="441.750" y2="488.000" stroke="#dce5e6" stroke-width="1.0"/>
+<text x="441.75" y="244" font-size="15" fill="#425b66" font-weight="400" text-anchor="middle">100</text>
+<line x1="525.000" y1="253.000" x2="525.000" y2="488.000" stroke="#dce5e6" stroke-width="1.0"/>
+<text x="525" y="244" font-size="15" fill="#425b66" font-weight="400" text-anchor="middle">1000</text>
+<text x="58" y="277" font-size="16" fill="#132e3c" font-weight="600" text-anchor="start">AP-NoRIS</text>
+<line x1="312.418" y1="266.500" x2="312.652" y2="266.500" stroke="#175baf" stroke-width="2.1"/>
+<line x1="312.418" y1="263.500" x2="312.418" y2="269.500" stroke="#175baf" stroke-width="1.6"/>
+<line x1="312.652" y1="263.500" x2="312.652" y2="269.500" stroke="#175baf" stroke-width="1.6"/>
+<g><title>AP-NoRIS · wall · 2.7973 ms per call</title>
+<g transform="translate(312.441,266.500)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<text x="608" y="277" font-size="16" fill="#175baf" font-weight="600" text-anchor="end">2.8</text>
+<line x1="312.188" y1="277.500" x2="312.592" y2="277.500" stroke="#a94910" stroke-width="2.1"/>
+<line x1="312.188" y1="274.500" x2="312.188" y2="280.500" stroke="#a94910" stroke-width="1.6"/>
+<line x1="312.592" y1="274.500" x2="312.592" y2="280.500" stroke="#a94910" stroke-width="1.6"/>
+<g><title>AP-NoRIS · cpu · 2.7933 ms per call</title>
+<g transform="translate(312.389,277.500)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<text x="686" y="277" font-size="16" fill="#a94910" font-weight="600" text-anchor="end">2.79</text>
+<text x="58" y="316" font-size="16" fill="#132e3c" font-weight="600" text-anchor="start">AP-AO</text>
+<line x1="377.691" y1="305.500" x2="378.249" y2="305.500" stroke="#175baf" stroke-width="2.1"/>
+<line x1="377.691" y1="302.500" x2="377.691" y2="308.500" stroke="#175baf" stroke-width="1.6"/>
+<line x1="378.249" y1="302.500" x2="378.249" y2="308.500" stroke="#175baf" stroke-width="1.6"/>
+<g><title>AP-AO · wall · 17.054 ms per call</title>
+<g transform="translate(377.799,305.500)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<text x="608" y="316" font-size="16" fill="#175baf" font-weight="600" text-anchor="end">17.1</text>
+<line x1="378.081" y1="316.500" x2="378.195" y2="316.500" stroke="#a94910" stroke-width="2.1"/>
+<line x1="378.081" y1="313.500" x2="378.081" y2="319.500" stroke="#a94910" stroke-width="1.6"/>
+<line x1="378.195" y1="313.500" x2="378.195" y2="319.500" stroke="#a94910" stroke-width="1.6"/>
+<g><title>AP-AO · cpu · 17.188 ms per call</title>
+<g transform="translate(378.081,316.500)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<text x="686" y="316" font-size="16" fill="#a94910" font-weight="600" text-anchor="end">17.2</text>
+<text x="58" y="355" font-size="16" fill="#132e3c" font-weight="600" text-anchor="start">MR-S-PA</text>
+<line x1="262.825" y1="344.500" x2="263.048" y2="344.500" stroke="#175baf" stroke-width="2.1"/>
+<line x1="262.825" y1="341.500" x2="262.825" y2="347.500" stroke="#175baf" stroke-width="1.6"/>
+<line x1="263.048" y1="341.500" x2="263.048" y2="347.500" stroke="#175baf" stroke-width="1.6"/>
+<g><title>MR-S-PA · wall · 0.71061 ms per call</title>
+<g transform="translate(262.898,344.500)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<text x="608" y="355" font-size="16" fill="#175baf" font-weight="600" text-anchor="end">0.711</text>
+<line x1="262.776" y1="355.500" x2="263.033" y2="355.500" stroke="#a94910" stroke-width="2.1"/>
+<line x1="262.776" y1="352.500" x2="262.776" y2="358.500" stroke="#a94910" stroke-width="1.6"/>
+<line x1="263.033" y1="352.500" x2="263.033" y2="358.500" stroke="#a94910" stroke-width="1.6"/>
+<g><title>MR-S-PA · cpu · 0.71023 ms per call</title>
+<g transform="translate(262.879,355.500)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<text x="686" y="355" font-size="16" fill="#a94910" font-weight="600" text-anchor="end">0.71</text>
+<text x="58" y="394" font-size="16" fill="#132e3c" font-weight="600" text-anchor="start">MR-TTS-PA</text>
+<line x1="263.928" y1="383.500" x2="264.226" y2="383.500" stroke="#175baf" stroke-width="2.1"/>
+<line x1="263.928" y1="380.500" x2="263.928" y2="386.500" stroke="#175baf" stroke-width="1.6"/>
+<line x1="264.226" y1="380.500" x2="264.226" y2="386.500" stroke="#175baf" stroke-width="1.6"/>
+<g><title>MR-TTS-PA · wall · 0.73288 ms per call</title>
+<g transform="translate(264.014,383.500)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<text x="608" y="394" font-size="16" fill="#175baf" font-weight="600" text-anchor="end">0.733</text>
+<line x1="263.921" y1="394.500" x2="264.080" y2="394.500" stroke="#a94910" stroke-width="2.1"/>
+<line x1="263.921" y1="391.500" x2="263.921" y2="397.500" stroke="#a94910" stroke-width="1.6"/>
+<line x1="264.080" y1="391.500" x2="264.080" y2="397.500" stroke="#a94910" stroke-width="1.6"/>
+<g><title>MR-TTS-PA · cpu · 0.73206 ms per call</title>
+<g transform="translate(263.974,394.500)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<text x="686" y="394" font-size="16" fill="#a94910" font-weight="600" text-anchor="end">0.732</text>
+<text x="58" y="433" font-size="16" fill="#132e3c" font-weight="600" text-anchor="start">MR-S-TS</text>
+<line x1="462.201" y1="422.500" x2="462.465" y2="422.500" stroke="#175baf" stroke-width="2.1"/>
+<line x1="462.201" y1="419.500" x2="462.201" y2="425.500" stroke="#175baf" stroke-width="1.6"/>
+<line x1="462.465" y1="419.500" x2="462.465" y2="425.500" stroke="#175baf" stroke-width="1.6"/>
+<g><title>MR-S-TS · wall · 176.78 ms per call</title>
+<g transform="translate(462.349,422.500)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<text x="608" y="433" font-size="16" fill="#175baf" font-weight="600" text-anchor="end">177</text>
+<line x1="461.331" y1="433.500" x2="462.411" y2="433.500" stroke="#a94910" stroke-width="2.1"/>
+<line x1="461.331" y1="430.500" x2="461.331" y2="436.500" stroke="#a94910" stroke-width="1.6"/>
+<line x1="462.411" y1="430.500" x2="462.411" y2="436.500" stroke="#a94910" stroke-width="1.6"/>
+<g><title>MR-S-TS · cpu · 177.08 ms per call</title>
+<g transform="translate(462.411,433.500)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<text x="686" y="433" font-size="16" fill="#a94910" font-weight="600" text-anchor="end">177</text>
+<text x="58" y="472" font-size="16" fill="#132e3c" font-weight="600" text-anchor="start">MR-TTS-TS</text>
+<line x1="483.309" y1="461.500" x2="483.587" y2="461.500" stroke="#175baf" stroke-width="2.1"/>
+<line x1="483.309" y1="458.500" x2="483.309" y2="464.500" stroke="#175baf" stroke-width="1.6"/>
+<line x1="483.587" y1="458.500" x2="483.587" y2="464.500" stroke="#175baf" stroke-width="1.6"/>
+<g><title>MR-TTS-TS · wall · 317.51 ms per call</title>
+<g transform="translate(483.521,461.500)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<text x="608" y="472" font-size="16" fill="#175baf" font-weight="600" text-anchor="end">318</text>
+<line x1="482.946" y1="472.500" x2="483.839" y2="472.500" stroke="#a94910" stroke-width="2.1"/>
+<line x1="482.946" y1="469.500" x2="482.946" y2="475.500" stroke="#a94910" stroke-width="1.6"/>
+<line x1="483.839" y1="469.500" x2="483.839" y2="475.500" stroke="#a94910" stroke-width="1.6"/>
+<g><title>MR-TTS-TS · cpu · 312.5 ms per call</title>
+<g transform="translate(482.946,472.500)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<text x="686" y="472" font-size="16" fill="#a94910" font-weight="600" text-anchor="end">312</text>
+<text x="58" y="506" font-size="15" fill="#425b66" font-weight="400" text-anchor="start">Time per call (ms)</text>
+<rect x="730" y="181" width="670" height="340" fill="#fff" rx="12"/>
+<text x="748" y="213" font-size="20" fill="#132e3c" font-weight="700" text-anchor="start">Three satellites   /   15 subsurfaces</text>
+<text x="748" y="244" font-size="15" fill="#425b66" font-weight="600" text-anchor="start">Method</text>
+<text x="1298" y="244" font-size="15" fill="#175baf" font-weight="700" text-anchor="end">Wall</text>
+<text x="1376" y="244" font-size="15" fill="#a94910" font-weight="700" text-anchor="end">CPU</text>
+<line x1="882.000" y1="253.000" x2="882.000" y2="488.000" stroke="#dce5e6" stroke-width="1.0"/>
+<text x="882" y="244" font-size="15" fill="#425b66" font-weight="400" text-anchor="middle">0.1</text>
+<line x1="965.250" y1="253.000" x2="965.250" y2="488.000" stroke="#dce5e6" stroke-width="1.0"/>
+<text x="965.25" y="244" font-size="15" fill="#425b66" font-weight="400" text-anchor="middle">1</text>
+<line x1="1048.500" y1="253.000" x2="1048.500" y2="488.000" stroke="#dce5e6" stroke-width="1.0"/>
+<text x="1048.5" y="244" font-size="15" fill="#425b66" font-weight="400" text-anchor="middle">10</text>
+<line x1="1131.750" y1="253.000" x2="1131.750" y2="488.000" stroke="#dce5e6" stroke-width="1.0"/>
+<text x="1131.75" y="244" font-size="15" fill="#425b66" font-weight="400" text-anchor="middle">100</text>
+<line x1="1215.000" y1="253.000" x2="1215.000" y2="488.000" stroke="#dce5e6" stroke-width="1.0"/>
+<text x="1215" y="244" font-size="15" fill="#425b66" font-weight="400" text-anchor="middle">1000</text>
+<text x="748" y="277" font-size="16" fill="#132e3c" font-weight="600" text-anchor="start">AP-NoRIS</text>
+<line x1="1002.525" y1="266.500" x2="1002.668" y2="266.500" stroke="#175baf" stroke-width="2.1"/>
+<line x1="1002.525" y1="263.500" x2="1002.525" y2="269.500" stroke="#175baf" stroke-width="1.6"/>
+<line x1="1002.668" y1="263.500" x2="1002.668" y2="269.500" stroke="#175baf" stroke-width="1.6"/>
+<g><title>AP-NoRIS · wall · 2.8094 ms per call</title>
+<g transform="translate(1002.597,266.500)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<text x="1298" y="277" font-size="16" fill="#175baf" font-weight="600" text-anchor="end">2.81</text>
+<line x1="1002.188" y1="277.500" x2="1003.502" y2="277.500" stroke="#a94910" stroke-width="2.1"/>
+<line x1="1002.188" y1="274.500" x2="1002.188" y2="280.500" stroke="#a94910" stroke-width="1.6"/>
+<line x1="1003.502" y1="274.500" x2="1003.502" y2="280.500" stroke="#a94910" stroke-width="1.6"/>
+<g><title>AP-NoRIS · cpu · 2.809 ms per call</title>
+<g transform="translate(1002.592,277.500)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<text x="1376" y="277" font-size="16" fill="#a94910" font-weight="600" text-anchor="end">2.81</text>
+<text x="748" y="316" font-size="16" fill="#132e3c" font-weight="600" text-anchor="start">AP-AO</text>
+<line x1="1063.894" y1="305.500" x2="1064.105" y2="305.500" stroke="#175baf" stroke-width="2.1"/>
+<line x1="1063.894" y1="302.500" x2="1063.894" y2="308.500" stroke="#175baf" stroke-width="1.6"/>
+<line x1="1064.105" y1="302.500" x2="1064.105" y2="308.500" stroke="#175baf" stroke-width="1.6"/>
+<g><title>AP-AO · wall · 15.363 ms per call</title>
+<g transform="translate(1064.025,305.500)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<text x="1298" y="316" font-size="16" fill="#175baf" font-weight="600" text-anchor="end">15.4</text>
+<line x1="1063.523" y1="316.500" x2="1064.636" y2="316.500" stroke="#a94910" stroke-width="2.1"/>
+<line x1="1063.523" y1="313.500" x2="1063.523" y2="319.500" stroke="#a94910" stroke-width="1.6"/>
+<line x1="1064.636" y1="313.500" x2="1064.636" y2="319.500" stroke="#a94910" stroke-width="1.6"/>
+<g><title>AP-AO · cpu · 15.625 ms per call</title>
+<g transform="translate(1064.636,316.500)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<text x="1376" y="316" font-size="16" fill="#a94910" font-weight="600" text-anchor="end">15.6</text>
+<text x="748" y="355" font-size="16" fill="#132e3c" font-weight="600" text-anchor="start">MR-S-PA</text>
+<line x1="952.742" y1="344.500" x2="952.985" y2="344.500" stroke="#175baf" stroke-width="2.1"/>
+<line x1="952.742" y1="341.500" x2="952.742" y2="347.500" stroke="#175baf" stroke-width="1.6"/>
+<line x1="952.985" y1="341.500" x2="952.985" y2="347.500" stroke="#175baf" stroke-width="1.6"/>
+<g><title>MR-S-PA · wall · 0.70853 ms per call</title>
+<g transform="translate(952.793,344.500)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<text x="1298" y="355" font-size="16" fill="#175baf" font-weight="600" text-anchor="end">0.709</text>
+<line x1="952.725" y1="355.500" x2="952.982" y2="355.500" stroke="#a94910" stroke-width="2.1"/>
+<line x1="952.725" y1="352.500" x2="952.725" y2="358.500" stroke="#a94910" stroke-width="1.6"/>
+<line x1="952.982" y1="352.500" x2="952.982" y2="358.500" stroke="#a94910" stroke-width="1.6"/>
+<g><title>MR-S-PA · cpu · 0.70822 ms per call</title>
+<g transform="translate(952.776,355.500)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<text x="1376" y="355" font-size="16" fill="#a94910" font-weight="600" text-anchor="end">0.708</text>
+<text x="748" y="394" font-size="16" fill="#132e3c" font-weight="600" text-anchor="start">MR-TTS-PA</text>
+<line x1="953.889" y1="383.500" x2="954.265" y2="383.500" stroke="#175baf" stroke-width="2.1"/>
+<line x1="953.889" y1="380.500" x2="953.889" y2="386.500" stroke="#175baf" stroke-width="1.6"/>
+<line x1="954.265" y1="380.500" x2="954.265" y2="386.500" stroke="#175baf" stroke-width="1.6"/>
+<g><title>MR-TTS-PA · wall · 0.73375 ms per call</title>
+<g transform="translate(954.057,383.500)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<text x="1298" y="394" font-size="16" fill="#175baf" font-weight="600" text-anchor="end">0.734</text>
+<line x1="953.868" y1="394.500" x2="954.239" y2="394.500" stroke="#a94910" stroke-width="2.1"/>
+<line x1="953.868" y1="391.500" x2="953.868" y2="397.500" stroke="#a94910" stroke-width="1.6"/>
+<line x1="954.239" y1="391.500" x2="954.239" y2="397.500" stroke="#a94910" stroke-width="1.6"/>
+<g><title>MR-TTS-PA · cpu · 0.73314 ms per call</title>
+<g transform="translate(954.027,394.500)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<text x="1376" y="394" font-size="16" fill="#a94910" font-weight="600" text-anchor="end">0.733</text>
+<text x="748" y="433" font-size="16" fill="#132e3c" font-weight="600" text-anchor="start">MR-S-TS</text>
+<line x1="1110.089" y1="422.500" x2="1110.589" y2="422.500" stroke="#175baf" stroke-width="2.1"/>
+<line x1="1110.089" y1="419.500" x2="1110.089" y2="425.500" stroke="#175baf" stroke-width="1.6"/>
+<line x1="1110.589" y1="419.500" x2="1110.589" y2="425.500" stroke="#175baf" stroke-width="1.6"/>
+<g><title>MR-S-TS · wall · 55.15 ms per call</title>
+<g transform="translate(1110.233,422.500)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<text x="1298" y="433" font-size="16" fill="#175baf" font-weight="600" text-anchor="end">55.1</text>
+<line x1="1110.499" y1="433.500" x2="1110.948" y2="433.500" stroke="#a94910" stroke-width="2.1"/>
+<line x1="1110.499" y1="430.500" x2="1110.499" y2="436.500" stroke="#a94910" stroke-width="1.6"/>
+<line x1="1110.948" y1="430.500" x2="1110.948" y2="436.500" stroke="#a94910" stroke-width="1.6"/>
+<g><title>MR-S-TS · cpu · 56.25 ms per call</title>
+<g transform="translate(1110.948,433.500)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<text x="1376" y="433" font-size="16" fill="#a94910" font-weight="600" text-anchor="end">56.2</text>
+<text x="748" y="472" font-size="16" fill="#132e3c" font-weight="600" text-anchor="start">MR-TTS-TS</text>
+<line x1="1115.993" y1="461.500" x2="1116.269" y2="461.500" stroke="#175baf" stroke-width="2.1"/>
+<line x1="1115.993" y1="458.500" x2="1115.993" y2="464.500" stroke="#175baf" stroke-width="1.6"/>
+<line x1="1116.269" y1="458.500" x2="1116.269" y2="464.500" stroke="#175baf" stroke-width="1.6"/>
+<g><title>MR-TTS-TS · wall · 65.146 ms per call</title>
+<g transform="translate(1116.256,461.500)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<text x="1298" y="472" font-size="16" fill="#175baf" font-weight="600" text-anchor="end">65.1</text>
+<line x1="1115.870" y1="472.500" x2="1116.949" y2="472.500" stroke="#a94910" stroke-width="2.1"/>
+<line x1="1115.870" y1="469.500" x2="1115.870" y2="475.500" stroke="#a94910" stroke-width="1.6"/>
+<line x1="1116.949" y1="469.500" x2="1116.949" y2="475.500" stroke="#a94910" stroke-width="1.6"/>
+<g><title>MR-TTS-TS · cpu · 64.453 ms per call</title>
+<g transform="translate(1115.870,472.500)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<text x="1376" y="472" font-size="16" fill="#a94910" font-weight="600" text-anchor="end">64.5</text>
+<text x="748" y="506" font-size="15" fill="#425b66" font-weight="400" text-anchor="start">Time per call (ms)</text>
+<rect x="40" y="538" width="670" height="340" fill="#fff" rx="12"/>
+<text x="58" y="570" font-size="20" fill="#132e3c" font-weight="700" text-anchor="start">One satellite   /   6 × 8 array   /   25 subsurfaces</text>
+<text x="58" y="601" font-size="15" fill="#425b66" font-weight="600" text-anchor="start">Method</text>
+<text x="608" y="601" font-size="15" fill="#175baf" font-weight="700" text-anchor="end">Wall</text>
+<text x="686" y="601" font-size="15" fill="#a94910" font-weight="700" text-anchor="end">CPU</text>
+<line x1="192.000" y1="610.000" x2="192.000" y2="845.000" stroke="#dce5e6" stroke-width="1.0"/>
+<text x="192" y="601" font-size="15" fill="#425b66" font-weight="400" text-anchor="middle">0.1</text>
+<line x1="275.250" y1="610.000" x2="275.250" y2="845.000" stroke="#dce5e6" stroke-width="1.0"/>
+<text x="275.25" y="601" font-size="15" fill="#425b66" font-weight="400" text-anchor="middle">1</text>
+<line x1="358.500" y1="610.000" x2="358.500" y2="845.000" stroke="#dce5e6" stroke-width="1.0"/>
+<text x="358.5" y="601" font-size="15" fill="#425b66" font-weight="400" text-anchor="middle">10</text>
+<line x1="441.750" y1="610.000" x2="441.750" y2="845.000" stroke="#dce5e6" stroke-width="1.0"/>
+<text x="441.75" y="601" font-size="15" fill="#425b66" font-weight="400" text-anchor="middle">100</text>
+<line x1="525.000" y1="610.000" x2="525.000" y2="845.000" stroke="#dce5e6" stroke-width="1.0"/>
+<text x="525" y="601" font-size="15" fill="#425b66" font-weight="400" text-anchor="middle">1000</text>
+<text x="58" y="634" font-size="16" fill="#132e3c" font-weight="600" text-anchor="start">AP-NoRIS</text>
+<line x1="313.897" y1="623.500" x2="314.385" y2="623.500" stroke="#175baf" stroke-width="2.1"/>
+<line x1="313.897" y1="620.500" x2="313.897" y2="626.500" stroke="#175baf" stroke-width="1.6"/>
+<line x1="314.385" y1="620.500" x2="314.385" y2="626.500" stroke="#175baf" stroke-width="1.6"/>
+<g><title>AP-NoRIS · wall · 2.9317 ms per call</title>
+<g transform="translate(314.138,623.500)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<text x="608" y="634" font-size="16" fill="#175baf" font-weight="600" text-anchor="end">2.93</text>
+<line x1="313.832" y1="634.500" x2="314.254" y2="634.500" stroke="#a94910" stroke-width="2.1"/>
+<line x1="313.832" y1="631.500" x2="313.832" y2="637.500" stroke="#a94910" stroke-width="1.6"/>
+<line x1="314.254" y1="631.500" x2="314.254" y2="637.500" stroke="#a94910" stroke-width="1.6"/>
+<g><title>AP-NoRIS · cpu · 2.924 ms per call</title>
+<g transform="translate(314.042,634.500)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<text x="686" y="634" font-size="16" fill="#a94910" font-weight="600" text-anchor="end">2.92</text>
+<text x="58" y="673" font-size="16" fill="#132e3c" font-weight="600" text-anchor="start">AP-AO</text>
+<line x1="370.872" y1="662.500" x2="371.119" y2="662.500" stroke="#175baf" stroke-width="2.1"/>
+<line x1="370.872" y1="659.500" x2="370.872" y2="665.500" stroke="#175baf" stroke-width="1.6"/>
+<line x1="371.119" y1="659.500" x2="371.119" y2="665.500" stroke="#175baf" stroke-width="1.6"/>
+<g><title>AP-AO · wall · 14.11 ms per call</title>
+<g transform="translate(370.947,662.500)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<text x="608" y="673" font-size="16" fill="#175baf" font-weight="600" text-anchor="end">14.1</text>
+<line x1="370.377" y1="673.500" x2="371.490" y2="673.500" stroke="#a94910" stroke-width="2.1"/>
+<line x1="370.377" y1="670.500" x2="370.377" y2="676.500" stroke="#a94910" stroke-width="1.6"/>
+<line x1="371.490" y1="670.500" x2="371.490" y2="676.500" stroke="#a94910" stroke-width="1.6"/>
+<g><title>AP-AO · cpu · 14.323 ms per call</title>
+<g transform="translate(371.490,673.500)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<text x="686" y="673" font-size="16" fill="#a94910" font-weight="600" text-anchor="end">14.3</text>
+<text x="58" y="712" font-size="16" fill="#132e3c" font-weight="600" text-anchor="start">MR-S-PA</text>
+<line x1="267.657" y1="701.500" x2="267.941" y2="701.500" stroke="#175baf" stroke-width="2.1"/>
+<line x1="267.657" y1="698.500" x2="267.657" y2="704.500" stroke="#175baf" stroke-width="1.6"/>
+<line x1="267.941" y1="698.500" x2="267.941" y2="704.500" stroke="#175baf" stroke-width="1.6"/>
+<g><title>MR-S-PA · wall · 0.8143 ms per call</title>
+<g transform="translate(267.823,701.500)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<text x="608" y="712" font-size="16" fill="#175baf" font-weight="600" text-anchor="end">0.814</text>
+<line x1="267.648" y1="712.500" x2="267.883" y2="712.500" stroke="#a94910" stroke-width="2.1"/>
+<line x1="267.648" y1="709.500" x2="267.648" y2="715.500" stroke="#a94910" stroke-width="1.6"/>
+<line x1="267.883" y1="709.500" x2="267.883" y2="715.500" stroke="#a94910" stroke-width="1.6"/>
+<g><title>MR-S-PA · cpu · 0.81301 ms per call</title>
+<g transform="translate(267.765,712.500)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<text x="686" y="712" font-size="16" fill="#a94910" font-weight="600" text-anchor="end">0.813</text>
+<text x="58" y="751" font-size="16" fill="#132e3c" font-weight="600" text-anchor="start">MR-TTS-PA</text>
+<line x1="265.916" y1="740.500" x2="266.304" y2="740.500" stroke="#175baf" stroke-width="2.1"/>
+<line x1="265.916" y1="737.500" x2="265.916" y2="743.500" stroke="#175baf" stroke-width="1.6"/>
+<line x1="266.304" y1="737.500" x2="266.304" y2="743.500" stroke="#175baf" stroke-width="1.6"/>
+<g><title>MR-TTS-PA · wall · 0.77501 ms per call</title>
+<g transform="translate(266.035,740.500)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<text x="608" y="751" font-size="16" fill="#175baf" font-weight="600" text-anchor="end">0.775</text>
+<line x1="265.267" y1="751.500" x2="267.381" y2="751.500" stroke="#a94910" stroke-width="2.1"/>
+<line x1="265.267" y1="748.500" x2="265.267" y2="754.500" stroke="#a94910" stroke-width="1.6"/>
+<line x1="267.381" y1="748.500" x2="267.381" y2="754.500" stroke="#a94910" stroke-width="1.6"/>
+<g><title>MR-TTS-PA · cpu · 0.77399 ms per call</title>
+<g transform="translate(265.987,751.500)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<text x="686" y="751" font-size="16" fill="#a94910" font-weight="600" text-anchor="end">0.774</text>
+<text x="58" y="790" font-size="16" fill="#132e3c" font-weight="600" text-anchor="start">MR-S-TS</text>
+<line x1="383.930" y1="779.500" x2="384.165" y2="779.500" stroke="#175baf" stroke-width="2.1"/>
+<line x1="383.930" y1="776.500" x2="383.930" y2="782.500" stroke="#175baf" stroke-width="1.6"/>
+<line x1="384.165" y1="776.500" x2="384.165" y2="782.500" stroke="#175baf" stroke-width="1.6"/>
+<g><title>MR-S-TS · wall · 20.32 ms per call</title>
+<g transform="translate(384.135,779.500)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<text x="608" y="790" font-size="16" fill="#175baf" font-weight="600" text-anchor="end">20.3</text>
+<line x1="384.673" y1="790.500" x2="384.673" y2="790.500" stroke="#a94910" stroke-width="2.1"/>
+<line x1="384.673" y1="787.500" x2="384.673" y2="793.500" stroke="#a94910" stroke-width="1.6"/>
+<line x1="384.673" y1="787.500" x2="384.673" y2="793.500" stroke="#a94910" stroke-width="1.6"/>
+<g><title>MR-S-TS · cpu · 20.625 ms per call</title>
+<g transform="translate(384.673,790.500)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<text x="686" y="790" font-size="16" fill="#a94910" font-weight="600" text-anchor="end">20.6</text>
+<text x="58" y="829" font-size="16" fill="#132e3c" font-weight="600" text-anchor="start">MR-TTS-TS</text>
+<line x1="392.286" y1="818.500" x2="392.628" y2="818.500" stroke="#175baf" stroke-width="2.1"/>
+<line x1="392.286" y1="815.500" x2="392.286" y2="821.500" stroke="#175baf" stroke-width="1.6"/>
+<line x1="392.628" y1="815.500" x2="392.628" y2="821.500" stroke="#175baf" stroke-width="1.6"/>
+<g><title>MR-TTS-TS · wall · 25.635 ms per call</title>
+<g transform="translate(392.535,818.500)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<text x="608" y="829" font-size="16" fill="#175baf" font-weight="600" text-anchor="end">25.6</text>
+<line x1="391.629" y1="829.500" x2="392.741" y2="829.500" stroke="#a94910" stroke-width="2.1"/>
+<line x1="391.629" y1="826.500" x2="391.629" y2="832.500" stroke="#a94910" stroke-width="1.6"/>
+<line x1="392.741" y1="826.500" x2="392.741" y2="832.500" stroke="#a94910" stroke-width="1.6"/>
+<g><title>MR-TTS-TS · cpu · 25.781 ms per call</title>
+<g transform="translate(392.741,829.500)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<text x="686" y="829" font-size="16" fill="#a94910" font-weight="600" text-anchor="end">25.8</text>
+<text x="58" y="863" font-size="15" fill="#425b66" font-weight="400" text-anchor="start">Time per call (ms)</text>
+<rect x="730" y="538" width="670" height="340" fill="#fff" rx="12"/>
+<text x="748" y="570" font-size="20" fill="#132e3c" font-weight="700" text-anchor="start">One satellite   /   4 × 12 array   /   25 subsurfaces</text>
+<text x="748" y="601" font-size="15" fill="#425b66" font-weight="600" text-anchor="start">Method</text>
+<text x="1298" y="601" font-size="15" fill="#175baf" font-weight="700" text-anchor="end">Wall</text>
+<text x="1376" y="601" font-size="15" fill="#a94910" font-weight="700" text-anchor="end">CPU</text>
+<line x1="882.000" y1="610.000" x2="882.000" y2="845.000" stroke="#dce5e6" stroke-width="1.0"/>
+<text x="882" y="601" font-size="15" fill="#425b66" font-weight="400" text-anchor="middle">0.1</text>
+<line x1="965.250" y1="610.000" x2="965.250" y2="845.000" stroke="#dce5e6" stroke-width="1.0"/>
+<text x="965.25" y="601" font-size="15" fill="#425b66" font-weight="400" text-anchor="middle">1</text>
+<line x1="1048.500" y1="610.000" x2="1048.500" y2="845.000" stroke="#dce5e6" stroke-width="1.0"/>
+<text x="1048.5" y="601" font-size="15" fill="#425b66" font-weight="400" text-anchor="middle">10</text>
+<line x1="1131.750" y1="610.000" x2="1131.750" y2="845.000" stroke="#dce5e6" stroke-width="1.0"/>
+<text x="1131.75" y="601" font-size="15" fill="#425b66" font-weight="400" text-anchor="middle">100</text>
+<line x1="1215.000" y1="610.000" x2="1215.000" y2="845.000" stroke="#dce5e6" stroke-width="1.0"/>
+<text x="1215" y="601" font-size="15" fill="#425b66" font-weight="400" text-anchor="middle">1000</text>
+<text x="748" y="634" font-size="16" fill="#132e3c" font-weight="600" text-anchor="start">AP-NoRIS</text>
+<line x1="1003.806" y1="623.500" x2="1004.048" y2="623.500" stroke="#175baf" stroke-width="2.1"/>
+<line x1="1003.806" y1="620.500" x2="1003.806" y2="626.500" stroke="#175baf" stroke-width="1.6"/>
+<line x1="1004.048" y1="620.500" x2="1004.048" y2="626.500" stroke="#175baf" stroke-width="1.6"/>
+<g><title>AP-NoRIS · wall · 2.92 ms per call</title>
+<g transform="translate(1003.994,623.500)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<text x="1298" y="634" font-size="16" fill="#175baf" font-weight="600" text-anchor="end">2.92</text>
+<line x1="1003.206" y1="634.500" x2="1003.832" y2="634.500" stroke="#a94910" stroke-width="2.1"/>
+<line x1="1003.206" y1="631.500" x2="1003.206" y2="637.500" stroke="#a94910" stroke-width="1.6"/>
+<line x1="1003.832" y1="631.500" x2="1003.832" y2="637.500" stroke="#a94910" stroke-width="1.6"/>
+<g><title>AP-NoRIS · cpu · 2.907 ms per call</title>
+<g transform="translate(1003.832,634.500)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<text x="1376" y="634" font-size="16" fill="#a94910" font-weight="600" text-anchor="end">2.91</text>
+<text x="748" y="673" font-size="16" fill="#132e3c" font-weight="600" text-anchor="start">AP-AO</text>
+<line x1="1060.982" y1="662.500" x2="1061.398" y2="662.500" stroke="#175baf" stroke-width="2.1"/>
+<line x1="1060.982" y1="659.500" x2="1060.982" y2="665.500" stroke="#175baf" stroke-width="1.6"/>
+<line x1="1061.398" y1="659.500" x2="1061.398" y2="665.500" stroke="#175baf" stroke-width="1.6"/>
+<g><title>AP-AO · wall · 14.167 ms per call</title>
+<g transform="translate(1061.094,662.500)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<text x="1298" y="673" font-size="16" fill="#175baf" font-weight="600" text-anchor="end">14.2</text>
+<line x1="1060.377" y1="673.500" x2="1061.490" y2="673.500" stroke="#a94910" stroke-width="2.1"/>
+<line x1="1060.377" y1="670.500" x2="1060.377" y2="676.500" stroke="#a94910" stroke-width="1.6"/>
+<line x1="1061.490" y1="670.500" x2="1061.490" y2="676.500" stroke="#a94910" stroke-width="1.6"/>
+<g><title>AP-AO · cpu · 14.286 ms per call</title>
+<g transform="translate(1061.396,673.500)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<text x="1376" y="673" font-size="16" fill="#a94910" font-weight="600" text-anchor="end">14.3</text>
+<text x="748" y="712" font-size="16" fill="#132e3c" font-weight="600" text-anchor="start">MR-S-PA</text>
+<line x1="957.706" y1="701.500" x2="958.449" y2="701.500" stroke="#175baf" stroke-width="2.1"/>
+<line x1="957.706" y1="698.500" x2="957.706" y2="704.500" stroke="#175baf" stroke-width="1.6"/>
+<line x1="958.449" y1="698.500" x2="958.449" y2="704.500" stroke="#175baf" stroke-width="1.6"/>
+<g><title>MR-S-PA · wall · 0.81472 ms per call</title>
+<g transform="translate(957.841,701.500)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<text x="1298" y="712" font-size="16" fill="#175baf" font-weight="600" text-anchor="end">0.815</text>
+<line x1="957.824" y1="712.500" x2="958.761" y2="712.500" stroke="#a94910" stroke-width="2.1"/>
+<line x1="957.824" y1="709.500" x2="957.824" y2="715.500" stroke="#a94910" stroke-width="1.6"/>
+<line x1="958.761" y1="709.500" x2="958.761" y2="715.500" stroke="#a94910" stroke-width="1.6"/>
+<g><title>MR-S-PA · cpu · 0.81566 ms per call</title>
+<g transform="translate(957.883,712.500)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<text x="1376" y="712" font-size="16" fill="#a94910" font-weight="600" text-anchor="end">0.816</text>
+<text x="748" y="751" font-size="16" fill="#132e3c" font-weight="600" text-anchor="start">MR-TTS-PA</text>
+<line x1="958.788" y1="740.500" x2="959.037" y2="740.500" stroke="#175baf" stroke-width="2.1"/>
+<line x1="958.788" y1="737.500" x2="958.788" y2="743.500" stroke="#175baf" stroke-width="1.6"/>
+<line x1="959.037" y1="737.500" x2="959.037" y2="743.500" stroke="#175baf" stroke-width="1.6"/>
+<g><title>MR-TTS-PA · wall · 0.83981 ms per call</title>
+<g transform="translate(958.938,740.500)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<text x="1298" y="751" font-size="16" fill="#175baf" font-weight="600" text-anchor="end">0.84</text>
+<line x1="958.779" y1="751.500" x2="959.022" y2="751.500" stroke="#a94910" stroke-width="2.1"/>
+<line x1="958.779" y1="748.500" x2="958.779" y2="754.500" stroke="#a94910" stroke-width="1.6"/>
+<line x1="959.022" y1="748.500" x2="959.022" y2="754.500" stroke="#a94910" stroke-width="1.6"/>
+<g><title>MR-TTS-PA · cpu · 0.83893 ms per call</title>
+<g transform="translate(958.900,751.500)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<text x="1376" y="751" font-size="16" fill="#a94910" font-weight="600" text-anchor="end">0.839</text>
+<text x="748" y="790" font-size="16" fill="#132e3c" font-weight="600" text-anchor="start">MR-S-TS</text>
+<line x1="1069.637" y1="779.500" x2="1069.776" y2="779.500" stroke="#175baf" stroke-width="2.1"/>
+<line x1="1069.637" y1="776.500" x2="1069.637" y2="782.500" stroke="#175baf" stroke-width="1.6"/>
+<line x1="1069.776" y1="776.500" x2="1069.776" y2="782.500" stroke="#175baf" stroke-width="1.6"/>
+<g><title>MR-S-TS · wall · 17.968 ms per call</title>
+<g transform="translate(1069.687,779.500)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<text x="1298" y="790" font-size="16" fill="#175baf" font-weight="600" text-anchor="end">18</text>
+<line x1="1069.463" y1="790.500" x2="1070.576" y2="790.500" stroke="#a94910" stroke-width="2.1"/>
+<line x1="1069.463" y1="787.500" x2="1069.463" y2="793.500" stroke="#a94910" stroke-width="1.6"/>
+<line x1="1070.576" y1="787.500" x2="1070.576" y2="793.500" stroke="#a94910" stroke-width="1.6"/>
+<g><title>MR-S-TS · cpu · 18.415 ms per call</title>
+<g transform="translate(1070.576,790.500)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<text x="1376" y="790" font-size="16" fill="#a94910" font-weight="600" text-anchor="end">18.4</text>
+<text x="748" y="829" font-size="16" fill="#132e3c" font-weight="600" text-anchor="start">MR-TTS-TS</text>
+<line x1="1076.889" y1="818.500" x2="1077.192" y2="818.500" stroke="#175baf" stroke-width="2.1"/>
+<line x1="1076.889" y1="815.500" x2="1076.889" y2="821.500" stroke="#175baf" stroke-width="1.6"/>
+<line x1="1077.192" y1="815.500" x2="1077.192" y2="821.500" stroke="#175baf" stroke-width="1.6"/>
+<g><title>MR-TTS-TS · wall · 21.97 ms per call</title>
+<g transform="translate(1076.957,818.500)" stroke="#175baf" stroke-width="1.9" fill="#fff">
+<circle r="3.6"/>
+</g>
+</g>
+<text x="1298" y="829" font-size="16" fill="#175baf" font-weight="600" text-anchor="end">22</text>
+<line x1="1076.575" y1="829.500" x2="1076.575" y2="829.500" stroke="#a94910" stroke-width="2.1"/>
+<line x1="1076.575" y1="826.500" x2="1076.575" y2="832.500" stroke="#a94910" stroke-width="1.6"/>
+<line x1="1076.575" y1="826.500" x2="1076.575" y2="832.500" stroke="#a94910" stroke-width="1.6"/>
+<g><title>MR-TTS-TS · cpu · 21.739 ms per call</title>
+<g transform="translate(1076.575,829.500)" stroke="#a94910" stroke-width="1.9" fill="#fff">
+<rect x="-3.3" y="-3.3" width="6.6" height="6.6"/>
+</g>
+</g>
+<text x="1376" y="829" font-size="16" fill="#a94910" font-weight="600" text-anchor="end">21.7</text>
+<text x="748" y="863" font-size="15" fill="#425b66" font-weight="400" text-anchor="start">Time per call (ms)</text>
+</svg>

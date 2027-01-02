@@ -1,6 +1,6 @@
 # What the experiments establish
 
-The [recommended figure set](REVISED.md) uses the extra same-channel candidate comparison described below. The principal **algorithm comparisons** here use independent optimizations, before candidate sharing. The performance sweeps average all 100 channels. A saved numerical result, a new optimization on matched dimensions and an exact solution to a subproblem are different levels of evidence.
+The [combined figure set](../isac-kkt/receiving/final/README.md) and [corresponding table](../isac-kkt/receiving/final/coordinates.csv) include the later search at the receiving settings. The [first reuse](REVISED.md) isolates the earlier same-channel candidate comparison described below. The principal **algorithm comparisons** here use independent optimizations, before candidate sharing. The performance sweeps average all 100 channels. A saved numerical result, a new optimization on matched dimensions and an exact solution to a subproblem are different levels of evidence.
 
 ## Rotation changes both communication and sensing
 

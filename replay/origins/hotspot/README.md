@@ -1,5 +1,13 @@
 # Concentrating a satellite beam on a hotspot
 
+**[重算主图 2–10](INSTANT.md) · [100 W 参数与算法](CHANNELS.md) · [case 13](CASE13.md) · [保护与中断概率](RELIABILITY.md) · [更长迭代对照](continuation/README.md) · [相位筛选勘误](qrcontrast/README.md)**
+
+图 10 有两个可以进一步量化的问题。单个热点用户的速率离模型最优还差多少？看[全相位上下界](theory/README.md)和[十组数值](theory/bounds/bounds.csv)。六个热点用户若都要得到数据，怎样分配波束与时间？看[逐人服务](fairness/README.md)和[切换一次的时间成本](fairness/switches/README.md)。这些扩展沿用 100 W 的几何参数，下面单列 25 W 的历史比较。
+
+The new main figures start from physical channels, including the 100 W study and the +3 dB statistical service checks. Use the links above to compare corrected rates and service constraints. The earlier 25 W study below uses its own power, gain and noise conventions.
+
+## 历史结果与 25 W 对照
+
 [Historical figures](HISTORY.md) · [Model and derivation](METHOD.md) · [Statistical designs](physical.csv) · [Numerical checks](checks.json) · [Journal reconstruction](../../strict/validation/hotspot-fig10-grid-20261229) · [Instantaneous CSI](../../strict/validation/hotspot-instantaneous-20261229)
 
 **热点卫星通信的核心问题**是如何把有限的卫星功率和地面反射单元集中到热点区域，同时让其他用户继续获得服务。这里将历史读数、原文参数重建和修正后的设计分开呈现。旧算法、完整起点、独立起点记录和未过阈值的结果仍在对应目录。

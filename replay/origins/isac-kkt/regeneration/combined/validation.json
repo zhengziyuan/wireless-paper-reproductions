@@ -1,0 +1,503 @@
+{
+  "schema": 1,
+  "software": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.18.1"
+  },
+  "established": {
+    "signature": "959a12e370f83c4a6b2010bc47f74eea3c531838b77278480f8a3a31f6e9195e",
+    "seconds": 5989.534,
+    "software": {
+      "python": "3.12.16",
+      "numpy": "2.3.5",
+      "scipy": "1.18.1"
+    },
+    "model_inputs": 40
+  },
+  "source": {
+    "model": "614508f9a862e6b5b2b39b1a0de972ee4a1aab88c261a0bd362a51c260bbe8fe",
+    "files": 63,
+    "workers": "28ad841a459569400d90516d05b4958324f93d6d3e508a957e0f61990541bd8b",
+    "methods": {
+      "start.py": "816ffbd95f45e28b820975321cab92f6373b67728b5ecf53a9f3d8fc94b3e7c1",
+      "catalog.py": "74ea947eb3fb28ab63cfa2fe0d6dd5c97e3fbfe3ab633877e86c4c82c89518a9",
+      "walk.py": "77307e321203fff4f118920325344af129dc8eb8a945905862fced04789c46d7",
+      "compare.py": "47442108d12301901e2b6bef0b24ddc1fd2ee8c42f1fd1ca874d1f5135642061"
+    }
+  },
+  "inputs": "a4d516734fc00825a54a141fcda34db93c85f4222b354ca8b5d20a4ec301efad",
+  "stage_seconds": 1243.751,
+  "stage_bytes": 34624601,
+  "stages": [
+    {
+      "stage": "screen",
+      "seconds": 109.203,
+      "files": 446,
+      "bytes": 17107196,
+      "read_files": 897,
+      "admitted": 897,
+      "model_reads": 53,
+      "exclusion_test": true,
+      "receipt": "2e4afceafa715b366eab31449d67e865973c119c92abef5d530040a6f4ea1376",
+      "inputs": "002d0bd1925abbd5bdb147a32efb6c92c14d8b9d814d1bb0aa43c493d7a29483",
+      "products": "cbc6b75f919ee89de8ad8293c58ecccb89684181949e6cf2ca55e4166109112e",
+      "result": {
+        "additional": 245,
+        "destination": 1831,
+        "draws": 39000,
+        "local": 39000,
+        "peak": [
+          0.10185653730985678,
+          26,
+          90
+        ],
+        "peak_physical_error": {
+          "nmse": 3.3306690738754696e-16,
+          "rate": 5.329070518200751e-15,
+          "utility": 2.2737367544323206e-13
+        },
+        "positive": 3368,
+        "settings": 390,
+        "tests": {
+          "branch": 37212,
+          "clear": 37169,
+          "ordinary": 33180,
+          "probe": 1346
+        }
+      }
+    },
+    {
+      "stage": "additional",
+      "seconds": 195.969,
+      "files": 4,
+      "bytes": 641051,
+      "read_files": 7,
+      "admitted": 446,
+      "model_reads": 39,
+      "exclusion_test": true,
+      "receipt": "11e1533c160d5b08026854dcfefd23ec8bd024b53399de251cf679f5c1a26182",
+      "inputs": "2c27996100d1fb385b5d519b610ad897ccddf4a0dad2d189f7b4a9547b5fee5c",
+      "products": "3618b47d2646b69df6d2c9d2a2d879f28fce55eee51d2a048f6d5b5ba44289d1",
+      "result": {
+        "changed": 44,
+        "choices": {
+          "continue1": 1,
+          "correction": 1,
+          "original": 17,
+          "redirect1": 9,
+          "redirect1_correction": 1,
+          "redirect2": 19,
+          "redirect2_correction": 3,
+          "redirect3": 8,
+          "redirect3_correction": 3,
+          "redirect4": 7,
+          "redirect4_correction": 1,
+          "redirect5": 18,
+          "redirect5_correction": 2
+        },
+        "first": 0,
+        "pairs": 90,
+        "population": 245,
+        "stop": 90,
+        "work": {
+          "kept": 17,
+          "models": 1078,
+          "passed": 9,
+          "restarts": 447,
+          "trials": 64032,
+          "trust_steps": 19443,
+          "trust_trials": 229621
+        }
+      }
+    },
+    {
+      "stage": "additional",
+      "seconds": 163.562,
+      "files": 5,
+      "bytes": 877134,
+      "read_files": 7,
+      "admitted": 446,
+      "model_reads": 35,
+      "exclusion_test": true,
+      "receipt": "2eb9fab9abeae59166003368eb6ea8f497d1b10e664c88b82c03a780d5b6c685",
+      "inputs": "2c27996100d1fb385b5d519b610ad897ccddf4a0dad2d189f7b4a9547b5fee5c",
+      "products": "b7102e9e89949b017885a55ec8b28d985f949d04a0703e0945a5e824e93d4a8d",
+      "result": {
+        "changed": 27,
+        "choices": {
+          "correction": 68,
+          "original": 27,
+          "redirect1": 7,
+          "redirect2": 14,
+          "redirect2_correction": 7,
+          "redirect3": 1,
+          "redirect4": 22,
+          "redirect5": 9
+        },
+        "first": 90,
+        "pairs": 155,
+        "population": 245,
+        "stop": 245,
+        "work": {
+          "kept": 27,
+          "models": 1358,
+          "passed": 68,
+          "restarts": 435,
+          "trials": 63343,
+          "trust_steps": 15707,
+          "trust_trials": 177206
+        }
+      }
+    },
+    {
+      "stage": "destination",
+      "seconds": 191.469,
+      "files": 21,
+      "bytes": 2850280,
+      "read_files": 436,
+      "admitted": 446,
+      "model_reads": 42,
+      "exclusion_test": true,
+      "receipt": "97e5f4a1dbad6f30c66e86b67f790342a22bd6fc675babc5eb316156cf6c3657",
+      "inputs": "2c27996100d1fb385b5d519b610ad897ccddf4a0dad2d189f7b4a9547b5fee5c",
+      "products": "ba5734fd33432fd1248d2cb503b9cde3c56c69be3d642e5c23d8d744fe2cd177",
+      "result": {
+        "changed": 704,
+        "choices": {
+          "incoming": 27,
+          "micro": 8,
+          "receiving": 389,
+          "receiving-polish": 11,
+          "tick": 325
+        },
+        "first": 0,
+        "pairs": 760,
+        "population": 1831,
+        "stop": 760,
+        "work": {
+          "after_clear": 714,
+          "cap": 1,
+          "extra": 48,
+          "starts": 1337,
+          "steps": 18549,
+          "trials": 216979
+        }
+      }
+    },
+    {
+      "stage": "destination",
+      "seconds": 167.094,
+      "files": 29,
+      "bytes": 3945685,
+      "read_files": 436,
+      "admitted": 446,
+      "model_reads": 35,
+      "exclusion_test": true,
+      "receipt": "c43a69a3f621a5c1c19ffee77cde5390e5900c30241ba368e86f6459b1b9c1e9",
+      "inputs": "2c27996100d1fb385b5d519b610ad897ccddf4a0dad2d189f7b4a9547b5fee5c",
+      "products": "9c3c5fb25a47fe03ec8ac5f450d8140403bd45e6c105768a8042ea294e912dc9",
+      "result": {
+        "changed": 955,
+        "choices": {
+          "incoming": 20,
+          "receiving": 577,
+          "receiving-polish": 65,
+          "tick": 407,
+          "tick-polish": 2
+        },
+        "first": 760,
+        "pairs": 1071,
+        "population": 1831,
+        "stop": 1831,
+        "work": {
+          "after_clear": 1046,
+          "cap": 0,
+          "extra": 69,
+          "starts": 1840,
+          "steps": 17252,
+          "trials": 122535
+        }
+      }
+    },
+    {
+      "stage": "exchange",
+      "seconds": 60.172,
+      "files": 32,
+      "bytes": 2254498,
+      "read_files": 501,
+      "admitted": 505,
+      "model_reads": 47,
+      "exclusion_test": true,
+      "receipt": "61d6500a417949c435d64cb45a7076da6f9485226292eef493a9d13031a4ce7b",
+      "inputs": "774830e45f5a98cd4835136f63b82ef3119b6ddb8a8827e2c41bba5aa8a9ec67",
+      "products": "cbfe3f6449fbb74fe1976f997d6bc059629be44c10d2a51bc0b1bcc1eabf7aee",
+      "result": {
+        "draws": 39000,
+        "exchange": {
+          "admitted": 114194,
+          "eligible": 115638,
+          "improved": 2170,
+          "material": 10764,
+          "moved": 606,
+          "used": 2416
+        },
+        "offers": 2076,
+        "peak": [
+          0.00852482750039485,
+          384,
+          62
+        ],
+        "positive": 2469,
+        "tests": {
+          "branch": 38346,
+          "clear": 38344,
+          "ordinary": 33991,
+          "probe": 489
+        }
+      }
+    },
+    {
+      "stage": "rounds",
+      "seconds": 213.969,
+      "files": 84,
+      "bytes": 5385107,
+      "read_files": 509,
+      "admitted": 520,
+      "model_reads": 43,
+      "exclusion_test": true,
+      "receipt": "4c8558786c38650565d253de59ef5a39b7c1ff4f80de239088d176e9ee83c1d8",
+      "inputs": "1f5d2271d4813fe5bb1c7d5c31b59847adbc071589b276504d186f92d703717e",
+      "products": "75eaf6b70dcc88ba04f564a06e7fa00db66790f4479a00295a9b52f9b7fd2d75",
+      "result": {
+        "accepted": 1460,
+        "draws": 39000,
+        "incoming": 587,
+        "initial": 593,
+        "peak": [
+          0.0071658361811079985,
+          0,
+          80
+        ],
+        "pending": 0,
+        "positive": 1989,
+        "rounds": 8,
+        "solved": 1039,
+        "tests": {
+          "branch": 38939,
+          "clear": 38937,
+          "ordinary": 34460,
+          "probe": 7
+        }
+      }
+    },
+    {
+      "stage": "corners",
+      "seconds": 37.609,
+      "files": 4,
+      "bytes": 421182,
+      "read_files": 101,
+      "admitted": 511,
+      "model_reads": 46,
+      "exclusion_test": true,
+      "receipt": "1a8d118b69a59ab481d6f9eb931579502402f863bc1ad1f905e01ebe37dfbd3b",
+      "inputs": "69626c4c6372cd4f9ca3b814e003209d23513310a6b5c2f40835c028e80e89e5",
+      "products": "346413de031c76483f1ec4f10dc22e673bca1ee18e147622bf6cc0333202067a",
+      "result": {
+        "after_angles": 49,
+        "after_box": 14,
+        "box": 14,
+        "changed": 17,
+        "solved": 63,
+        "steps": 93,
+        "unresolved": 0
+      }
+    },
+    {
+      "stage": "merge",
+      "seconds": 19.032,
+      "files": 38,
+      "bytes": 1086536,
+      "read_files": 418,
+      "admitted": 532,
+      "model_reads": 49,
+      "exclusion_test": true,
+      "receipt": "16f38b1af93bfa3ff77057fb7cabdda658e7ff1c54fe9410f665504ac164219d",
+      "inputs": "3ad6b705e6892566faa3435c9ae7e1a427a537f5a1ee9c720dbe386c3b12609c",
+      "products": "8857851fbe20b48a3c92d1dd86f0c4b8b1568c64cf67d45a007bd9e43ffceb82",
+      "result": {
+        "accepted": 69,
+        "charts": 16,
+        "coordinates": 706,
+        "decimal_promotions": 4,
+        "distinct_changes": 2735,
+        "draws": 39000,
+        "nmse_up": 1043,
+        "peak": [
+          8.759976717342965e-07,
+          84,
+          32
+        ],
+        "plotted_settings": 318,
+        "positive": 1973,
+        "rate_down": 825,
+        "rounds": 4,
+        "tests": {
+          "branch": 39000,
+          "clear": 39000,
+          "ordinary": 34465,
+          "probe": 0
+        },
+        "utility_up": 2502
+      }
+    },
+    {
+      "stage": "physical",
+      "seconds": 85.672,
+      "files": 2,
+      "bytes": 55932,
+      "read_files": 947,
+      "admitted": 1388,
+      "model_reads": 49,
+      "exclusion_test": true,
+      "receipt": "9fd4fed2fde8539e453e683ec044fd50a8bda960148b4011e80a6e765a71b214",
+      "inputs": "f2696751996339794bb835265a843e02b5e4584baff7aeb9ca95438d4c5e6101",
+      "products": "b422ea94c4a9889bcb91ce2dcf614421e7260bcd02dc9ca970de2ad980906629",
+      "result": {
+        "classification_changes": 0,
+        "draws": 39000,
+        "feasibility": {
+          "box": 0,
+          "modulus": 2.4424906541753444e-15,
+          "power_error": 2.220446049250313e-15
+        },
+        "maximum": {
+          "batch_nmse": 0,
+          "batch_rate": 0,
+          "batch_utility": 0,
+          "nmse": 6.626643678231403e-16,
+          "ordinary": 0,
+          "probe": 0,
+          "rate": 7.105427357601002e-15,
+          "side": 0,
+          "summary": 1.1368683772161603e-13,
+          "utility": 4.902744876744691e-13
+        },
+        "minimum": {
+          "cosine_b0": 1.0000000002118272e-09,
+          "overlap": 1.0000000007273477e-14,
+          "projected_overlap": 1.0000000007273479e-14
+        },
+        "origins": {
+          "exchange": 1688,
+          "merge": 66,
+          "rounds": 981,
+          "screen": 36265
+        },
+        "settings": 390,
+        "tests": {
+          "branch": 39000,
+          "clear": 39000,
+          "ordinary": 34465,
+          "probe": 0
+        }
+      }
+    }
+  ],
+  "titles": {
+    "revised": "Absolute limit per Euler angle (degrees)",
+    "earlier": "Maximum angle from the reference pose (degrees)",
+    "normalized_only": "received-14..16, rounds-14..16"
+  },
+  "comparison": {
+    "signature": "dcb7375c125a3d85c3d78ae0707401580df410a527ac45d2c9f7a033485d65a1",
+    "counts": {
+      "additional": {
+        "products": 2,
+        "csv_rows": 245,
+        "json_records": 245
+      },
+      "corners": {
+        "products": 2,
+        "json_records": 77
+      },
+      "destination": {
+        "products": 3,
+        "csv_rows": 1969,
+        "json_records": 1831
+      },
+      "exchange": {
+        "products": 32,
+        "charts": 16,
+        "csv_rows": 3902,
+        "json_records": 2076
+      },
+      "merge": {
+        "products": 38,
+        "charts": 16,
+        "csv_rows": 1590,
+        "json_records": 70
+      },
+      "rounds": {
+        "products": 84,
+        "charts": 16,
+        "csv_rows": 4087,
+        "json_records": 1039
+      },
+      "screen": {
+        "products": 6,
+        "json_records": 2076,
+        "csv_rows": 39390
+      }
+    },
+    "differences": []
+  },
+  "decisions": {
+    "draws": 39000,
+    "adoptions": {
+      "exchange": 2416,
+      "rounds": [
+        804,
+        348,
+        166,
+        76,
+        39,
+        19,
+        7,
+        1
+      ],
+      "merge": [
+        60,
+        6,
+        2,
+        1
+      ]
+    },
+    "distinct": 2735,
+    "tests": {
+      "ordinary": 34465,
+      "branch": 39000,
+      "probe": 0,
+      "clear": 39000
+    },
+    "tradeoffs": {
+      "utility_up": 2502,
+      "utility_down": 0,
+      "rate_up": 1673,
+      "rate_down": 825,
+      "nmse_up": 1043,
+      "nmse_down": 1312
+    }
+  },
+  "plots": {
+    "points": 706,
+    "settings": 318,
+    "checked_cells": 4236,
+    "max_physical_delta": 1.1368683772161603e-13
+  },
+  "continuation": {
+    "points": 18,
+    "upstream_max_error": 8.881784197001252e-16,
+    "sha256": "9bcb140856fedf0856086633a6f3114e50ad3104745e03f235428226533baea8"
+  }
+}

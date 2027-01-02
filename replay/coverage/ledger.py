@@ -4,7 +4,8 @@ from from_origins import attach
 from pathlib import Path
 
 from scope import COLUMNS, HERE, LANGUAGES, PAPERS, expected, ids, need, read, validate_isac, verify_index
-from labels import title, COMM, SENSE, ISAC, MA, COOP, HOT
+from labels import COMM, SENSE, ISAC, MA, COOP, HOT
+from gallery import title
 
 FILES = {
     'cm': 'mis-communications', 'sf': 'mis-sensing-fig3', 'sc': 'mis-sensing-closed',
@@ -174,10 +175,14 @@ class Evidence:
                     closed+[('sc','pslr/summary.json'),('sc','pslr/README.md')])
         if n in (8, 10, 12, 14):
             need(len(group)-ok == int(n == 12), 'equal apertures')
+            if n == 12:
+                return ('earlier closed-form control', 'defined closed-form controls', ok, len(group),
+                        'CDP-KU', 'The earlier single-PRI control is singular at equal widths. '
+                        'The released plot uses numerical optimization for all 18 points at each gain.'+text,
+                        'Retain the equal-size numerical result. No closed-form value is assigned there.', closed)
             return ('closed form', 'defined closed forms', ok, len(group),
-                    'CKK-KU' if n != 12 else 'CDP-KU',
-                    'Single-PRI noise. ' + ('One equal-size setting is singular.' if n == 12 else
-                                           'The geometry permits the closed form.') + text,
+                    'CKK-KU',
+                    'Single-PRI noise. The geometry permits the closed form.' + text,
                     'Complete the optimized baseline and compare the original figure.', closed)
         note = 'The closed-form comparator is available at '+str(ok)+' of '+str(len(group))+' labels.'
         if n>=15:

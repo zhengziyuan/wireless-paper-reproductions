@@ -1,0 +1,73 @@
+paper,figure,metric,baseline,comparison,old_value,new_value,difference,paired_n,difference_se
+hotspot-satcom,4b,sum rate (bit/s/Hz),affine_strict100,affine_domain100,20.076996396980377,22.018686688264108,1.9416902912837308,1000,0.06550106429374106
+hotspot-satcom,4b,sum rate (bit/s/Hz),strict100,domain100,22.001659361786885,22.018685823880485,0.01702646209360026,1000,0.004224657741998591
+hotspot-satcom,4b,sum rate (bit/s/Hz),scaled100,domain100,22.00277139177733,22.018685823880485,0.015914432103155463,1000,0.004213521489618359
+hotspot-satcom,4b,sum rate (bit/s/Hz),AO100,Joint600,23.260518496602,23.420914801974998,0.16039630537299843,1000,0.027934073908054403
+hotspot-satcom,10,sum rate (bit/s/Hz),"Sum, alternating","Together, optimized",3.727965856132869,1.4033488453822232,-2.3246170107506456,1000,0.011733074488252802
+hotspot-satcom,10,worst mean (bit/s/Hz),"Sum, alternating","Together, optimized",0.0,0.23364456774356554,0.23364456774356554,,
+hotspot-satcom,10,sum rate (bit/s/Hz),"Sum, alternating","Slots, switch phases",3.727965856132869,3.718475907653634,-0.00948994847923501,1000,0.009316051926490296
+hotspot-satcom,10,worst mean (bit/s/Hz),"Sum, alternating","Slots, switch phases",0.0,0.6176463917246633,0.6176463917246633,,
+cooperative-satcom,4,MR-S-TS paired gain (%),reference,refined,0.0,5.424704950956349,5.424704950956349,,
+cooperative-satcom,4,MR-TTS-TS paired gain (%),reference,refined,0.0,5.261357953470325,5.261357953470325,,
+cooperative-satcom,5,MR-S-TS paired gain (%),reference,refined,0.0,0.027047679764280463,0.027047679764280463,,
+cooperative-satcom,5,MR-TTS-TS paired gain (%),reference,refined,0.0,0.04772442095689611,0.04772442095689611,,
+cooperative-satcom,4,min SINR at 0.12,AP-AO,AP-AO refined,13.423150470121,13.423150504443,3.432200124109386e-08,,
+cooperative-satcom,4,min SINR at 0.12,MR-S-TS,MR-S-TS refined,9.1021491715393,9.7235795831196,0.6214304115802989,,
+cooperative-satcom,4,min SINR at 0.12,MR-TTS-TS,MR-TTS-TS refined,9.06596183325,9.62384304759,0.55788121434,,
+cooperative-satcom,4+5,past all starting caps (cases),starting phases,refined phases,0.0,51.0,51.0,,
+cooperative-satcom,11,S088 minimum SINR,two stages,matched search,0.22020791497732,0.46928623595986,0.24907832098254,,
+cooperative-satcom,11,M045 minimum SINR,two stages,matched search,8.7043410176088,9.2278431690773,0.5235021514685005,,
+cooperative-satcom,11,multi / single,two stages,matched search,39.52782995336607,19.663570891235,-19.864259062131072,,
+cooperative-satcom,9,M096 AP minimum SINR,shared commands,final refinement,5.6820651214356,5.694013888503,0.011948767067400112,,
+cooperative-satcom,11,AP-Joint M045 / S088,three starts,matched finish,4.5736683683742,4.6194827562405,0.04581438786629999,,
+cooperative-satcom,11,MR-TTS-Joint M045 / S088,three starts,matched finish,39.527829953366,19.663570891235,-19.864259062131,,
+cooperative-satcom,11,"MR-TTS minimum SINR, S007",matched,also search signs,2.71045473151868,3.05149271595018,0.3410379844314999,,
+two-timescale-ma,11-12,MRT rate (bit/s/Hz),fixed amplitude,mobile proportional,11.91154666256286,12.477663129321805,0.5661164667589453,50,0.237552528797634
+two-timescale-ma,11-12,MRT rate (bit/s/Hz),fixed selected,mobile proportional,12.675986083485203,12.477663129321805,-0.19832295416339818,50,0.25446136250869633
+two-timescale-ma,11-12,MRT rate (bit/s/Hz),fixed proportional,mobile proportional,5.901246440006139,12.477663129321805,6.576416689315666,50,0.2531012732559485
+two-timescale-ma,11-12,MRT rate (bit/s/Hz),fixed selected,mobile selected,12.675986083485203,15.556818859224848,2.880832775739645,50,0.18174263092561715
+two-timescale-ma,7,ZF at 30 dB (bit/s/Hz),L0,Lstar,21.290405501736526,33.78500236213672,12.494596860400197,50,0.05182456337027657
+two-timescale-ma,7,ZF at 30 dB (bit/s/Hz),Lstar,original,33.78500236213672,33.78766042880972,0.002658066672999837,50,0.0005692634477439817
+two-timescale-ma,7,ZF at 30 dB (bit/s/Hz),original,rate,33.78766042880972,33.78831558794101,0.000655159131284222,50,0.00047612373486669615
+two-timescale-ma,7,ZF at 10 dB (bit/s/Hz),original,32 starts per criterion,32.59649713703642,33.0554654749901,0.458968337953678,50,0.09629190289198039
+two-timescale-ma,7,ZF at 10 dB (bit/s/Hz),portfolio,32 starts per criterion,32.886052231614656,33.0554654749901,0.16941324337544472,50,0.048508494911625566
+two-timescale-ma,7,ZF at 10 dB (bit/s/Hz),multi,multi + single,33.0554654749901,33.115074750220465,0.059609275230364744,50,0.023872970967530383
+two-timescale-ma,7,"ZF at 25 dB, layout 51",six rounds,stable grid,33.548864022152465,33.83825746559763,0.2893934434451637,,
+rotatable-isac,3,utility,prior selection,local Newton,7.017759328602404,7.030316490685887,0.012557162083482787,100,0.004870182032573987
+rotatable-isac,3,utility,prior selection,Newton + reuse,7.017759328602404,7.127436119521809,0.10967679091940497,100,0.04986118967487922
+rotatable-isac,5,rate,prior selection,Newton + reuse,9.218545223195653,9.413867164160996,0.19532194096534283,100,0.11494957214188106
+rotatable-isac,7,nmse,prior selection,Newton + reuse,0.22007858945932512,0.2286431044639185,0.008564515004593376,100,0.00890194486928537
+rotatable-isac,3,utility,Newton + reuse,combined,7.12743611952181,7.2046141665664765,0.0771780470446668,100,0.04014032005924795
+rotatable-isac,5,rate,Newton + reuse,combined,9.413867164160996,9.440072048792096,0.02620488463110071,100,0.03329349969108511
+rotatable-isac,7,nmse,Newton + reuse,combined,0.22864310446391853,0.223545788222562,-0.0050973162413565365,100,0.0049661421054540845
+rotatable-isac,2-16,changed visibility (moves),all directions,physical rays,3127.0,3121.0,-6.0,,
+rotatable-isac,2,"utility, setting 2",combined,physical start,-1.8449971736289075,-1.7490451035190708,0.09595207010983664,100,0.02401304998482605
+rotatable-isac,8,"utility, setting 62",combined,physical start,2.07925502198195,2.220295181322928,0.14104015934097802,100,0.039948497237477815
+rotatable-isac,8,"utility, setting 72",combined,coupled rotation,9.397139541090151,9.39714044723482,9.061446686331465e-07,100,1.5233393353514754e-07
+rotatable-isac,2,"30 dBm utility, b=0",H,"T, reuse H control",4.818093878593,-1.2569059908949995,-6.074999869488,100,0.404609212432
+rotatable-isac,2,"30 dBm utility, b=0",H,"T, phase fit",4.818093878593,4.72295291341994,-0.09514096517306037,100,0.04596822004352
+rotatable-isac,2,"30 dBm utility, b=0",H,"T, separate starts",4.818093878593,5.1442159769169,0.32612209832389993,100,0.1845931014914
+rotatable-isac,3,"30 dBm utility, b=2",H,"T, reuse H control",4.142884919647,-0.8595513460279998,-5.002436265675,100,0.463481369346
+rotatable-isac,3,"30 dBm utility, b=2",H,"T, phase fit",4.142884919647,4.136244119164554,-0.006640800482445641,100,0.004532555388685
+rotatable-isac,3,"30 dBm utility, b=2",H,"T, separate starts",4.142884919647,4.1182765882028,-0.024608331444199827,100,0.1716728139513
+mis-communications,8,minimum linear SNR,static optimum,prescribed grouping,0.052340716452097646,0.10765928354790233,0.05531856709580468,,
+mis-communications,8,minimum linear SNR,prescribed grouping,free assignment,0.10765928354790233,0.13356521085082984,0.02590592730292751,,
+mis-communications,10,above static compare (of 72),one trip,four trips,16.0,59.0,43.0,,
+mis-communications,10,above static ceiling (of 72),one trip,four trips,5.0,50.0,45.0,,
+mis-communications,9,"above stationary upper bound, one trip",fixed phases,joint design,138.0,582.0,444.0,,
+mis-communications,10,"above stationary upper bound, one trip",fixed phases,joint design,5.0,41.0,36.0,,
+mis-communications,11,"above stationary upper bound, one trip",fixed phases,joint design,18.0,45.0,27.0,,
+mis-communications,10,worst SNR at 12 steps,fixed phases,joint design,11.369743030081368,31.478423646023337,20.10868061594197,,
+mis-sensing,7-16,single_PRI SINR (dB),rounded design,common phase,0.8050065155969922,4.645762077111708,3.8407555615147153,,
+mis-sensing,7-16,archive SINR (dB),rounded design,common phase,13.312080930345152,16.815487434695896,3.5034065043507443,,
+mis-sensing,4,"peak ratio, grid (dB)",continuous search,grid search,33.128690719565,35.757540964846,2.6288502452810008,,
+mis-sensing,4,"peak ratio, dense (dB)",continuous search,grid search,33.128690719565,33.099019605356,-0.029671114209001814,,
+mis-sensing,4,"peak ratio, lower (dB)",continuous search,grid search,33.128690718321,28.996809968952,-4.131880749369003,,
+mis-sensing,4,"peak ratio, upper (dB)",continuous search,grid search,33.128690719596,28.997664699277,-4.131026020319002,,
+mis-sensing,7-16,single best SINR (dB),initial screen,full refinement,17.94522042346653,18.088469879825094,0.14324945635856423,,
+mis-sensing,7-16,archive best SINR (dB),initial screen,full refinement,36.31541718153211,37.06165956997158,0.7462423884394696,,
+mis-sensing,16,"MIS upper bound, archived gain, 6 targets, planar (linear)",geometric ceiling,interference-aware ceiling,223.870570121,115.942,-107.92857012099999,,
+mis-sensing,16,"MIS upper bound, archived gain, 6 targets, phase (linear)",geometric ceiling,interference-aware ceiling,225.89963659,117.071,-108.82863659,,
+mis-sensing,16,"MIS upper bound, archived gain, 6 targets, spread (linear)",geometric ceiling,interference-aware ceiling,226.379455518,117.4,-108.97945551799998,,
+mis-sensing,16,1-bit SINR at one target (dB),program incidence,two-leg path,19.4282283565,18.3464210905,-1.0818072659999984,,
+mis-sensing,16,"MIS at four targets (dB), single PRI",original phase pair,offset search,1.3441444271,2.92970851447,1.58556408737,,

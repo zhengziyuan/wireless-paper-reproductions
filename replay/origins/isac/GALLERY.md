@@ -1,6 +1,6 @@
 # Historical and independent comparisons
 
-For a single corrected curve set without historical coordinates, use the [revised figure gallery](REVISED.md) and the [revised table](revised.csv). 本页保留历史对照，建议以[修订主图](REVISED.md)查看最终可行候选的性能。
+For the [combined simulations](../isac-kkt/receiving/final/README.md), use the corresponding [plot data](../isac-kkt/receiving/final/coordinates.csv). 本页保留历史对照。新结果详见[合并后的图 2–17](../isac-kkt/receiving/final/README.md)，另有[首次联合选择](../isac-kkt/README.md)可比较搜索预算。
 
 Each left-hand panel redraws numerical readings from [v2](https://arxiv.org/abs/2512.20987v2). The right-hand panel uses the corrected independent solver on 100 channels. All panels are newly drawn. The x coordinates, default geometry and weights match the panel families. The channel scaling, front-side gate and baseline conventions are detailed in [the parameter notes](PROVENANCE.md).
 

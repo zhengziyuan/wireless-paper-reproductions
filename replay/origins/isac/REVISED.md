@@ -2,7 +2,7 @@
 
 [Main table](revised.csv) · [Assignment map](run.json) · [Means and standard errors](statistics.json) · [Selection rule](METHOD.md) · [Independent runs and v2 readings](GALLERY.md)
 
-These are the recommended simulation figures under an **additional search budget**. Their only numerical inputs are the run plan and simulation summaries. The [renderer](revised.py) needs no historical curve coordinates. It writes one row for every plotted point, with the solver setting ID, physical quantities, standard errors, sample count and number of changed designs. Run `python -B revised.py` to verify the 16 drawings and all 706 rows, or use `python -B revised.py --output fresh-charts` for a new copy.
+These plots measure the **first additional search budget**. The [first joint selection](../isac-kkt/README.md) includes additional local and coupled optimization. The [combined figures](../isac-kkt/receiving/final/README.md) also include receiving-setting refinement. Here the first-transfer plots use the run plan and simulation summaries. The [renderer](revised.py) needs no historical curve coordinates. It writes one row for every plotted point, with the solver setting ID, physical quantities, standard errors, sample count and number of changed designs. Run `python -B revised.py` to verify the 16 drawings and all 706 rows, or use `python -B revised.py --output fresh-charts` for a new copy.
 
 For each channel and setting, the candidates include the independent solution and all computed primary designs with matching array dimensions, propagation bank, user count, gain law, surface presence and compatible mechanical bounds. Power changes rescale the beam matrix and recompute the user SINRs with unchanged noise. The selection maximizes the specified utility before averaging the 100 channel results. All three quantities refer to the **same** selected design. The additional budget gives access to extra feasible candidates. It does not certify that the best possible design has been found.
 
@@ -10,7 +10,7 @@ The uniformly generated primary bank supplies every candidate in these panels. D
 
 ## 中文说明
 
-这套主图由新求解得到的可行设计生成。绘图只读运行计划和新仿真统计，不读论文中的旧纵坐标。每一个信道都保留独立求解的设计，再从其他约束相容的设置中寻找更高效用的候选。不同信道禁止互选，正面与历史双面增益不互选。不同权重和功率下要重新计分，再按新效用决定是否采用。图中均值取自同一批 100 个信道，不因停滞而删除样本。
+本页只展示首次复用的可行设计。绘图只读运行计划和新仿真统计，不读论文中的旧纵坐标。每一个信道都保留独立求解的设计，再从其他约束相容的设置中寻找更高效用的候选。不同信道禁止互选，正面与历史双面增益不互选。不同权重和功率下要重新计分，再按新效用决定是否采用。图中均值取自同一批 100 个信道，不因停滞而删除样本。
 
 这一步需要额外搜索预算。更大的可行域可以继承较小范围内的合法候选，选择后的单调性有一部分来自这一规则。判断双端旋转结构和算法自身的效果，可对照[独立求解与旧图](GALLERY.md)。后续只给部分设置的更严迭代和未过补测不混入同预算的主候选集。
 

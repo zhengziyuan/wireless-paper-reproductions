@@ -1,0 +1,795 @@
+{
+  "relative_tolerance": 1e-07,
+  "ratio_b_to_a": {
+    "all": {
+      "backoff_over_nominal": {
+        "count": 1152,
+        "higher": 20,
+        "lower": 1132,
+        "smallest": [
+          "S048",
+          "AP-AO",
+          0.9941927532448284
+        ],
+        "largest": [
+          "M046",
+          "MR-S-TS",
+          1.0000097542554651
+        ],
+        "median": 0.9999764343005515
+      },
+      "allocated_over_backoff": {
+        "count": 1152,
+        "higher": 1152,
+        "lower": 0,
+        "smallest": [
+          "M056",
+          "MR-TTS-NoRIS",
+          1.0000004791549353
+        ],
+        "largest": [
+          "S048",
+          "AP-AO",
+          1.004836320491909
+        ],
+        "median": 1.0000222046109593
+      },
+      "reoptimized_over_allocated": {
+        "count": 1152,
+        "higher": 258,
+        "lower": 649,
+        "smallest": [
+          "M062",
+          "MR-TTS-PA",
+          0.9479166312407339
+        ],
+        "largest": [
+          "M054",
+          "MR-TTS-TS",
+          1.0186729467821654
+        ],
+        "median": 0.9999991361294016
+      },
+      "reoptimized_over_nominal": {
+        "count": 1152,
+        "higher": 494,
+        "lower": 589,
+        "smallest": [
+          "M062",
+          "MR-TTS-PA",
+          0.9479146270140874
+        ],
+        "largest": [
+          "M054",
+          "MR-TTS-TS",
+          1.018834383962224
+        ],
+        "median": 0.9999997371216324
+      }
+    },
+    "AP-NoRIS": {
+      "backoff_over_nominal": {
+        "count": 120,
+        "higher": 0,
+        "lower": 120,
+        "smallest": [
+          "M090",
+          "AP-NoRIS",
+          0.9999606690230559
+        ],
+        "largest": [
+          "M016",
+          "AP-NoRIS",
+          0.9999948572907928
+        ],
+        "median": 0.9999841653941262
+      },
+      "allocated_over_backoff": {
+        "count": 120,
+        "higher": 120,
+        "lower": 0,
+        "smallest": [
+          "M016",
+          "AP-NoRIS",
+          1.0000051724750891
+        ],
+        "largest": [
+          "M090",
+          "AP-NoRIS",
+          1.0000396069432054
+        ],
+        "median": 1.000016724756715
+      },
+      "reoptimized_over_allocated": {
+        "count": 120,
+        "higher": 6,
+        "lower": 0,
+        "smallest": [
+          "M035",
+          "AP-NoRIS",
+          1.0000000005636884
+        ],
+        "largest": [
+          "M001",
+          "AP-NoRIS",
+          1.000000242585886
+        ],
+        "median": 1.0000000026974867
+      },
+      "reoptimized_over_nominal": {
+        "count": 120,
+        "higher": 73,
+        "lower": 4,
+        "smallest": [
+          "M001",
+          "AP-NoRIS",
+          0.9999996967801785
+        ],
+        "largest": [
+          "M013",
+          "AP-NoRIS",
+          1.0000018480677173
+        ],
+        "median": 1.0000002758314135
+      }
+    },
+    "MR-S-NoRIS": {
+      "backoff_over_nominal": {
+        "count": 120,
+        "higher": 0,
+        "lower": 120,
+        "smallest": [
+          "M009",
+          "MR-S-NoRIS",
+          0.9996849092670219
+        ],
+        "largest": [
+          "M055",
+          "MR-S-NoRIS",
+          0.9999979480316709
+        ],
+        "median": 0.999984491742633
+      },
+      "allocated_over_backoff": {
+        "count": 120,
+        "higher": 120,
+        "lower": 0,
+        "smallest": [
+          "M055",
+          "MR-S-NoRIS",
+          1.0000023460412335
+        ],
+        "largest": [
+          "M009",
+          "MR-S-NoRIS",
+          1.0003161058068086
+        ],
+        "median": 1.000019311457489
+      },
+      "reoptimized_over_allocated": {
+        "count": 120,
+        "higher": 4,
+        "lower": 110,
+        "smallest": [
+          "M046",
+          "MR-S-NoRIS",
+          0.9999903642809466
+        ],
+        "largest": [
+          "M000",
+          "MR-S-NoRIS",
+          1.0000004763864418
+        ],
+        "median": 0.9999987558007788
+      },
+      "reoptimized_over_nominal": {
+        "count": 120,
+        "higher": 91,
+        "lower": 16,
+        "smallest": [
+          "M090",
+          "MR-S-NoRIS",
+          0.9999997371216324
+        ],
+        "largest": [
+          "M013",
+          "MR-S-NoRIS",
+          1.0000007580699135
+        ],
+        "median": 1.0000002931756073
+      }
+    },
+    "MR-TTS-NoRIS": {
+      "backoff_over_nominal": {
+        "count": 120,
+        "higher": 0,
+        "lower": 120,
+        "smallest": [
+          "M008",
+          "MR-TTS-NoRIS",
+          0.9999300518101526
+        ],
+        "largest": [
+          "M056",
+          "MR-TTS-NoRIS",
+          0.9999996389601398
+        ],
+        "median": 0.9999957933302712
+      },
+      "allocated_over_backoff": {
+        "count": 120,
+        "higher": 120,
+        "lower": 0,
+        "smallest": [
+          "M056",
+          "MR-TTS-NoRIS",
+          1.0000004791549353
+        ],
+        "largest": [
+          "M008",
+          "MR-TTS-NoRIS",
+          1.0000700646056457
+        ],
+        "median": 1.0000045302380487
+      },
+      "reoptimized_over_allocated": {
+        "count": 120,
+        "higher": 0,
+        "lower": 0,
+        "smallest": [
+          "M012",
+          "MR-TTS-NoRIS",
+          0.9999999999657786
+        ],
+        "largest": [
+          "M046",
+          "MR-TTS-NoRIS",
+          1.0000000000039977
+        ],
+        "median": 1.0
+      },
+      "reoptimized_over_nominal": {
+        "count": 120,
+        "higher": 91,
+        "lower": 16,
+        "smallest": [
+          "M090",
+          "MR-TTS-NoRIS",
+          0.9999994220257299
+        ],
+        "largest": [
+          "M013",
+          "MR-TTS-NoRIS",
+          1.000000754336586
+        ],
+        "median": 1.0000003065469714
+      }
+    },
+    "AP-AO": {
+      "backoff_over_nominal": {
+        "count": 216,
+        "higher": 16,
+        "lower": 200,
+        "smallest": [
+          "S048",
+          "AP-AO",
+          0.9941927532448284
+        ],
+        "largest": [
+          "M063",
+          "AP-AO",
+          1.0000009422889715
+        ],
+        "median": 0.9999543770721677
+      },
+      "allocated_over_backoff": {
+        "count": 216,
+        "higher": 216,
+        "lower": 0,
+        "smallest": [
+          "S007",
+          "AP-AO",
+          1.0000040962450696
+        ],
+        "largest": [
+          "S048",
+          "AP-AO",
+          1.004836320491909
+        ],
+        "median": 1.0000614643416794
+      },
+      "reoptimized_over_allocated": {
+        "count": 216,
+        "higher": 116,
+        "lower": 98,
+        "smallest": [
+          "M054",
+          "AP-AO",
+          0.9821358731299371
+        ],
+        "largest": [
+          "S049",
+          "AP-AO",
+          1.0002371515426252
+        ],
+        "median": 1.0000001942324055
+      },
+      "reoptimized_over_nominal": {
+        "count": 216,
+        "higher": 55,
+        "lower": 161,
+        "smallest": [
+          "M054",
+          "AP-AO",
+          0.9822811413638809
+        ],
+        "largest": [
+          "S051",
+          "AP-AO",
+          1.0003499520267156
+        ],
+        "median": 0.9991682721679935
+      }
+    },
+    "MR-S-PA": {
+      "backoff_over_nominal": {
+        "count": 120,
+        "higher": 0,
+        "lower": 120,
+        "smallest": [
+          "M001",
+          "MR-S-PA",
+          0.9991870032034571
+        ],
+        "largest": [
+          "M067",
+          "MR-S-PA",
+          0.9999946770567593
+        ],
+        "median": 0.9999664368100962
+      },
+      "allocated_over_backoff": {
+        "count": 120,
+        "higher": 120,
+        "lower": 0,
+        "smallest": [
+          "M035",
+          "MR-S-PA",
+          1.0000007594316194
+        ],
+        "largest": [
+          "M001",
+          "MR-S-PA",
+          1.00068783365467
+        ],
+        "median": 1.000019654470401
+      },
+      "reoptimized_over_allocated": {
+        "count": 120,
+        "higher": 18,
+        "lower": 100,
+        "smallest": [
+          "M054",
+          "MR-S-PA",
+          0.9673538893843855
+        ],
+        "largest": [
+          "M065",
+          "MR-S-PA",
+          1.0004487849591994
+        ],
+        "median": 0.9971367359493205
+      },
+      "reoptimized_over_nominal": {
+        "count": 120,
+        "higher": 23,
+        "lower": 97,
+        "smallest": [
+          "M054",
+          "MR-S-PA",
+          0.967276356291199
+        ],
+        "largest": [
+          "M065",
+          "MR-S-PA",
+          1.0004447396306932
+        ],
+        "median": 0.9971310100892503
+      }
+    },
+    "MR-TTS-PA": {
+      "backoff_over_nominal": {
+        "count": 120,
+        "higher": 0,
+        "lower": 120,
+        "smallest": [
+          "M001",
+          "MR-TTS-PA",
+          0.9981294257907876
+        ],
+        "largest": [
+          "M075",
+          "MR-TTS-PA",
+          0.9999932979235867
+        ],
+        "median": 0.9999733571752011
+      },
+      "allocated_over_backoff": {
+        "count": 120,
+        "higher": 120,
+        "lower": 0,
+        "smallest": [
+          "M047",
+          "MR-TTS-PA",
+          1.0000038246408571
+        ],
+        "largest": [
+          "M001",
+          "MR-TTS-PA",
+          1.0017203224095959
+        ],
+        "median": 1.0000214105095724
+      },
+      "reoptimized_over_allocated": {
+        "count": 120,
+        "higher": 9,
+        "lower": 111,
+        "smallest": [
+          "M062",
+          "MR-TTS-PA",
+          0.9479166312407339
+        ],
+        "largest": [
+          "M003",
+          "MR-TTS-PA",
+          1.0005277963172974
+        ],
+        "median": 0.9938574486179649
+      },
+      "reoptimized_over_nominal": {
+        "count": 120,
+        "higher": 24,
+        "lower": 96,
+        "smallest": [
+          "M062",
+          "MR-TTS-PA",
+          0.9479146270140874
+        ],
+        "largest": [
+          "M003",
+          "MR-TTS-PA",
+          1.0004954081378843
+        ],
+        "median": 0.99383931687445
+      }
+    },
+    "MR-S-TS": {
+      "backoff_over_nominal": {
+        "count": 120,
+        "higher": 4,
+        "lower": 116,
+        "smallest": [
+          "M008",
+          "MR-S-TS",
+          0.9996254531312893
+        ],
+        "largest": [
+          "M046",
+          "MR-S-TS",
+          1.0000097542554651
+        ],
+        "median": 0.9999714895193288
+      },
+      "allocated_over_backoff": {
+        "count": 120,
+        "higher": 120,
+        "lower": 0,
+        "smallest": [
+          "M055",
+          "MR-S-TS",
+          1.0000025941859267
+        ],
+        "largest": [
+          "M008",
+          "MR-S-TS",
+          1.0003700090818917
+        ],
+        "median": 1.0000482593915625
+      },
+      "reoptimized_over_allocated": {
+        "count": 120,
+        "higher": 40,
+        "lower": 79,
+        "smallest": [
+          "M063",
+          "MR-S-TS",
+          0.9709188799887131
+        ],
+        "largest": [
+          "M054",
+          "MR-S-TS",
+          1.0186017013178055
+        ],
+        "median": 0.9999537427766443
+      },
+      "reoptimized_over_nominal": {
+        "count": 120,
+        "higher": 64,
+        "lower": 56,
+        "smallest": [
+          "M063",
+          "MR-S-TS",
+          0.9709195927728419
+        ],
+        "largest": [
+          "M054",
+          "MR-S-TS",
+          1.0187829810858382
+        ],
+        "median": 1.0000040207170606
+      }
+    },
+    "MR-TTS-TS": {
+      "backoff_over_nominal": {
+        "count": 216,
+        "higher": 0,
+        "lower": 216,
+        "smallest": [
+          "S092",
+          "MR-TTS-TS",
+          0.9994484710616486
+        ],
+        "largest": [
+          "M026",
+          "MR-TTS-TS",
+          0.9999947586986593
+        ],
+        "median": 0.9999748452039585
+      },
+      "allocated_over_backoff": {
+        "count": 216,
+        "higher": 216,
+        "lower": 0,
+        "smallest": [
+          "S051",
+          "MR-TTS-TS",
+          1.0000022508738429
+        ],
+        "largest": [
+          "S092",
+          "MR-TTS-TS",
+          1.0005886662167998
+        ],
+        "median": 1.0000560170615365
+      },
+      "reoptimized_over_allocated": {
+        "count": 216,
+        "higher": 65,
+        "lower": 151,
+        "smallest": [
+          "M074",
+          "MR-TTS-TS",
+          0.9721648125294106
+        ],
+        "largest": [
+          "M054",
+          "MR-TTS-TS",
+          1.0186729467821654
+        ],
+        "median": 0.9999876098107188
+      },
+      "reoptimized_over_nominal": {
+        "count": 216,
+        "higher": 73,
+        "lower": 143,
+        "smallest": [
+          "M074",
+          "MR-TTS-TS",
+          0.9722461569836873
+        ],
+        "largest": [
+          "M054",
+          "MR-TTS-TS",
+          1.018834383962224
+        ],
+        "median": 0.9999739788765882
+      }
+    }
+  },
+  "schemes": {
+    "M AP-AO / MR-TTS-TS": {
+      "n": 120,
+      "above": {
+        "nominal": 66,
+        "backoff": 66,
+        "allocated": 66,
+        "reoptimized": 66
+      },
+      "below": {
+        "nominal": 54,
+        "backoff": 54,
+        "allocated": 54,
+        "reoptimized": 54
+      },
+      "flips": 0
+    },
+    "S AP-AO / MR-TTS-TS": {
+      "n": 96,
+      "above": {
+        "nominal": 70,
+        "backoff": 70,
+        "allocated": 70,
+        "reoptimized": 70
+      },
+      "below": {
+        "nominal": 26,
+        "backoff": 26,
+        "allocated": 26,
+        "reoptimized": 26
+      },
+      "flips": 0
+    },
+    "M MR-TTS-TS / MR-S-TS": {
+      "n": 120,
+      "above": {
+        "nominal": 94,
+        "backoff": 94,
+        "allocated": 94,
+        "reoptimized": 94
+      },
+      "below": {
+        "nominal": 26,
+        "backoff": 26,
+        "allocated": 26,
+        "reoptimized": 26
+      },
+      "flips": 4
+    },
+    "M MR-TTS-TS / MR-TTS-PA": {
+      "n": 120,
+      "above": {
+        "nominal": 63,
+        "backoff": 63,
+        "allocated": 63,
+        "reoptimized": 70
+      },
+      "below": {
+        "nominal": 57,
+        "backoff": 57,
+        "allocated": 57,
+        "reoptimized": 50
+      },
+      "flips": 13
+    },
+    "M MR-S-TS / MR-S-PA": {
+      "n": 120,
+      "above": {
+        "nominal": 29,
+        "backoff": 29,
+        "allocated": 29,
+        "reoptimized": 63
+      },
+      "below": {
+        "nominal": 91,
+        "backoff": 91,
+        "allocated": 91,
+        "reoptimized": 57
+      },
+      "flips": 42
+    },
+    "M AP-AO / AP-NoRIS": {
+      "n": 120,
+      "above": {
+        "nominal": 120,
+        "backoff": 120,
+        "allocated": 120,
+        "reoptimized": 120
+      },
+      "below": {
+        "nominal": 0,
+        "backoff": 0,
+        "allocated": 0,
+        "reoptimized": 0
+      },
+      "flips": 0
+    },
+    "M MR-S-TS / MR-S-NoRIS": {
+      "n": 120,
+      "above": {
+        "nominal": 120,
+        "backoff": 120,
+        "allocated": 120,
+        "reoptimized": 120
+      },
+      "below": {
+        "nominal": 0,
+        "backoff": 0,
+        "allocated": 0,
+        "reoptimized": 0
+      },
+      "flips": 0
+    },
+    "M MR-TTS-TS / MR-TTS-NoRIS": {
+      "n": 120,
+      "above": {
+        "nominal": 120,
+        "backoff": 120,
+        "allocated": 120,
+        "reoptimized": 120
+      },
+      "below": {
+        "nominal": 0,
+        "backoff": 0,
+        "allocated": 0,
+        "reoptimized": 0
+      },
+      "flips": 0
+    }
+  },
+  "architectures": {
+    "1.25 minimum": {
+      "n": 96,
+      "above": {
+        "nominal": 96,
+        "backoff": 96,
+        "allocated": 96,
+        "reoptimized": 96
+      },
+      "below": {
+        "nominal": 0,
+        "backoff": 0,
+        "allocated": 0,
+        "reoptimized": 0
+      },
+      "flips": 0
+    },
+    "2.5 minimum": {
+      "n": 96,
+      "above": {
+        "nominal": 12,
+        "backoff": 12,
+        "allocated": 12,
+        "reoptimized": 12
+      },
+      "below": {
+        "nominal": 84,
+        "backoff": 84,
+        "allocated": 84,
+        "reoptimized": 84
+      },
+      "flips": 0
+    },
+    "1.25 sum_rate": {
+      "n": 96,
+      "above": {
+        "nominal": 96,
+        "backoff": 96,
+        "allocated": 96,
+        "reoptimized": 96
+      },
+      "below": {
+        "nominal": 0,
+        "backoff": 0,
+        "allocated": 0,
+        "reoptimized": 0
+      },
+      "flips": 0
+    },
+    "2.5 sum_rate": {
+      "n": 96,
+      "above": {
+        "nominal": 12,
+        "backoff": 12,
+        "allocated": 12,
+        "reoptimized": 12
+      },
+      "below": {
+        "nominal": 84,
+        "backoff": 84,
+        "allocated": 84,
+        "reoptimized": 84
+      },
+      "flips": 0
+    }
+  }
+}

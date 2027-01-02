@@ -34,11 +34,11 @@ def as_csv(rows):
 def explain():
     return """# Evidence by paper and language
 
-[Offline figure explorer](explore.html) · [All 154 records in CSV](ledger.csv) · [JSON](ledger.json) · [Figure and table identities](sources.json) · [ISAC budget](isac-plan.json) · [Verification](../README.md)
+[重新计算的仿真图 · Figures](GALLERY.md) · [求解记录 · Reruns](RECOMPUTED.zh.md) · [Offline figure explorer](explore.html) · [All 154 records in CSV](ledger.csv) · [JSON](ledger.json) · [Figure and table identities](sources.json) · [ISAC budget](isac-plan.json) · [Verification](../README.md)
 
 **六篇论文共 75 张数值图和 2 张参数表，分别列出 Python 与 MATLAB 的证据。** 分母是本行工作量。分子是已有记录数，含失败和警告。问号表示公开证据不足以计数。读图坐标、同状态代入和重新求解分别标明。即使分子与分母相同，也要看停止条件和原图误差。共用实验的多张图不能相加。
 
-The [hotspot](../origins/hotspot/README.md), [cooperative](../origins/coop/README.md), [movable-array](../origins/ma/README.md) and [rotatable-array](../origins/isac/REVISED.md) studies include separate source-based comparisons. The revised movable-array and rotatable-array graphics use simulated values without paper readings. Counts below retain the original journal reconstruction. A row describes the named population. Counts include failures. A question mark means that the evidence establishes no count for that population. A full count can coexist with mismatches or missing diagnostics. A same-state check does not supply an independent optimization. Shared trajectories, timings and references must not be summed as separate experiments.
+The [gallery](GALLERY.md) links every simulation figure to the latest numerical recalculation. See the [correction notes](../CORRECTIONS.zh.md) for the parameter choices and [how to run](../RUN.md) for the commands. The populations below retain the original journal reconstruction. New experiments are identified separately in the evidence links and in the text of each record. A row describes the named population. Counts include failures. A question mark means that the evidence establishes no count for that population. A full count can coexist with mismatches or missing diagnostics. A same-state check does not supply an independent optimization. Shared trajectories, timings and references must not be summed as separate experiments.
 
 The original catalogue has 150 language entries. Journal Figures 12 and 13 of the cooperative-satellite paper add four entries. Twelve additional illustrations and experimental figures are listed individually in the source index, including the unrecovered hardware measurements. The hardware data cannot be replaced by a numerical model.
 
@@ -85,7 +85,8 @@ def render(rows):
 
 
 def products(rows):
-    return {'ledger.json':json.dumps(rows, ensure_ascii=False, allow_nan=False, indent=2)+'\n',
+    from gallery import generate
+    return {'GALLERY.md':generate(records=rows),'ledger.json':json.dumps(rows, ensure_ascii=False, allow_nan=False, indent=2)+'\n',
             'ledger.csv':as_csv(rows), 'README.md':render(rows),
             'explore.html':render_view(rows, DISPLAY)}
 

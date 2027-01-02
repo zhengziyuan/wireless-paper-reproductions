@@ -1,0 +1,172 @@
+{
+  "initial": {
+    "starts": 1656,
+    "steps": 4383,
+    "repairs": 4,
+    "gap": 5.817815205636228e-08,
+    "inner": 9.97282310726787e-07,
+    "ap_relative": 9.775707890279918e-06,
+    "early": {
+      "winner": 336,
+      "refresh": 123,
+      "M MR-S-TS": 26,
+      "M MR-TTS-TS": 50,
+      "S MR-TTS-TS": 47
+    }
+  },
+  "matched": 1008,
+  "arch": 384,
+  "old": {
+    "all": {
+      "tests": 4592,
+      "drops": 31,
+      "worst": {
+        "low": "S084",
+        "high": "S088",
+        "method": "MR-TTS-TS",
+        "cover": 1,
+        "earlier": 0.445307202162167,
+        "later": 0.22020791497732212,
+        "diff": -0.2250992871848449,
+        "drop": 1
+      },
+      "links": 28,
+      "methods": {
+        "AP-AO": 1,
+        "MR-S-PA": 5,
+        "MR-TTS-PA": 4,
+        "MR-TTS-TS": 20,
+        "MR-S-TS": 1
+      }
+    },
+    "edges": {
+      "tests": 624,
+      "drops": 11,
+      "worst": {
+        "low": "S084",
+        "high": "S088",
+        "method": "MR-TTS-TS",
+        "cover": 1,
+        "earlier": 0.445307202162167,
+        "later": 0.22020791497732212,
+        "diff": -0.2250992871848449,
+        "drop": 1
+      },
+      "links": 8,
+      "methods": {
+        "AP-AO": 1,
+        "MR-S-PA": 2,
+        "MR-TTS-PA": 3,
+        "MR-TTS-TS": 4,
+        "MR-S-TS": 1
+      }
+    }
+  },
+  "new": {
+    "all": {
+      "tests": 4592,
+      "drops": 4,
+      "worst": {
+        "low": "M064",
+        "high": "M065",
+        "method": "MR-TTS-PA",
+        "cover": 1,
+        "earlier": 3.943616869972511,
+        "later": 3.940103498076532,
+        "diff": -0.0035133718959787785,
+        "drop": 1
+      },
+      "links": 3,
+      "methods": {
+        "MR-S-PA": 1,
+        "MR-TTS-PA": 3
+      }
+    },
+    "edges": {
+      "tests": 624,
+      "drops": 3,
+      "worst": {
+        "low": "M064",
+        "high": "M065",
+        "method": "MR-TTS-PA",
+        "cover": 1,
+        "earlier": 3.943616869972511,
+        "later": 3.940103498076532,
+        "diff": -0.0035133718959787785,
+        "drop": 1
+      },
+      "links": 2,
+      "methods": {
+        "MR-S-PA": 1,
+        "MR-TTS-PA": 2
+      }
+    }
+  },
+  "first_screen": 35616,
+  "repriced": 49260,
+  "fixed_gap": 1.2884746783427772e-08,
+  "baselines": {
+    "M AP-AO": {
+      "points": 120,
+      "worst": 1.542895548985062e-11,
+      "best": 0.018199877736139326,
+      "median": 0.002890445559485983,
+      "larger": 110,
+      "transferred": 5,
+      "additional": 4,
+      "balanced": 82
+    },
+    "M MR-S-TS": {
+      "points": 120,
+      "worst": 7.490321104595487e-05,
+      "best": 0.119988935573179,
+      "median": 0.004991134729868129,
+      "larger": 120,
+      "transferred": 6,
+      "additional": 3,
+      "balanced": 115
+    },
+    "M MR-TTS-TS": {
+      "points": 120,
+      "worst": 0.00012248875241984087,
+      "best": 0.11712916183916386,
+      "median": 0.009669975651658887,
+      "larger": 120,
+      "transferred": 5,
+      "additional": 1,
+      "balanced": 117
+    },
+    "S AP-AO": {
+      "points": 96,
+      "worst": -7.929038668442673e-14,
+      "best": 3.474384859107413e-09,
+      "median": 1.7359240000297757e-13,
+      "larger": 0,
+      "transferred": 0,
+      "additional": 0,
+      "balanced": 91
+    },
+    "S MR-TTS-TS": {
+      "points": 96,
+      "worst": 0.00010025361074713501,
+      "best": 1.1311052148519962,
+      "median": 0.0009755310847293596,
+      "larger": 96,
+      "transferred": 20,
+      "additional": 17,
+      "balanced": 74
+    }
+  },
+  "local_above_all": 410,
+  "status": {
+    "gradient": 507,
+    "backtrack": 45
+  },
+  "total": {
+    "trials": 14766,
+    "accepted": 12110,
+    "rejected": 2656,
+    "failures": 0,
+    "unclosed": 0
+  }
+}

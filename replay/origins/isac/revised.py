@@ -27,7 +27,7 @@ SWEEP={'power0':'transmit power','power2':'transmit power','array':'BS array siz
        'users':'user count','range':'rotation limit','weights':'sensing weight'}
 X={'power0':'Transmit power (dBm)','power2':'Transmit power (dBm)',
    'array':'Number of BS antennas','users':'Number of users',
-   'range':'Maximum angle from the reference pose (degrees)',
+   'range':'Absolute limit per Euler angle (degrees)',
    'weights':'Beampattern NMSE    ·    Lower error to the right'}
 FIXED={'power0':'2 × 2 BS   ·   2 users   ·   b = 0   ·   ρ = 10',
        'power2':'2 × 2 BS   ·   2 users   ·   b = 2   ·   ρ = 10',

@@ -1,0 +1,75 @@
+{
+  "format": "sensing-records-v1",
+  "groups": {
+    "continued": {
+      "fresh": "416f02255f3a2a70aa90c625e1f437f9327a2bb6ab4417986ffe93c161cb4683",
+      "records": 29,
+      "reference": "416f02255f3a2a70aa90c625e1f437f9327a2bb6ab4417986ffe93c161cb4683"
+    },
+    "curvature": {
+      "changed_after": 15,
+      "fresh": "125ff241eb9d6387819b582ecf64ae53d75baf00d3e78bee9379f716bba0826e",
+      "max_abs_after": 3.552713678800501e-15,
+      "records": 15,
+      "reference": "9dfbf5af6a4872783c2281576f59e17165c0a0023f0aa7a51e83e2ea58305a11"
+    },
+    "echo": {
+      "fresh": "546a0c85bc18b97d1f9511f1d889104d1ed8eef321871ad3431d7f50f06e9d05",
+      "records": 150,
+      "reference": "546a0c85bc18b97d1f9511f1d889104d1ed8eef321871ad3431d7f50f06e9d05"
+    },
+    "matching": {
+      "fresh": "7a3fed0d0b7900a67e69c6b7d75ff6bf6b95e8ae9ed9c3119442fa072a2d3a5f",
+      "records": 150,
+      "reference": "7a3fed0d0b7900a67e69c6b7d75ff6bf6b95e8ae9ed9c3119442fa072a2d3a5f"
+    },
+    "native": {
+      "fresh": "2807be642da9300cc73ae5981204a8544c9b19c0f1b20cfab484143e8fa9b419",
+      "records": 150,
+      "reference": "009823f5a55e120ebd1f884bee3bd7f1e7afc2dbe2397be242eb9a1d7193cc2f",
+      "rows_reshaped": 32,
+      "scalar_fields": {
+        "directions": 1,
+        "echo": 14,
+        "interference": 14,
+        "multipliers": 2,
+        "offset": 14,
+        "per_target": 12,
+        "schedule": 16,
+        "snr": 14,
+        "trace": 46
+      }
+    },
+    "power": {
+      "fresh": "b6751dbb252b67686e28f9dd297da07be4c5ca40b3cfc48f3eacfed0f3f78dcc",
+      "records": 150,
+      "reference": "b6751dbb252b67686e28f9dd297da07be4c5ca40b3cfc48f3eacfed0f3f78dcc"
+    }
+  },
+  "matched_products": {
+    "figures/echo-07.csv": "857ce26875b00c09eef51c61bf5e2c190a75131697b329f3dcc4c48f012c3002",
+    "figures/echo-07.svg": "4ae0e8d7bf411ef1b2db537c40288bba9b2d96ae38a78bc0584c2dce5176207b",
+    "figures/echo-08.csv": "08ce7529a8d5123500cf56ad69fa4df0aca8ff14faa3cd71e85577fb47fd4283",
+    "figures/echo-08.svg": "b7e6c046bf6a3240eef0764b79c287fc965d22472aaee1f9c8ae5f82094ff332",
+    "figures/echo-09.csv": "8130ae390f05a537de25b0660b4d1d97e1e3d660cc6786c97e42156bedb19ac5",
+    "figures/echo-09.svg": "19be6a927756576554c3f0f1ab9599779d246d948cb6aeabbb1be71333442993",
+    "figures/echo-10.csv": "6e0641532e832bf757bb1c2299b65b9eb19652f0a71bef7a5a2394328910cf81",
+    "figures/echo-10.svg": "a3b4c806f5810041c2ecd1e61ad27219e57f8450384c12bcf87813e3319ef887",
+    "figures/echo-11.csv": "1591fdaa6b05c70f97b7bbfe08ecd3b349ac1866eebe2cf10cd8a86f6c496d46",
+    "figures/echo-11.svg": "51facec0d2963e0468f8615fb71df04266a893aba79e28ad45a7c3bd6b099769",
+    "figures/echo-12.csv": "d7d4e7ae77d7ce302b549ec101d630fefba3a0a771cf7236496636eea0b8b731",
+    "figures/echo-12.svg": "d49bf57e0f5565e4f1adb28e18fbda25b471ae906cf02132965c9c0973c53e4b",
+    "figures/echo-13.csv": "6f414e70dfbaa4773ed49312d39c0db89af8f22dac2e9038350686cf515874bc",
+    "figures/echo-13.svg": "3409aaadc811616a4b8eb5ee10f6d44565bc614ce9e3065ecd7230867edfa145",
+    "figures/echo-14.csv": "ff0acda11161c49e783ec14c6f0d89b3b1dacfc5d21bb216d007bbff83fbaa18",
+    "figures/echo-14.svg": "6e5149ec150c184b2179d6dc472511e07e225def949ea44a3ec5716f997009a5",
+    "figures/echo-15.csv": "82c02f03b88110656a87c82ef4d20b0d588bedbef9b5ba12514abd360742a407",
+    "figures/echo-15.svg": "40f617bf460a75c3b6001da905cbdcd6de4710cbb3d8ba4f7800469e87f8d895",
+    "figures/echo-16.csv": "d1df471cde5cc54af7121a23dbd293369b1ebc08d82e567238f677012290b99d",
+    "figures/echo-16.svg": "b9bd22ce484d83024a5122613e3f5c5910d57cb6e063b4e053c7534c2ace584b",
+    "power-statistics.json": "eb90ada3260e6244e01024f2932b483a57f11a6d24efe13abdf6ecf6108aa129",
+    "power-summary.csv": "25dc4b5d2beb8c462b445636dfd2e62b78aee57d10dfabdc9aba3f61c008cf1b",
+    "pulse-records.json": "9a0089601fc744cccb58955618ae6d2f72aac8b9d00530a5ca10c0dc4bbcc5f8",
+    "ris-records.json": "f876cf6d956cf7c0a8623b502718944431a2c0087b46ce529372f9764edd17f4"
+  }
+}

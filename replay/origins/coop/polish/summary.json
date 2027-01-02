@@ -1,0 +1,368 @@
+{
+  "settings": 72,
+  "attempts": 152,
+  "cap": 160,
+  "max_recovered_error": 3.375077994860476e-14,
+  "max_repeated_difference": 5.543119829809484e-08,
+  "max_face_jacobian": 7.27457460936165e-09,
+  "winners": {
+    "own": 39,
+    "ap": 25,
+    "neighbor": 8
+  },
+  "stops": {
+    "gradient": 135,
+    "backtrack": 17
+  },
+  "selected_stops": {
+    "gradient": 60,
+    "backtrack": 12
+  },
+  "counts": {
+    "attempts": 5756,
+    "accepted": 4750,
+    "rejected": 1006,
+    "unclosed": 0,
+    "failed": 0,
+    "corrected": 0,
+    "nonzero_price_status": 0,
+    "mask_changes": 10,
+    "faces": 1137,
+    "adopted": 997,
+    "newton": 4073
+  },
+  "near_passing": 62,
+  "max_initial_gap": 4.762002685067285e-08,
+  "max_trial_gap": 4.762002685067285e-08,
+  "max_selected_gap": 1.7984162480855037e-13,
+  "max_selected_gt_ratio": 1.0000000000001412,
+  "max_selected_watts": 50.00000000000001,
+  "directions": 288,
+  "max_fixed_error": 4.805495785273093e-10,
+  "differences": {
+    "0.001": {
+      "total": 288,
+      "closed": 288,
+      "same": 280,
+      "changed": 8,
+      "stable_excesses": 0,
+      "worst_stable": 2.1656684778825763e-09,
+      "worst": 2.1656684778825763e-09
+    },
+    "0.0001": {
+      "total": 288,
+      "closed": 288,
+      "same": 282,
+      "changed": 6,
+      "stable_excesses": 0,
+      "worst_stable": 5.069376089194943e-11,
+      "worst": 5.069376089194943e-11
+    }
+  },
+  "by_method": [
+    {
+      "figure": 4,
+      "method": "AP-AO",
+      "over_main": 1,
+      "own_over_main": 0,
+      "extra_ap_helped": 0,
+      "neighbor_helped": 1,
+      "any_near_pass": 2,
+      "over_retained": 1,
+      "above_input_bounds": 1,
+      "median_percent": 5.511019063320077e-06,
+      "min_relative": 3.151123806333089e-11,
+      "max_relative": 0.01021077053489483,
+      "min_grad": 1.900688589079499e-08,
+      "max_grad": 1.660585968999355e-07,
+      "max_initial_grad": 1.5131399474118269e-05,
+      "first_order": 2,
+      "max_block_before": 0.010526398453038075,
+      "max_block_after": 3.107787415214236e-05,
+      "budget": [
+        {
+          "stage": "start",
+          "within_micro": 11,
+          "worst": 2.4803812364027067e-06
+        },
+        {
+          "stage": "after_8",
+          "within_micro": 12,
+          "worst": 1.204866109105751e-07
+        },
+        {
+          "stage": "after_32",
+          "within_micro": 12,
+          "worst": 8.087255309874308e-10
+        },
+        {
+          "stage": "after_64",
+          "within_micro": 12,
+          "worst": 0.0
+        }
+      ]
+    },
+    {
+      "figure": 4,
+      "method": "MR-S-TS",
+      "over_main": 12,
+      "own_over_main": 12,
+      "extra_ap_helped": 9,
+      "neighbor_helped": 0,
+      "any_near_pass": 12,
+      "over_retained": 12,
+      "above_input_bounds": 12,
+      "median_percent": 5.424704950956016,
+      "min_relative": 0.012353350691034048,
+      "max_relative": 0.06827293201515405,
+      "min_grad": 1.5014725072732645e-08,
+      "max_grad": 7.581787185627308e-08,
+      "max_initial_grad": 0.14519786196605355,
+      "first_order": 11,
+      "budget": [
+        {
+          "stage": "start",
+          "within_micro": 0,
+          "worst": 0.13208844058994096
+        },
+        {
+          "stage": "after_8",
+          "within_micro": 0,
+          "worst": 0.0007752421416018507
+        },
+        {
+          "stage": "after_32",
+          "within_micro": 12,
+          "worst": 1.295433982306804e-08
+        },
+        {
+          "stage": "after_64",
+          "within_micro": 12,
+          "worst": 1.7763568394002505e-15
+        }
+      ]
+    },
+    {
+      "figure": 4,
+      "method": "MR-TTS-TS",
+      "over_main": 12,
+      "own_over_main": 12,
+      "extra_ap_helped": 10,
+      "neighbor_helped": 0,
+      "any_near_pass": 12,
+      "over_retained": 12,
+      "above_input_bounds": 12,
+      "median_percent": 5.261357953469947,
+      "min_relative": 0.012469459496784685,
+      "max_relative": 0.06397858409265611,
+      "min_grad": 2.2746780920374448e-08,
+      "max_grad": 6.349567372267939e-08,
+      "max_initial_grad": 0.1284854051902265,
+      "first_order": 11,
+      "budget": [
+        {
+          "stage": "start",
+          "within_micro": 0,
+          "worst": 0.13231533454418454
+        },
+        {
+          "stage": "after_8",
+          "within_micro": 0,
+          "worst": 0.0005903520770313975
+        },
+        {
+          "stage": "after_32",
+          "within_micro": 12,
+          "worst": 6.7422396554661645e-09
+        },
+        {
+          "stage": "after_64",
+          "within_micro": 12,
+          "worst": 5.329070518200751e-15
+        }
+      ]
+    },
+    {
+      "figure": 5,
+      "method": "AP-AO",
+      "over_main": 2,
+      "own_over_main": 0,
+      "extra_ap_helped": 0,
+      "neighbor_helped": 2,
+      "any_near_pass": 12,
+      "over_retained": 2,
+      "above_input_bounds": 2,
+      "median_percent": 6.051248835348133e-07,
+      "min_relative": 0.0,
+      "max_relative": 0.003796291615780989,
+      "min_grad": 9.33460546183271e-09,
+      "max_grad": 4.387974613437676e-08,
+      "max_initial_grad": 1.1868021854871873e-05,
+      "first_order": 12,
+      "max_block_before": 0.00035440165441402537,
+      "max_block_after": 2.636457525828175e-06,
+      "budget": [
+        {
+          "stage": "start",
+          "within_micro": 10,
+          "worst": 0.0001214977057384381
+        },
+        {
+          "stage": "after_8",
+          "within_micro": 12,
+          "worst": 1.626448309366424e-09
+        },
+        {
+          "stage": "after_32",
+          "within_micro": 12,
+          "worst": 2.6645352591003757e-15
+        },
+        {
+          "stage": "after_64",
+          "within_micro": 12,
+          "worst": 2.6645352591003757e-15
+        }
+      ]
+    },
+    {
+      "figure": 5,
+      "method": "MR-S-TS",
+      "over_main": 12,
+      "own_over_main": 12,
+      "extra_ap_helped": 0,
+      "neighbor_helped": 3,
+      "any_near_pass": 12,
+      "over_retained": 12,
+      "above_input_bounds": 12,
+      "median_percent": 0.027047679764080623,
+      "min_relative": 8.330387722699228e-05,
+      "max_relative": 0.005887341814125424,
+      "min_grad": 1.4568054762715037e-08,
+      "max_grad": 4.895386258868141e-08,
+      "max_initial_grad": 0.0022227344313247585,
+      "first_order": 12,
+      "budget": [
+        {
+          "stage": "start",
+          "within_micro": 0,
+          "worst": 0.002141236453333306
+        },
+        {
+          "stage": "after_8",
+          "within_micro": 12,
+          "worst": 6.66902877366482e-08
+        },
+        {
+          "stage": "after_32",
+          "within_micro": 12,
+          "worst": 8.881784197001252e-16
+        },
+        {
+          "stage": "after_64",
+          "within_micro": 12,
+          "worst": 8.881784197001252e-16
+        }
+      ]
+    },
+    {
+      "figure": 5,
+      "method": "MR-TTS-TS",
+      "over_main": 12,
+      "own_over_main": 12,
+      "extra_ap_helped": 0,
+      "neighbor_helped": 1,
+      "any_near_pass": 12,
+      "over_retained": 12,
+      "above_input_bounds": 12,
+      "median_percent": 0.0477244209563632,
+      "min_relative": 0.00016830291115743634,
+      "max_relative": 0.014510797980678003,
+      "min_grad": 5.345452659461271e-09,
+      "max_grad": 3.146085261971204e-08,
+      "max_initial_grad": 0.0018974450360051505,
+      "first_order": 12,
+      "budget": [
+        {
+          "stage": "start",
+          "within_micro": 0,
+          "worst": 0.0023495987623269876
+        },
+        {
+          "stage": "after_8",
+          "within_micro": 12,
+          "worst": 2.106309349159119e-09
+        },
+        {
+          "stage": "after_32",
+          "within_micro": 12,
+          "worst": 2.6645352591003757e-15
+        },
+        {
+          "stage": "after_64",
+          "within_micro": 12,
+          "worst": 2.6645352591003757e-15
+        }
+      ]
+    }
+  ],
+  "decreases": [],
+  "changed_ranking": [
+    [
+      "M039",
+      "MR-S-TS",
+      "MR-TTS-TS",
+      -1,
+      1
+    ],
+    [
+      "M042",
+      "MR-S-TS",
+      "MR-TTS-TS",
+      -1,
+      1
+    ]
+  ],
+  "ap_blocks": {
+    "primary": {
+      "total": 144,
+      "within_one_micro": 126,
+      "max_excess": 0.0002420807925620494,
+      "max_angular": 0.010526398453037785,
+      "max_error": 4.746931455090709e-16
+    },
+    "selected": {
+      "total": 144,
+      "within_one_micro": 144,
+      "max_excess": 5.668922220536388e-09,
+      "max_angular": 3.107787415219036e-05,
+      "max_error": 4.340834809593885e-16
+    },
+    "rebalanced": {
+      "total": 144,
+      "within_one_micro": 144,
+      "max_excess": 4.317968205214129e-10,
+      "max_angular": 8.71543046733167e-08,
+      "max_error": 4.4381783712009265e-16
+    }
+  },
+  "balance": {
+    "count": 25,
+    "stops": {
+      "gradient": 25
+    },
+    "max_change": 1.0678569140054606e-11,
+    "max_hessian_error": 9.27374149695126e-12,
+    "max_block": 8.715430427025988e-08,
+    "max_inf": 5.419530616942129e-10
+  },
+  "activity": {
+    "flagged": 14,
+    "attempted": 66,
+    "complete": 14,
+    "same_mask": 14,
+    "max_gap": 1.1420537643120922e-13,
+    "max_miss": 0.0,
+    "max_width": 1.1288747714388592e-08,
+    "max_raw_width": 0.0010321593113538086
+  }
+}
