@@ -1,5 +1,7 @@
 # Figure 10 numerical implementation
 
+[Figure 10, Table I LoS comparison](../../../fig10/README.md) · The LoS entries are −3 dB for protection and 20 dB for terrestrial fading. This page retains the separate +3 dB / 0 dB control.
+
 This directory is isolated from the previously published `strict/hotspot-satcom` implementation. Its earlier configuration and results are retained in the original locations.
 
 Start with the [portable case 13 replay and measured limitations](../validation/hotspot-fig10-case13-20261229/README.md). It runs without a solver and checks the two independently optimized sets of trajectories. The [grid evidence](../validation/hotspot-fig10-grid-20261229/README.md) separates the final IEEE display from the earlier thesis figure.

@@ -1,18 +1,49 @@
-# Wireless paper reproductions
+# Wireless paper reproductions · 六篇无线通信论文复现
 
-Six wireless studies by Ziyuan Zheng and collaborators. [Results by figure](replay/coverage/GALLERY.md) · [Run the solvers](#run-a-local-check) · [Papers](#papers-and-earlier-implementations) · [MIT](LICENSE)
+[图 10 三版对照](fig10/README.md) · [按论文和图号找结果](replay/coverage/GALLERY.md) · [运行一个例子](#run-a-local-check) · [公式和推导](replay/THEORY.zh.md) · [原论文与引用](#papers-and-earlier-implementations) · [MIT](LICENSE)
+
+**六篇论文的核心设计思路在相应的数值实验中仍有支持。** 原实现有些问题只影响精度，有些会改变方法排名、收益大小，甚至决定普通用户能否同时获得服务。修正保留了六篇的主要创新，下面把成立条件和例外一起列出。这里验证的是给定条件下的性能，论文的首创性还需结合发表当时的相关工作判断。
+
+### 最新修订 · 卫星热点图 10
+
+表 I 另列了一组带 LoS 下标的参数。结合原统计程序，这次把普通用户门限定为 **−3 dB**，地面莱斯因子定为 **20 dB**。以前的 +3 dB、0 dB 结果保留为高门限对照。**按 LoS 门限重算，原坐标单热点场景在星地 20 dB 时可以同时保护全部 15 位普通用户。**
+
+单热点、星地莱斯因子 20 dB 时，按原坐标修正后的无 RIS、两阶段和交替优化分别为 **9.940、15.378、15.378 bit/s/Hz**，图中读数约为 3.659、7.546、6.840。两组的计分、功率和天线增益处理都不同。同一版本内，交替优化比无 RIS 高 **5.437 bit/s/Hz**。换用分开指向的假设，这个差值为 **5.826 bit/s/Hz**。
+
+[先看三张新图和结论](fig10/README.md) · [查 54 个原图读数与差值](fig10/POINTS.md) · [核对两套几何与公式](fig10/METHOD.md) · [从头计算](fig10/RUN.md)
+
+## 六个创新点怎样验证
+
+| 论文与证据 | 怎样比较 | 结果和适用范围 |
+|---|---|---|
+| [卫星热点与 RIS](fig10/README.md) | 固定同一批信道，用完整干扰和噪声验收所有普通用户，再比较有无反射面 | 原坐标 18 组中 14 组通过。交替优化在 14 组都提高和速率，原两阶段思路重求后仅 4 组超过无 RIS。[补强算法](fig10/extra.csv)另列。 |
+| [多星多 RIS](replay/origins/coop/propagation/README.md) | 改变几何后，分别沿用旧控制、只重算发射端、联合重算发射端和反射面。核对最弱用户和地面站干扰 | 在三星的 360 项比较中，分别有 0、264、360 项超过对应直达方案。三星和同资源单星谁占优，还取决于位置。 |
+| [双时间尺度可移动天线](replay/origins/ma/LOADING.md) | 先选位置，再用新衰落测试，固定与移动阵列都能快速调功率 | 六天线、五用户、1 W 的 MRT 算例，平均和速率从 12.676 提至 15.557 bit/s/Hz。是否允许两方调功率会影响判断。 |
+| [旋转阵列通感](replay/origins/isac-kkt/service/README.md) | 固定感知要求，限制方向图误差和两个方向的照射功率，用相同起点数比较 | 30 dBm、方向性参数 2 的算例，联合旋转比固定阵列平均高 3.278 bit/s/Hz。额外优化预算另列。 |
+| [滑动超表面通信](replay/origins/mis/communication-theory/FOUR_CELLS.md) | 在相同四个方向上比较静止、原分组和自由选择停点，用解析上界复核数值解 | 最弱用户的线性信噪比依次为 0.05234、0.10766、0.13357。加入[移动距离限制](replay/origins/mis/travel/joint/README.md)后另算。 |
+| [滑动超表面感知](replay/origins/mis/illumination/ceiling/comparison/README.md) | 固定功率和传播模型，比较最弱目标。用一种设备的可行解和另一种设备的上界判定胜负 | 每种模型的 24 组中，滑动阵面对一比特电子板赢 24 组，对二比特赢 4 组。这里允许电子板逐目标改相位，未计切换成本。 |
+
+**热点用户都获得服务了吗？** 主图追求总量，27 组多热点设置的入选解都把速率集中给了一人。我们又让所有热点同时获得服务。沿用交替优化的反射相位，重新分配波束后，27 组中有 23 组的最弱热点平均速率高于同样均衡分配的无 RIS 方案。[公平性对照](fig10/fair.csv) · [固定相位下的上下界](fig10/METHOD.md)
+
+**复核方法**　把旧程序错误、论文公式、复现假设分开登记。先用模型求解，再用实际入选的波束、位置或相位重新计算接收功率。随机试验尽量共用同一批信道，记录样本量、配对误差和停止状态。历史结果、追加预算和缺失数据都保留标记。读图值只用于对照。数值模拟的范围不包括硬件复测。
+
+## 目录
+
+| 读者想做什么 | 入口 |
+|---|---|
+| 快速读完主要结果 | [8 页读本](start/Short-guide.pdf) · [原始程序问题摘要](reading/Findings.pdf) · [图 10 参数更新](fig10/README.md) |
+| 从图找到程序和数据 | [75 个仿真图号](replay/coverage/GALLERY.md) · [每张图的计算记录](replay/coverage/RECOMPUTED.zh.md) · [全部图册](reading/Chartbook.pdf) |
+| 看原来哪里有问题 | [逐篇说明](replay/CORRECTIONS.zh.md) · [问题清单](replay/ISSUES.zh.md) · [改动前后数值](replay/NUMBERS.zh.md) · [版本对照](replay/VERSIONS.zh.md) |
+| 运行或修改参数 | [六篇小算例](quickstart/INSTRUCTIONS.md) · [可调参数算例](variations/README.md) · [多星图 4、5](angles/README.md) · [热点图 10](fig10/RUN.md) |
+| 深入检查公式和计算 | [公式与勘误](replay/THEORY.zh.md) · [完整推导](reading/Derivations.zh.pdf) · [逐图参数](parameters/README.md) · [核验记录](verification/README.md) |
+
+早期 PDF、离线文件和独立小包对应各自的版本。查看热点图 10 时，以[本次表 I 复算](fig10/README.md)及其独立检查为准。
+
+### English overview
+
+The six studies retain numerical support for their central design ideas under the stated conditions. Some implementation errors affect feasibility or reverse a ranking. The [new Figure 10 study](fig10/README.md#english) separates historical scores from two new designs under the LoS entries of Table I. The earlier +3 dB / 0 dB runs remain available as controls. [Figure gallery](replay/coverage/GALLERY.md) · [Run examples](#recompute-a-result) · [Papers](#papers-and-earlier-implementations) · [License](#license-and-citations)
 
 ## 中文导读
-
-**[先看 8 页简明读本](start/Short-guide.pdf)**　每页讲一个问题，配一组数字。想看完整结果，可以按论文和图号找。
-
-| 想看什么 | 从这里开始 |
-|---|---|
-| 每张图怎么得到的 | [75 个仿真图号](replay/coverage/GALLERY.md) · [从输入开始的计算记录](replay/coverage/RECOMPUTED.zh.md) · [图册 PDF](reading/Chartbook.pdf) |
-| 原程序哪里有问题，怎么改 | [23 项原程序错误](reading/Findings.pdf) · [全部问题和限制](replay/ISSUES.zh.md) · [修改前后数值](replay/NUMBERS.zh.md) |
-| 模型、公式和参数 | [公式推导 PDF](reading/Derivations.zh.pdf) · [各图参数](parameters/README.md) · [旧版和改进版](replay/VERSIONS.zh.md) |
-| 自己改参数、重新算 | [六篇可调算例](variations/README.md) · [下载独立计算包，约 820 KiB](https://github.com/zhengziyuan/wireless-paper-reproductions/raw/main/variations/six-trials.zip) · [多星新增 11 档和感知修正](variations/MORE.zh.md) |
-| 自己跑一次 | [多星图 4、5 独立计算包](https://github.com/zhengziyuan/wireless-paper-reproductions/raw/main/start/fig45.zip) · [六篇小算例](quickstart/INSTRUCTIONS.md) · [核验结果](verification/README.md) |
 
 **多星多 RIS 图里的 Refined 是什么？** Original 是第一轮复算。Refined 是在同样的功率和干扰限制下，继续调反射相位、分配发射功率，有时再换个起点，最后留下的最好可行方案。两组数都从模型算出。旧图只用来对照。
 
@@ -31,7 +62,7 @@ Six wireless studies by Ziyuan Zheng and collaborators. [Results by figure](repl
 
 [版本对照表](replay/VERSIONS.zh.md)保留旧版、新计算和可选改进的入口。[72 项数值对照](replay/NUMBERS.zh.md)并列给出各自的条件、改动和差值。[六份推导和可执行算例](replay/THEORY.zh.md)从信号模型讲到约束和停止判据。每个图号还列有[从输入求解的记录](replay/coverage/RECOMPUTED.zh.md)。想检查计算能否脱离历史图表，可单独运行[六个隔离算例](replay/EXAMPLES.md)。先看[六篇论文逐图入口](replay/coverage/GALLERY.md)，再看[原始实现的问题、修正与算法改进](replay/CORRECTIONS.zh.md)。每个图号都能查到新图和数据依据。[登记表](replay/ISSUES.zh.md)的 172 项中，23 项能定位到原程序的具体错误。其余包含复现勘误、参数选择、理论解释、算法和适用范围。原论文读图值只用来核对旧结果。仿真不会替代缺失的实测数据。
 
-- [热点卫星](replay/origins/hotspot/INSTANT.md)用真实接收功率、全干扰和噪声计分。图 10 同时给出保护能力的数值上下界，单独列出放宽门限、分时调度和[控制中断概率](replay/origins/hotspot/RELIABILITY.md)的代价。[9.99% 和 10%](replay/origins/hotspot/risk-target/README.md)分别求功率区间。在 case 13 的两时隙整帧 AO 中，风险预算放宽 0.01 个百分点令平均速率增加 0.0002482 bit/s/Hz。把原数值根移回 9.99% 的保守端只损失约 9.32 × 10⁻⁹ bit/s/Hz。
+- [热点卫星](replay/origins/hotspot/INSTANT.md)用真实接收功率、全干扰和噪声计分。[图 10 的 LoS 复算](fig10/README.md)与早期高门限对照分别给出保护能力的数值上下界，单独列出放宽门限、分时调度和[控制中断概率](replay/origins/hotspot/RELIABILITY.md)的代价。[9.99% 和 10%](replay/origins/hotspot/risk-target/README.md)分别求功率区间。在 +3 dB 对照中，case 13 的两时隙整帧 AO 把风险预算放宽 0.01 个百分点，令平均速率增加 0.0002482 bit/s/Hz。把原数值根移回 9.99% 的保守端只损失约 9.32 × 10⁻⁹ bit/s/Hz。
 - [多星多 RIS](replay/origins/coop/propagation/README.md)在每次设计中保留同一组波束下的六个用户结果。图 4、5 用户数已由作者确认，其他图的六用户设置属于重建选择。[逐起点复核](replay/origins/coop/spherical/pool/finish/matching-bound/continuation/README.md)给出了增加迭代的实际收益。单星与三星谁占优，取决于卫星位置和阵列长宽比等条件。另给出[独立重算](replay/origins/coop/spherical/regenerate/README.md)、[有限距离](replay/origins/coop/spherical/README.md)、[安装法向](replay/origins/coop/mount/NORMAL.zh.md)与[离地高度](replay/origins/coop/elevated/README.md)的独立实验。
 - [双时间尺度可移动天线](replay/origins/ma/GUIDE.zh.md)保留慢时标选位置和快时标调波束的分工，检查最小间距、非负发射功率和独立样本性能。[统计目标穷举](replay/origins/ma/fullgrid/GUIDE.zh.md)与独立快衰落评分分开。等功率迫零还可以[直接积分算遍历速率](replay/origins/ma/inverse/DERIVATION.zh.md)。
 - [旋转阵列通感](replay/origins/isac-kkt/README.md)把效用、和速率、方向图误差对应到同一组波束和转角。联合二阶优化后，再检查不同功率、权重和转角下[实际入选的解](replay/origins/isac-kkt/selected/README.md)。[桥径方向](replay/origins/isac-kkt/bridge/README.md)的对照分开检验指令转用、相位补偿与重新求解。[额外预算](replay/origins/isac-kkt/bridge/continuation/gains.svg)下 200 次效用改进中，52 次损失速率，48 次损失精度。
@@ -78,6 +109,8 @@ See [72 numerical comparisons](replay/NUMBERS.zh.md) and their [full-precision C
 **[Figures 2–10](replay/origins/hotspot/INSTANT.md)** · [Input model](replay/origins/hotspot/CHANNELS.md) · [Figure 10 history](replay/origins/hotspot/HISTORY.md) · [Case 13](replay/origins/hotspot/CASE13.md) · [Service reliability](replay/origins/hotspot/RELIABILITY.md)
 
 At 20 dB with six hotspot users, increasing the alternating solver budget from 20 to 100 rounds raises mean sum rate from 22.055 to 23.261 bit/s/Hz. Updating phases and power shares together reaches 23.421 with up to 600 steps. Rates use the same 1,000 channel draws. A higher sum rate can leave some users with zero throughput.
+
+The [new LoS reconstruction](fig10/README.md#english) uses −3 dB with a 20 dB ground factor and all interfering streams. The simultaneous 15-user requirement passes in case 13. The following figure retains the earlier, stricter +3 dB comparison.
 
 With only channel statistics, feasibility can depend on the antenna geometry. In case 13, a 100 W satellite serving just the 15 protected users can deliver at most 1.151 dB to the weakest link in the recovered array model. A separate model with distinct beam centres admits simultaneous +3 dB service. The new calculations test which part of the model accounts for the difference, then examine the price of scheduling users in different slots. The [earlier 25 W study](replay/origins/hotspot/METHOD.md) and the historical scores remain separate. The [62-stage rebuild](replay/origins/hotspot/replicate/independent/README.md) records fresh timings separately.
 

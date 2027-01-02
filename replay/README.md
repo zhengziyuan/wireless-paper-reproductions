@@ -1,12 +1,14 @@
 # Numerical replay · 六篇论文的仿真与核验
 
+**图 10 的参数分两组。** 表 I 的 LoS 栏给出普通用户门限 −3 dB 和地面莱斯因子 20 dB。此前按正文通用值 +3 dB、0 dB 做的计算保留为较严门限的对照。 [图 10 三版对照](../fig10/README.md)列出历史依据、修正后的阵列计算和分开波束中心的几何假设。
+
 [按图号浏览](coverage/GALLERY.md) · [75 个图号的求解记录](coverage/RECOMPUTED.zh.md) · [版本对照](VERSIONS.zh.md) · [72 项数值变化](NUMBERS.zh.md) · [公式与推导](THEORY.zh.md) · [问题清单](ISSUES.zh.md) · [勘误和改进算法](CORRECTIONS.zh.md) · [从头计算](RUN.md) · [六个独立样例](EXAMPLES.md) · [MATLAB](MATLAB.md) · [图表与参数表](coverage/README.md) · [逐项证据 CSV](coverage/ledger.csv)
 
 每幅主图都配有可读数据或状态表。先确定论文版本、参数、几何和指标，再计算物理量。历史图上的坐标可帮助辨认曾用过的设置，不能作为优化目标、正确性门限或缺失数据的补丁。原始实测和硬件校准无法补全的部分仍保留空缺。
 
 | 论文及主图 | 改进和检查 | 可进一步核查的条件 |
 |---|---|---|
-| [卫星热点 2–10](origins/hotspot/INSTANT.md) | 完整干扰与噪声、和速率与最低服务、保护用户准入 | [case 13](origins/hotspot/CASE13.md) 的 +3 dB 约束、[半帧中断概率](origins/hotspot/RELIABILITY.md)、[六热点公平性](origins/hotspot/fairness/README.md)、[62 阶段全预算复算](origins/hotspot/replicate/independent/README.md) · [发射前未知间距](origins/hotspot/pitch/static/README.md) · [图 10 终点精度](origins/hotspot/precision/README.md) |
+| [卫星热点 2–10](origins/hotspot/INSTANT.md) | 完整干扰与噪声、和速率与最低服务、保护用户准入 | [case 13](origins/hotspot/CASE13.md) 的 +3 dB 对照、[半帧中断概率](origins/hotspot/RELIABILITY.md)、[六热点公平性](origins/hotspot/fairness/README.md)、[62 阶段全预算复算](origins/hotspot/replicate/independent/README.md) · [发射前未知间距](origins/hotspot/pitch/static/README.md) · [图 10 终点精度](origins/hotspot/precision/README.md) |
 | [多星多 RIS 2–13](origins/coop/propagation/README.md) | 按接收式统一传播相位，复算六位用户的最小 SINR 和逐星功率 | [干扰与几何对照](origins/coop/propagation/REPORT.zh.md) · [精修前后](origins/coop/polish-figures/README.md) · [图 13 计时](origins/coop/clock9/README.md) · [面板朝向](origins/coop/mount/README.md) · [净空](origins/coop/elevated/README.md) · [球面波重算](origins/coop/spherical/regenerate/README.md) · [AP](origins/coop/spherical/pool/finish/global/interval/README.md) 与 [MR-TTS](origins/coop/spherical/pool/finish/matching-bound/interval/README.md) 的全相位界 |
 | [双时间尺度可移动天线 3–20](origins/ma/GUIDE.zh.md) | 慢几何选位，快衰落评估。按同一种功率策略比较 | [新快衰落](origins/ma/robust/README.md)、[穷举网格](origins/ma/fullgrid/GUIDE.zh.md)、[连续多起点](origins/ma/restart/GUIDE.zh.md)、[等功率迫零积分](origins/ma/inverse/README.md)、[几何上界](origins/ma/inverse/MULTISTART.zh.md) · [共享孔径](origins/ma/inverse/aperture/README.md) · [从慢几何计算](origins/ma/regeneration/README.md) |
 | [旋转阵列通感 2–17](origins/isac-kkt/README.md) | 联合调整波束、反射相位和机械角。效用、速率和误差取自同一状态 | [同照射要求](origins/isac-kkt/service/README.md)、[整个目标区域](origins/isac-kkt/sector/README.md)、[角度精度](origins/isac-kkt/commands/README.md)、[跨档再优化](origins/isac-kkt/receiving/README.md)、[后续轮次](origins/isac-kkt/receiving/rounds/README.md) · [合并图重算](origins/isac-kkt/regeneration/combined/README.md) · [同侧多轴更新](origins/isac-kkt/receiving/coupled/README.md) · [桥径相位](origins/isac-kkt/bridge/README.md) |
@@ -73,10 +75,10 @@ The table below records earlier experiments, including failed starts, input reco
 | [Rotatable-array ISAC, visibility at initialization](strict/validation/rotatable-isac-20261229/gates/README.md) | With the BS fixed, 1,127 blocked links leave both phase and RIS-angle gradients zero. Reuse of the same designs is checked against 70 earlier results |
 | [Rotatable-array ISAC, Figures 2–17](strict/validation/rotatable-isac-20261229/curves/README.md) | 186 utility triples, 106 trade-off markers and 11,200 reconstructed inputs. Conditional sensing bounds exclude 18 of 21 fixed BS readings when the reflection is disabled |
 | [Rotatable-array ISAC, Figures 3, 5 and 7](strict/validation/rotatable-isac-20261229/README.md) | 27 terminal states, 95 line-search trials, 6,015 block decisions and an overlapping earlier audit of 285 available designs. No incomplete average is used |
-| [Figure 10, case 13](strict/validation/hotspot-fig10-case13-20261229/README.md) | The two independent optimizations, same-state MATLAB replay, 1,000 paired draws per selected design and differences from the journal figure |
+| [Figure 10, case 13 at +3 dB](strict/validation/hotspot-fig10-case13-20261229/README.md) | The two independent optimizations, same-state MATLAB replay, 1,000 paired draws per selected design and differences from the journal figure |
 | [Implementation](strict/hotspot-satcom/README.md) | Corrected vector QT, phase updates, explicit starts, MATLAB commands and the Windows single-step worker |
 | [Figure 10 readings](strict/validation/hotspot-fig10-grid-20261229/ieee-fig10-readings.json) | All 54 approximate graphical ordinates with separate reading allowances |
-| [Two satellite parameter tables](tables/README.md) | 36 source rows, 39 numeric bindings, 30 rejected mutations, 18 journal-default settings and a comparison with the published cooperative table |
+| [Two satellite parameter tables](tables/README.md) | 36 source rows, 39 numeric bindings, 30 rejected mutations, 18 general-setting controls and a comparison with the published cooperative table |
 | [Earlier research branch](https://github.com/zhengziyuan/wireless-paper-reproductions/tree/3c90ac18549e82651c3ee5ac411a60a0ae71056c/strict) | Fixed source and evidence snapshot before this release, including retained failures |
 
 [The manifest](MANIFEST.json) groups files by directory. Each value gives the byte count and the full SHA-256 digest in standard Base64 in that order (schema v3). Use `python -B replay/verify.py --files-only` from the repository root to check it without numerical packages. Check it against a trusted commit. A successful replay means that the included evidence passed the listed tests. It cannot recover private experiment inputs or establish agreement with every published figure.

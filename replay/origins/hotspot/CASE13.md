@@ -1,5 +1,7 @@
 # Case 13 · Why do two reconstructions of Figure 10 differ?
 
+**先看门限。** 这页的 A 和 B 都使用 +3 dB、地面因子 0 dB。B 的保护上限约为 1.151 dB，高于表 I 的 LoS 门限 −3 dB，低于通用门限 +3 dB。只看这一上限可以判断普通用户能否接入，热点能分到多少功率还要重新求解。见[图 10 三版对照](../../../fig10/README.md)。
+
 [Archive](HISTORY.md) · [Earlier numerical experiment](../../strict/validation/hotspot-fig10-case13-20261229/README.md) · [Common physical model](INSTANT.md) · [Protection test](SERVICE.md) · [Feed spacing](pitch/README.md) · [Scheduled service](frame-rates.csv) · [Outage](RELIABILITY.md) · [推导与独立重算](theory/README.md)
 
 **同一组标称参数，为什么有时算得出波束，有时连保护用户都无法全部接入？** 卫星功率、莱斯因子、用户数和门限相同，还需知道每根馈源对不同终端的指向性增益、相对相位和传播距离。这里固定 1 个热点、15 个受保护终端、16 根馈源、16 条流和 25 个子面。先解释旧数值，再比较两套完整的信道重建，最后交换各项参数定位差异。求解与选择起点都不读取期刊图的纵坐标。
@@ -10,8 +12,8 @@
 
 ## Three different questions
 
-1. **Can the historical scores be accounted for?** The [historical returns](statistical.csv) at 20 dB satellite factor are 3.658807, 7.546246 and 6.839598 bit/s/Hz for direct, two-stage and alternating service. They explain the three printed values to within 0.00014. The historical profile uses 25 W, linear terrestrial factor 100, linear protection parameter 0.5, a restricted protection test and a late score omitting receiver noise. Adding just the unit noise to the saved two-stage moment evaluation gives 7.20917. Its weakest actual protected ratio is only 0.20045. The stored phase belongs to a different update from that beam. These values identify how the score was obtained.
-2. **What happens under the paper's general defaults?** Both reconstructions below use 100 W total, satellite factor 20 dB, ground factor 0 dB, normalized noise 1 and a required SINR of $10^{3/10}$ at each protected receiver. We count all other streams as interference. The constraints use a ratio of mean powers, with one beam matrix fixed across fading realizations.
+1. **Can the historical scores be accounted for?** The [historical returns](statistical.csv) at 20 dB satellite factor are 3.658807, 7.546246 and 6.839598 bit/s/Hz for direct, two-stage and alternating service. They explain the three printed values to within 0.00014. The historical profile uses 25 W, linear terrestrial factor 100 (20 dB), linear protection parameter 0.5 (about −3.0103 dB), a restricted protection test and a late score omitting receiver noise. Adding just the unit noise to the saved two-stage moment evaluation gives 7.20917. Its weakest actual protected ratio is only 0.20045. The stored phase belongs to a different update from that beam. These values identify how the score was obtained.
+2. **What happens in the stricter +3 dB control?** Both reconstructions below use 100 W total, satellite factor 20 dB, ground factor 0 dB, normalized noise 1 and a required SINR of $10^{3/10}$ at each protected receiver. We count all other streams as interference. The constraints use a ratio of mean powers, with one beam matrix fixed across fading realizations.
 3. **How can the service be made reliable?** Satisfying a ratio of mean powers does not specify the probability of a miss. We also solve for [explicit outage requirements](RELIABILITY.md) and report how much time each receiver actually gets.
 
 ## Two physical assumptions

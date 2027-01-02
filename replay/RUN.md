@@ -96,7 +96,7 @@ python -B replay/solve_one.py mis-sensing
 
 | 目录和完整说明 | 首先可运行 | 扩大范围时要保留什么 |
 |---|---|---|
-| [hotspot/replicate](origins/hotspot/replicate/README.md) | `python -B run.py new example` | 图 2–9 的逐信道波束和反射相位，图 10 的长期设计及每个保护用户。功率单位和 +3 dB 准入单独核对 |
+| [hotspot/replicate](origins/hotspot/replicate/README.md) | `python -B run.py new example` | 图 2–9 的逐信道波束和反射相位，图 10 的 +3 dB 对照及统一门限。另见[表 I 的 LoS 实验](../fig10/README.md) |
 | [coop/propagation](origins/coop/propagation/README.md) | `python -B wave_solve.py --profile sphere --case 35` | 各卫星功率、泄漏和六个用户的最弱 SINR。计时来自本机实测，固定线程数后另报 |
 | [coop/guarded](origins/coop/guarded/README.md) | `python -B run_prices.py --out fresh` | 从 21 个源文件生成图 2–12。遇到零边际先回退试探目标。[原版独立复算](origins/coop/regeneration/README.md)保留原先的 18 文件入口 |
 | [coop/spherical/regenerate](origins/coop/spherical/regenerate/README.md) | `python -B chain.py plan` | 显示计算次序。先跑 `python -B chain.py smoke run`，再按步骤在同一新目录从卫星与阵面位置开始，跑完整球面波和配对面板搜索。只有末端比对才需已有图表 |
@@ -140,7 +140,7 @@ The following commands run individual studies under their documented conventions
 | Question | Command from the checkout root |
 |---|---|
 | What happens when all 1,000 instantaneous channels in Figure 4b are solved again? | `python -B replay/origins/hotspot/physical_sweep.py --case 11 --draws 1000` |
-| Is the simultaneous target admissible for the saved case 13 interval? | `python -B replay/origins/hotspot/shared_study.py --db 20 --users 1 --profile requested` |
+| Is the +3 dB target admissible for the saved case 13 interval? | `python -B replay/origins/hotspot/shared_study.py --db 20 --users 1 --profile requested` |
 | How does the other beam geometry change case 13? | `python -B replay/origins/hotspot/focused_feeds.py 13 --starts 50` |
 | How much rate remains with a frame risk budget? | `python -B replay/origins/hotspot/tail_study.py 12 --joint --check-gradients` |
 | How are the six users served on three satellites? | `python -B replay/origins/coop/propagation/wave_solve.py --profile sphere --case 35` |

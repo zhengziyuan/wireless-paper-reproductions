@@ -52,7 +52,7 @@ python -B solve45.py --out one
 |---|---|
 | [多星协作，图 11](../replay/origins/coop/spherical/pool/matched/README.md) | 一组位置上，三星与单星的最低 SINR 之比从 39.53 倍降到 19.66 倍。三星也提高了，单星提高得更多。 |
 | [卫星热点，图 4b](../replay/origins/hotspot/continuation/README.md) | 同一批 1,000 次信道，100 轮后还有 776 次没达到停止条件。保持算法继续算，平均和速率从 23.2605 到 23.3037。从头联合调整可到 23.4209 bit/s/Hz。 |
-| [卫星热点，图 10](../replay/origins/hotspot/CASE13.md) | 第 13 组用 200 mm 馈源间距和 100 W 时，即使只服务 15 位受保护用户，最弱用户的上限也约为 1.15 dB，达不到要求的 3 dB。别的布局和分时方案单列。 |
+| [卫星热点，图 10](../fig10/README.md) | 表 I 的 LoS 门限为 −3 dB。第 13 组的 200 mm 阵列、100 W 可让 15 人达到这个门限。共同上限约 1.15 dB，达不到[通用参数对照的 +3 dB](../replay/origins/hotspot/CASE13.md)。 |
 | [可移动天线，图 12](../replay/origins/ma/LOADING.md) | 固定和移动两边都优化功率，50 组布局中移动阵列的平均和速率高出 2.88 bit/s/Hz。只优化一边的功率会影响判断。 |
 | [可旋转阵列通感，图 3、5、7](../replay/origins/isac-kkt/receiving/final/README.md) | 每个信道都用同一套发射和旋转方案算两项指标。第 42 组中，平均速率略升，感知误差略降。个别信道仍要取舍。 |
 | [滑动面通信，图 8](../replay/origins/mis/communication-theory/FOUR_CELLS.md) | 允许重新选择哪些人共用停点，四人中最弱者的线性信噪比从 0.10766 提到 0.13357。这里没有扣移动时间。 |

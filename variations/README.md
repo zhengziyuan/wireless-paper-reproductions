@@ -24,7 +24,7 @@ python -B variations/view.py satellite satellite.html
 
 | 论文 | 示例输入 | 这个例子说明什么 |
 |---|---|---|
-| [卫星热点](hotspot.md) | `hotspot --values 50 77.5 100`，单位 W | 图 10 的 case 13，在 200 mm 馈源间距下，要同时保护 15 人到 1 dB，最低约需 77.16 W。100 W 仍达不到 3 dB。 |
+| [卫星热点](hotspot.md) | `hotspot --values 50 77.5 100`，单位 W | 图 10 的 case 13，200 mm 阵列同时保护 15 人到 +1 dB 最低约需 77.16 W。100 W 可达到[表 I 的 LoS 门限 −3 dB](../fig10/README.md)，达不到 +3 dB。 |
 | [多星多 RIS](coop.md) | `coop --values 0.01 0.015 0.02`，干扰与噪声之比 | 同样的功率和保护要求下，改变反射相位有时比单独优化发射端更有效。 |
 | [可移动天线](ma.md) | `ma --values 9 22 30`，单位 dBm | 9 dBm 时，按长期分数选出了更好的位置，但在这两组布局的短期样本上，MRT 平均速率反而低了约 0.060 bit/s/Hz。 |
 | [旋转阵列通感](isac.md) | `isac --values 1 10 37.5`，感知误差权重 | 权重为 10 时，两条信道的平均综合得分从 −0.533 升到 2.260。误差下降，平均速率也下降。 |

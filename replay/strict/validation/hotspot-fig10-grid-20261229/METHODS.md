@@ -1,5 +1,7 @@
 # Figure 10 · methods and replay
 
+[Figure 10, Table I LoS comparison](../../../../fig10/README.md) · The LoS entries are −3 dB for protection and 20 dB for terrestrial fading. This page retains the separate +3 dB / 0 dB control.
+
 [Results and reference readings](README.md) · [Statistical model](grid_math.py) · [Endpoint verifier](verify_grid.py) · [Native MATLAB solver](../../hotspot-satcom/fig10_native_start.m)
 
 ## Experimental unit
@@ -63,4 +65,4 @@ The MATLAB call `replay_grid_matlab('point18.json')` checks the resulting pre-re
 - Case 4 had two MATLAB heap errors (`0xc0000374`). The first NoRIS attempt stopped before the first committed event. A new process computed all five missing starts. TwoStage finished all five starts and wrote its result before exiting abnormally. A fresh process verified 60 chained events (20, 10, 10, 10, 10), rebuilt the five results without solving and matched the entire serialized result byte for byte. Its SHA-256 is `a38a87a9e34bd32380beb7f90b1299773f7ea3cd0d68fa53057db15e99ec1199`. Both original processes remain failed in the record.
 - In case 14 the first native NoRIS worker completed ID 0, then stopped before ID 1 because a nested callback reused a variable name. The callback was corrected and only IDs 1 and 2 were added. A first independent verifier attempt also exposed a contraction-index error. The corrected check re-evaluated all saved states.
 - In case 16 MATLAB reported a heap error on exit after NoRIS had serialized five results. The process remains recorded as a failure. A fresh MATLAB process reconstructed those five outputs from the 25 committed events, checked each predecessor, recomputed the physical endpoints and required byte-identical serialization. The resulting SHA-256 is `82a3cb745b6532e846ea6041e813003be5eb25616c67505b533cb30e29de6280`. An initial replay probe that requested an unavailable CVX initialization was discarded. The verified replay checked the committed initial precoders directly, without re-optimizing. Independent QT and paired-draw checks followed.
-- Earlier defaults used a 20 dB terrestrial link and −3 dB protected-user target. None of those numbers are mixed into this comparison. The open record distinguishes numerical consistency under the reconstructed inputs from fidelity to the authors' unknown inputs and curves.
+- Table I also lists a 20 dB terrestrial link and −3 dB protected-user target for LoS. None of those numbers are mixed into this comparison. The open record distinguishes numerical consistency under the reconstructed inputs from fidelity to the authors' unknown inputs and curves.

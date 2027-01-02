@@ -1,5 +1,7 @@
 # 卫星热点｜图 2–10 的输入参数
 
+**图 10 的两组条件。** 本页登记通用门限 +3 dB、地面因子 0 dB，以及另行计算的共同门限。期刊表 I 的 LoS 栏给出 −3 dB、20 dB，见[三版对照](https://github.com/zhengziyuan/wireless-paper-reproductions/blob/main/fig10/README.md)。本页 CSV 保留原参数和编号。
+
 [418 行设置](settings.csv) · [核对程序](index.py) · [从输入重算](../../replay/origins/hotspot/replicate/README.md) · [版本差异](../../replay/origins/hotspot/HISTORY.md) · [推导](../../replay/origins/hotspot/CHANNELS.md)
 
 先选图号，再按 `panel`、`method` 和 `x` 选行。`table_axis` 是 CSV 中的索引量，分布图按百分位反查横坐标。`source` 与 `table` 是相对 `replay/` 的路径。设置表按曲线或离散设置汇总 2,698 行绘图数据。`table_rows` 是每条设置代表的数表行数。`draws` 指独立的信道抽样次数。`start_recipes` 是每次瞬时求解的初始化流程数或每种统计方案的起点数。`stops` 只填主表另有停止计数的行。失效、停步和门限不满足是不同的事件。

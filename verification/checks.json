@@ -1,6 +1,6 @@
 {
   "schema": "six-study-run-index-1",
-  "manifest_sha256": "90b26f4cd89da57bb133e5dbd12a09dab383e8be190dcd9d99d5398b083e9d72",
+  "manifest_sha256": "c1ccc85b97d08c6302b3f12fa9ccdc5da2ec5539e92cb73e2f1f7a08fef35b01",
   "environment": {
     "python": "3.12.16",
     "numpy": "2.3.5",
@@ -1894,9 +1894,9 @@
         },
         "coverage/gallery.py": {
           "code": 0,
-          "seconds": 0.25,
+          "seconds": 0.1249,
           "unittests": 0,
-          "sha256": "d06eba57e6d6838c3a1ebafc6be182a94c06b6554606ef34b2954f8e70abab3c"
+          "sha256": "5819c889136887e13f5c3f49971e8a6a8ebcde86c79d6f8b8920ce1adcda8efc"
         },
         "coverage/findings.py": {
           "code": 0,
@@ -1936,9 +1936,9 @@
         },
         "value_table.py": {
           "code": 0,
-          "seconds": 0.687,
+          "seconds": 0.7912,
           "unittests": 0,
-          "sha256": "aa8e79a8886a3fbf9c62f17dabb80f847641eb5eca8f040ef374265d5a0dc6f7"
+          "sha256": "7fca239c7082596bf3fb16cbc218579327d6bffaed02f0dd04033828e1a84244"
         }
       },
       "regular": {
@@ -2269,6 +2269,51 @@
       },
       "seconds": 28.0507,
       "counts": 6750
+    }
+  },
+  "documentation_revision": {
+    "base_commit": "85fcd1662fa464d966ee7b3f88e8c8d6c34d2a9b",
+    "previous_manifest_sha256": "90b26f4cd89da57bb133e5dbd12a09dab383e8be190dcd9d99d5398b083e9d72",
+    "description": "Only the explanatory text and indexes changed in replay. The original solver checks, aggregate times and figure counts refer to the previous snapshot. The Table I LoS experiment has separate evidence under fig10/.",
+    "previous_shared_entries": {
+      "coverage/gallery.py": {
+        "code": 0,
+        "seconds": 0.25,
+        "unittests": 0,
+        "sha256": "d06eba57e6d6838c3a1ebafc6be182a94c06b6554606ef34b2954f8e70abab3c"
+      },
+      "value_table.py": {
+        "code": 0,
+        "seconds": 0.687,
+        "unittests": 0,
+        "sha256": "aa8e79a8886a3fbf9c62f17dabb80f847641eb5eca8f040ef374265d5a0dc6f7"
+      }
+    },
+    "rerun": {
+      "coverage/gallery.py": {
+        "code": 0,
+        "seconds": 0.1249,
+        "unittests": 0,
+        "sha256": "5819c889136887e13f5c3f49971e8a6a8ebcde86c79d6f8b8920ce1adcda8efc"
+      },
+      "coverage/findings.py": {
+        "code": 0,
+        "seconds": 0.1464,
+        "unittests": 0,
+        "sha256": "24c4b000434a5da298c38ffa30a29c60ba81aca9d65c7fbb2df286939bdfc002"
+      },
+      "coverage/test_inventory.py": {
+        "code": 0,
+        "seconds": 2.4237,
+        "unittests": 5,
+        "sha256": "5188ae91cb0bd1e83029af6c5bdda4f64de280ca337efaa55e55ca9d552eae95"
+      },
+      "value_table.py": {
+        "code": 0,
+        "seconds": 0.7912,
+        "unittests": 0,
+        "sha256": "7fca239c7082596bf3fb16cbc218579327d6bffaed02f0dd04033828e1a84244"
+      }
     }
   }
 }

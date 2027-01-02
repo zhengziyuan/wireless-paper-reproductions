@@ -11,7 +11,7 @@ The figure number links to a newly drawn chart. Each row gives a numerical sourc
 <a name="1"></a>
 ## 卫星热点覆盖 · Satellite hotspot coverage
 
-[实验说明](../origins/hotspot/README.md)　主图采用 100 W 与 10 米半径热点的重建模型。图 3 的计时对应本次机器。图 10 先检查同时保护的可行性，另附不同波束几何、分时服务和失效概率上限。
+[实验说明](../origins/hotspot/README.md)　主图采用 100 W 与 10 米半径热点的重建模型。图 3 的计时对应本次机器。图 10 下表保留 +3 dB 和统一门限。请先看[表 I 的 LoS 参数（−3 dB、地面 20 dB）与三版对照](../../fig10/README.md)。
 
 | 图 | 研究问题 | Quantity | 数据与对照 |
 |---:|---|---|---|

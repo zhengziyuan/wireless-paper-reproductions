@@ -1,5 +1,7 @@
 # 热点卫星图 10 · 给定功率能保护谁
 
+[表 I 的 LoS 实验](../fig10/README.md)用 −3 dB 保护门限。这里额外测试 +1 和 +3 dB，量化门限提高后要付出的功率代价。
+
 **同时保护 15 位用户，要把卫星功率从 100 W 提到多少才能满足 +3 dB？** 在这一版几何下，单靠提高功率做不到。把接收噪声降到零，最高的公共统计 SINR 仍只有约 1.86808 dB。若把问题改为同时达到 +1 dB，就可以求最低功率。本例把两个方向的计算都做一遍，并给出能验证的波束和矩阵不等式。
 
 从仓库根目录运行。可在 10–500 W 内指定 1 至 5 个递增功率，默认中间档 77.5 W 可换成任意范围内的新值。
@@ -48,6 +50,6 @@ $$
 
 如果 $s$ 全正，把它稍稍放大并逐人复核，$\sum_j s_j$ 就是功率上界。价格和试用方向来自当前档优化，两侧的证据可分别核对。保留历史中最大的下界和最小的上界，下一次在区间中点搜索。最多 24 步，只有当区间宽度不超过 $10^{-6}$ W 时才报告这个数值区间。内层若无法形成可行上界则继续增加试用功率。
 
-[程序](hotspot.py)的 `validate` 只用标准库。它按复信道均值和逐馈源方差重算各列功率，手写复数 Cholesky 分解复查定价矩阵。`evidence.inverse` 中有门限、功率区间、价格、实用方向与迭代记录。这里是给定二阶矩的浮点数值验证。最后几位精度不代表天线的加工公差或实测精度。+1 dB 是便于反算的附加对照，图 10 的 +3 dB 要求仍保留。
+[程序](hotspot.py)的 `validate` 只用标准库。它按复信道均值和逐馈源方差重算各列功率，手写复数 Cholesky 分解复查定价矩阵。`evidence.inverse` 中有门限、功率区间、价格、实用方向与迭代记录。这里是给定二阶矩的浮点数值验证。最后几位精度不代表天线的加工公差或实测精度。+1 dB 是便于反算的附加对照，+3 dB 也保留为通用参数对照。
 
 **English.** The experiment removes the hotspot beam to test a necessary admission condition. It bounds common statistical SINR at each power and solves the inverse power question for two fixed thresholds. The dual matrices apply to all directions. The upper power witness uses explicit directions and nonnegative stream powers. Conclusions are conditional on the 200 mm geometry and the ratio-of-mean-powers criterion.

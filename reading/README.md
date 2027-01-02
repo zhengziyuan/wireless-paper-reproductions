@@ -1,5 +1,7 @@
 # 六篇论文的复算读本
 
+**热点图 10 有更新。** 下列读本保留原出版时的版本。读到 +3 dB 或统一门限的结果时，请同时查阅[表 I 的 LoS 参数和三版对照](../fig10/README.md)。第 13 组的保护上限约 1.15 dB，高于 −3 dB，低于 +3 dB。
+
 [对应代码和数据](https://github.com/zhengziyuan/wireless-paper-reproductions/tree/348bf572fa31214f598a78eb52a5963dff88cd02) · [问题清单](../replay/ISSUES.zh.md) · [版本说明](../replay/VERSIONS.zh.md) · [复算方法](../replay/coverage/RECOMPUTED.zh.md) · [逐项验证](../verification/README.md)
 
 先看 14 页摘要。每篇用两页对照一个能改变结论的设置和相应的改法。各篇的第二页合计列出 23 项原程序错误，另有四项数值提醒或算法改进。页内链接指向本次计算使用的固定版本。

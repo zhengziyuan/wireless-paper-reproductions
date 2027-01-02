@@ -1,5 +1,7 @@
 # Reading the original experiments
 
+**图 10 的来源。** 存档中的两项统计参数与期刊表 I 的 LoS 栏接近。下文保留原有数值、缺失点和程序局限。按 −3 dB、20 dB 重新设计的结果见[图 10 三版对照](../../../fig10/README.md)。
+
 The question here is how the older programs and numerical histories relate to the plotted data. [The physical study](METHOD.md) asks a different question about what can be achieved with explicit interference and receiver noise. Both use the recovered geometry. Neither uses a plotted rate as an input to its optimizer.
 
 ## Figure 10 · Statistical CSI
@@ -27,7 +29,7 @@ At three hotspots and 0 dB the alternating result differs by 0.23439 bit/s/Hz. F
 | Two-stage | 7.546198 | 7.546246 |
 | Alternating | 6.839736 | 6.839598 |
 
-The later statistical files use 25 W, a ground Rician power ratio of 100, cascade power 0.04 and a linear protection parameter of 0.5. These differ from the +3 dB protection and 0 dB ground-link interpretation in the [journal grid](../../strict/validation/hotspot-fig10-grid-20261229). The direct-link signal-to-noise normalization has an important cancellation. In common units, `25 × 10⁶ / (500 × 10⁶) = 100 × 10⁵ / (200 × 10⁶) = 0.05`. This equality by itself says nothing about the equality of coordinates, thresholds or fading laws.
+The later statistical files use 25 W, a ground Rician power ratio of 100, cascade power 0.04 and a linear protection parameter of 0.5. The 20 dB ground factor and ≈ −3.0103 dB threshold match the LoS entries in Table I to rounding. The [LoS comparison](../../../fig10/README.md) uses −3 dB exactly for the revised designs. The [earlier comparison](../../strict/validation/hotspot-fig10-grid-20261229) uses the general +3 dB protection and 0 dB ground factor. The direct-link signal-to-noise normalization has an important cancellation. In common units, `25 × 10⁶ / (500 × 10⁶) = 100 × 10⁵ / (200 × 10⁶) = 0.05`. This equality by itself says nothing about the equality of coordinates, thresholds or fading laws.
 
 The later statistical files also reused a fixed list of direct power gains after reordering terminals. At the same first-hotspot position (8000, 10, −5) m, the three-hotspot file assigns terminal 14 a gain of 7.06212610 and the six-hotspot file assigns terminal 11 a gain of 3.28534519. These are one-based labels. This difference does not follow from terminal coordinates alone. The 25 W archive preserves that assignment. The 100 W reconstruction computes distance and off-axis angle for each terminal. See the [receiver checks](identifiers.md).
 

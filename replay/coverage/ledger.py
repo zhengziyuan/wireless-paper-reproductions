@@ -445,7 +445,7 @@ class Evidence:
             need(rows['coordinates'] == 18 and item['starts'] == item['passed'] == 243, 'journal grid')
             need(rows['designs_per_language'] == 54 and rows['rates'] == 2*54*1000,'paired rates')
             note = (f"54 designs with 1000 rates each. {item['warnings']} solver precision warnings. {len(item['within'])} of 54 means fall "
-                    'within reading allowances at the journal parameters.')
+                    'within reading allowances for the +3 dB / terrestrial 0 dB control. Table I also lists −3 dB / terrestrial 20 dB for LoS. See fig10/ for that comparison.')
             return ('independent solves', 'starts', item['starts'], 243, 'CKKCKD', note,
                     'Resolve reference discrepancies and the external antenna and channel assumptions.',
                     [('h10','totals.json'), ('h10','README.md'), ('h10','METHODS.md')])

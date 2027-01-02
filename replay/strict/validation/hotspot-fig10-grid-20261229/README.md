@@ -1,6 +1,8 @@
-# Figure 10 · final-default grid and graphic readings
+# Figure 10 · general-setting grid and graphic readings
 
-**已算完终版图 10 的全部 18 个场景。** Python 和 MATLAB 各从 243 个起点独立求解。按统计目标选定的 54 个设计各用 1,000 次配对信道抽样。两种实现的样本均值最大相差 0.001814 bit/s/Hz，但各自仅 1 个均值落在期刊图读数容差内。偏差最大的是两阶段方案。没有用期刊曲线筛选起点或校准参数。
+**图 10 的参数分两组。** 表 I 的 LoS 栏给出普通用户门限 −3 dB 和地面莱斯因子 20 dB。此前按正文通用值 +3 dB、0 dB 做的计算保留为较严门限的对照。 [图 10 三版对照](../../../../fig10/README.md)。
+
+**已算完图 10 通用参数对照的全部 18 个场景。** Python 和 MATLAB 各从 243 个起点独立求解。按统计目标选定的 54 个设计各用 1,000 次配对信道抽样。两种实现的样本均值最大相差 0.001814 bit/s/Hz，但各自仅 1 个均值落在期刊图读数容差内。偏差最大的是两阶段方案。没有用期刊曲线筛选起点或校准参数。
 
 ## Full comparison
 
@@ -80,7 +82,7 @@ At U = 6, TwoStage, the displayed value is approximately 13.136. Python gives a 
 
 ## Eligibility of previous outputs
 
-The [pre-expansion audit](eligibility.json) records 18 old native channel contexts. Each has a terrestrial mean-square to variance ratio of 100, whereas the journal default gives 1. All 675 NHU SINRs across the 54 [old selected Python designs](https://github.com/zhengziyuan/wireless-paper-reproductions/blob/3c90ac18549e82651c3ee5ac411a60a0ae71056c/strict/validation/hotspot-statistical-validated18-python-v1/independent-complete-scope-receipt.json) fall below the new +3 dB requirement under the full-stream interference convention. None qualifies for reuse as a new solution. The receipt records status at the time of the eligibility decision.
+The [pre-expansion audit](eligibility.json) records 18 old native channel contexts. Each has a terrestrial mean-square to variance ratio of 100, consistent with the Table I LoS entry. The general-setting control uses 1. All 675 NHU SINRs across the 54 [old selected Python designs](https://github.com/zhengziyuan/wireless-paper-reproductions/blob/3c90ac18549e82651c3ee5ac411a60a0ae71056c/strict/validation/hotspot-statistical-validated18-python-v1/independent-complete-scope-receipt.json) fall below this +3 dB control threshold under the full-stream interference convention. These designs cannot be reused as solutions of the stricter control. This test alone says nothing about feasibility at −3 dB. The receipt records status at the time of the eligibility decision.
 
 The completed grid has U = 1…6, K = 16 − U, 16 feeds and streams, 25 RIS subpanels, satellite factors 0, 10, 20 dB, and three schemes. Each language used 243 starts and 1,000 paired draws per selected design. Case 13 is counted once.
 

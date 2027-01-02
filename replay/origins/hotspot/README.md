@@ -1,14 +1,16 @@
 # Concentrating a satellite beam on a hotspot
 
-**[重算主图 2–10](INSTANT.md) · [100 W 参数与算法](CHANNELS.md) · [case 13](CASE13.md) · [保护与中断概率](RELIABILITY.md) · [更长迭代对照](continuation/README.md) · [相位筛选勘误](qrcontrast/README.md)**
+[图 10 三版对照](../../../fig10/README.md) · **图 10 的参数分两组。** 表 I 的 LoS 栏给出普通用户门限 −3 dB 和地面莱斯因子 20 dB。此前按正文通用值 +3 dB、0 dB 做的计算保留为较严门限的对照。 旧程序线性门限 0.5 与精确换算的 0.501187 有小幅差别。
+
+**[图 2–9 和图 10 通用参数对照](INSTANT.md) · [100 W 参数与算法](CHANNELS.md) · [case 13](CASE13.md) · [保护与中断概率](RELIABILITY.md) · [更长迭代对照](continuation/README.md) · [相位筛选勘误](qrcontrast/README.md)**
 
 图 10 有两个可以进一步量化的问题。单个热点用户的速率离模型最优还差多少？看[全相位上下界](theory/README.md)和[十组数值](theory/bounds/bounds.csv)。六个热点用户若都要得到数据，怎样分配波束与时间？看[逐人服务](fairness/README.md)和[切换一次的时间成本](fairness/switches/README.md)。这些扩展沿用 100 W 的几何参数，下面单列 25 W 的历史比较。
 
-The new main figures start from physical channels, including the 100 W study and the +3 dB statistical service checks. Use the links above to compare corrected rates and service constraints. The earlier 25 W study below uses its own power, gain and noise conventions.
+The 100 W general-setting calculations use a +3 dB statistical service test. For Table I’s −3 dB LoS setting, start with the [three-way comparison](../../../fig10/README.md). Use the links above to compare corrected rates and service constraints. The earlier 25 W study below uses its own power, gain and noise conventions.
 
 ## 历史结果与 25 W 对照
 
-[Historical figures](HISTORY.md) · [Model and derivation](METHOD.md) · [Statistical designs](physical.csv) · [Numerical checks](checks.json) · [Journal reconstruction](../../strict/validation/hotspot-fig10-grid-20261229) · [Instantaneous CSI](../../strict/validation/hotspot-instantaneous-20261229)
+[Historical figures](HISTORY.md) · [Model and derivation](METHOD.md) · [Statistical designs](physical.csv) · [Numerical checks](checks.json) · [General-setting reconstruction](../../strict/validation/hotspot-fig10-grid-20261229) · [Instantaneous CSI](../../strict/validation/hotspot-instantaneous-20261229)
 
 **热点卫星通信的核心问题**是如何把有限的卫星功率和地面反射单元集中到热点区域，同时让其他用户继续获得服务。这里将历史读数、原文参数重建和修正后的设计分开呈现。旧算法、完整起点、独立起点记录和未过阈值的结果仍在对应目录。
 
@@ -30,7 +32,7 @@ We alternate an active beam design with passive phase updates and compare it to 
 | `common`, calibrated without rate labels | 20 dB | 0.38744736 linear | 18/18 |
 | `high`, stronger demand | 0 dB | +3 dB | 1/18 |
 
-All use 25 W and unit noise. In the first profile the four excluded layouts have one through four hotspot users and a 0 dB satellite factor. The common threshold is the weakest certified level across all 18 layouts with 12.5 W reserved for the protected-only test. We then restore the 25 W budget. This is a separate sensitivity study. The high-demand case allows six hotspots at 20 dB. For one hotspot at 20 dB, even the protected-only power lower bound exceeds 25.16 W. [The certificates](admission.json) apply to the recovered coordinates, distinct from the [100 W journal model](../../strict/validation/hotspot-fig10-case13-20261229).
+All use 25 W and unit noise. In the first profile the four excluded layouts have one through four hotspot users and a 0 dB satellite factor. The common threshold is the weakest certified level across all 18 layouts with 12.5 W reserved for the protected-only test. We then restore the 25 W budget. This is a separate sensitivity study. The high-demand case allows six hotspots at 20 dB. For one hotspot at 20 dB, even the protected-only power lower bound exceeds 25.16 W. [The certificates](admission.json) apply to the recovered coordinates, distinct from the [100 W general-setting model](../../strict/validation/hotspot-fig10-case13-20261229).
 
 ### One hotspot at 20 dB
 

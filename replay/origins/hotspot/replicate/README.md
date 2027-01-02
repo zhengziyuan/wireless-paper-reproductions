@@ -1,5 +1,7 @@
 # Solve hotspot Figures 2–10 from model inputs
 
+[Figure 10, Table I LoS comparison](../../../../fig10/README.md) · The LoS entries are −3 dB for protection and 20 dB for terrestrial fading. This page retains the separate +3 dB / 0 dB control.
+
 [中文方法](METHOD.zh.md) · [Main study](../INSTANT.md) · [Channel equations](../CHANNELS.md) · [Case 13](../CASE13.md)
 
 This entry reconstructs the **100 W Cartesian array** study. It starts with the six protected-receiver layouts and physical constants in [instant-inputs.json](instant-inputs.json). Every numerical stage builds new channels or consumes checked stages of the **same run**. The original graph coordinates, older study outputs and saved choices of beams and phases are unnecessary.

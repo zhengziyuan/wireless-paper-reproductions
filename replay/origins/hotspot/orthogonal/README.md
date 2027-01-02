@@ -33,7 +33,7 @@ The two projection variants use the same projection bank. The auxiliary MT19937 
 
 ## Fair comparison
 
-For each of 18 common-threshold settings, [the shared admission test](../shared_model.py) guarantees the protected-only requirement uses at most half the 100 W budget. The common target is 0.387262282961 in linear SINR. The original +3 dB target $10^{0.3}$ is feasible simultaneously at one setting, 20 dB satellite factor and six hotspots. This additional row gets its own table. Infeasible settings are never treated as zero-rate solutions.
+For each of 18 common-threshold settings, [the shared admission test](../shared_model.py) guarantees the protected-only requirement uses at most half the 100 W budget. The common target is 0.387262282961 in linear SINR. The +3 dB control target $10^{0.3}$ is feasible simultaneously at one setting, 20 dB satellite factor and six hotspots. This additional row gets its own table. Infeasible settings are never treated as zero-rate solutions.
 
 Every arm calls [the same two-stage routine](../shared_study.py). For the original matrix the stored [shared controls](../common-fields/) supply those runs. Each new matrix uses all the same 50 angle and power-share initializations. The solver normalizes each phase objective by the larger of one and the absolute initial value. The phase step is checked at $10^{-6}$ in those normalized units. The transmit-share criterion is checked at $10^{-5}$. We report both stops and feasibility, retaining the actual winning start even on a missed local stop. The protection test is the ratio of expected desired power to expected interference plus noise. It does not bound every channel's outage.
 
@@ -53,7 +53,7 @@ python -B run_orthogonal.py --index 17
 python -B run_orthogonal.py --index 18
 ```
 
-Index $6j+U-1$ corresponds to the common gate with $d=10j$ dB, $j=0,1,2$, and $U=1,\ldots,6$. Index 18 uses the original target. To save a new case without overwriting the archive, supply `--output` with a new file name. Reducing `--starts` gives a short demonstration with a different selection budget. The existing shared code can regenerate the original comparison separately.
+Index $6j+U-1$ corresponds to the common gate with $d=10j$ dB, $j=0,1,2$, and $U=1,\ldots,6$. Index 18 uses the +3 dB control. To save a new case without overwriting the archive, supply `--output` with a new file name. Reducing `--starts` gives a short demonstration with a different selection budget. The existing shared code can regenerate the original comparison separately.
 
 For the independent MATLAB R2022b replay run `check_orthogonal` here. This recomputes every selected beam on all validation channels from the Cartesian arrays. It checks the SVD average, the old statistical integral by an independent quadrature, all statistical denominators, the original and new feasibility tests, the selected phase objective and numerical angular derivatives for the new variants.
 
@@ -97,9 +97,9 @@ Upper-panel powers of ten in the figure multiply the rate ticks. The three satel
 
 The largest positive change in the validation mean is +0.11874 with a paired SE of 0.07460 for whitening at 10 dB and three hotspots. The largest negative change is −0.12273 with a paired SE of 0.08180 for equal trace at 20 dB and three hotspots. Neither change exceeds two paired standard errors. At the latter setting, the statistical score instead rises by 0.00114. Choosing by a ratio of moments and evaluating by a mean of log rates can lead to different rankings.
 
-For the original simultaneous +3 dB target the baseline statistical score is **2.483990** and the mean log rate is **2.198254** bit/s/Hz. Equal trace yields the largest statistical score and a validation change of +0.00000417 with paired SE 0.00000214. The worst protected-user outage in the sample is 50.8% with all four methods. The original moment constraint is met by all four. It imposes no per-draw reliability bound.
+For the simultaneous +3 dB control the baseline statistical score is **2.483990** and the mean log rate is **2.198254** bit/s/Hz. Equal trace yields the largest statistical score and a validation change of +0.00000417 with paired SE 0.00000214. The worst protected-user outage in the sample is 50.8% with all four methods. The original moment constraint is met by all four. It imposes no per-draw reliability bound.
 
-![Original request under the one admitted geometry](threshold.svg)
+![The +3 dB control under the one admitted geometry](threshold.svg)
 
 **Recommendation.** Use the QR or SVD construction when a projector is required. Retain the original control in rate comparisons. The added 2,850 optimizations establish that correcting the geometry alone does not consistently raise final rate. Equal trace is a useful control for investigating energy scaling. When gains in actual rate matter, compare against [direct alternating rate optimization](../shared_study.py) as well. At the admitted +3 dB setting that approach reaches 3.728 bit/s/Hz on the same validation bank. It optimizes phases repeatedly and has different computational cost. A receiver requiring explicit outage protection needs a [different service contract](../RELIABILITY.md).
 

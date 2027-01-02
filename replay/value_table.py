@@ -21,7 +21,7 @@ HEADER="""# 六篇论文的数值对照
 """
 SECTIONS={
     'hotspot-satcom':("""卫星热点覆盖""", 8, """
-[图 4b 的四项配对](origins/hotspot/qrcontrast/README.md)使用相同的 1,000 组信道。前两行对照相位候选的筛选条件，第三行另含数值尺度的差别。联合更新和交替优化的预算也不同。图 10 把[和速率策略与最低服务策略](origins/hotspot/fairness/README.md)放在一起，最差均值指先按用户求平均，再取六人中的最小值。
+[图 4b 的四项配对](origins/hotspot/qrcontrast/README.md)使用相同的 1,000 组信道。前两行对照相位候选的筛选条件，第三行另含数值尺度的差别。联合更新和交替优化的预算也不同。图 10 的 +3 dB 对照把[和速率策略与最低服务策略](origins/hotspot/fairness/README.md)放在一起，最差均值指先按用户求平均，再取六人中的最小值。
 """),
     'cooperative-satcom':("多星多 RIS",15,"""
 图 4、5 的百分数取每种方法在 12 个门限下相对增益的中位数，基准增益为零。[精修](origins/coop/polish/README.md)只要优于原解就可以保留。超过起点上界的计数另需严格的差额。图 11 比较三星 M045 与单星 S088 的最低线性 SINR，指双方各自求解后相除。前后两条 MR 比值对应[平衡搜索](origins/coop/spherical/pool/matched/README.md)和[追加精修](origins/coop/spherical/pool/matched/finish/README.md)。这些是已找到的值，双方最优值之比另有[全相位区间](origins/coop/spherical/pool/finish/matching-bound/interval/README.md)。最后一行是按相对收益选出的单星案例。

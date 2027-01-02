@@ -4,6 +4,10 @@
 
 本页分开报告常规核验、最小依赖下的核验、MATLAB 复算、独立算例及图形核对。记录来自这次本地运行。仓库原有的 GitHub Actions 只覆盖早期样例和指定部件，不能用它们的状态代替下列试验。
 
+## 表 I 参数说明的更新
+
+[热点图 10 的 LoS 复算](../fig10/README.md)另列。下方运行规模与时间属于[先前的六篇记录](https://github.com/zhengziyuan/wireless-paper-reproductions/blob/85fcd1662fa464d966ee7b3f88e8c8d6c34d2a9b/verification/checks.json)。此次修改了 replay 内的说明、索引和对应文本生成器，保留所有历史模拟数据。对图册、问题清单、逐图索引和数值对照执行了离线核查。旧清单摘要、变更前的脚本记录和本次检查见 checks.json 的 `documentation_revision` 字段。新实验没有计入旧版运行次数。
+
 ## 从仓库根目录检查
 
 ```sh
@@ -74,4 +78,4 @@ CPython 3.12.16，NumPy 2.3.5，SciPy 1.18.1。每个专题各做两种 Python �
 
 ## English
 
-The recorded runs separate the ordinary Python entry points, minimally provisioned processes, MATLAB checks, solver examples and chart generation. The [manifest](../replay/MANIFEST.json) covers the replay tree. Its SHA-256 is `90b26f4cd89da57bb133e5dbd12a09dab383e8be190dcd9d99d5398b083e9d72`. The validator checks file identities and internal consistency. To repeat a numerical study use its [solver instructions](../replay/RUN.md). The repository's older CI jobs have a narrower scope than the local runs recorded here.
+The recorded runs separate the ordinary Python entry points, minimally provisioned processes, MATLAB checks, solver examples and chart generation. The [manifest](../replay/MANIFEST.json) covers the replay tree. Its SHA-256 is `c1ccc85b97d08c6302b3f12fa9ccdc5da2ec5539e92cb73e2f1f7a08fef35b01`. The validator checks file identities and internal consistency. To repeat a numerical study use its [solver instructions](../replay/RUN.md). The repository's older CI jobs have a narrower scope than the local runs recorded here.

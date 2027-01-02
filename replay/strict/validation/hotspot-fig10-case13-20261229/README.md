@@ -1,8 +1,10 @@
 # Hotspot satellite communication · Figure 10, case 13
 
+[Figure 10, Table I LoS comparison](../../../../fig10/README.md) · The LoS entries are −3 dB for protection and 20 dB for terrestrial fading. This page retains the separate +3 dB / 0 dB control.
+
 **The numerical checks passed for this reconstructed point. All three schemes miss the published curve readings.** Each language optimized all six prescribed starts anew. MATLAB also evaluated the saved Python states and the three selected Python designs on the same channel arrays.
 
-**中文摘要**　采用期刊第 VI 节的默认值，在 U＝1、卫星 Rician 因子 20 dB 处重新计算。Python 和 MATLAB 各自执行三种方案、每种两个起点，对每个入选设计计算 1,000 次配对样本。两种语言的入选设计均值最大相差约 2.54×10⁻⁷ bit/s/Hz。三方案均高于论文图 10 读数。采样误差、图形读数误差和模型重建差异须分开理解。未恢复作者原始坐标和随机样本，也未证明整篇论文复现成功。
+**中文摘要**　采用期刊第 VI 节正文的通用参数（+3 dB、地面 0 dB），在 U＝1、卫星 Rician 因子 20 dB 处重新计算。Python 和 MATLAB 各自执行三种方案、每种两个起点，对每个入选设计计算 1,000 次配对样本。两种语言的入选设计均值最大相差约 2.54×10⁻⁷ bit/s/Hz。三方案均高于论文图 10 读数。采样误差、图形读数误差和模型重建差异须分开理解。未恢复作者原始坐标和随机样本，也未证明整篇论文复现成功。
 
 ## Recheck on a clean machine
 
@@ -35,7 +37,7 @@ TwoStage and AO differ by only 1.19×10⁻⁶ in the Python paired mean, compare
 
 ## Inputs and scope
 
-- The [configuration](../../hotspot-satcom/statistical_final_ieee_defaults_config.json) is a grid template. [The actual point](python/inputs.json) uses one HU, 15 NHUs, 16 feeds and streams, 25 RIS subpanels, 100 W **total** power, normalized noise 1 and a 400 m large-scale ground path. Ground Rician factor 0 dB and NHU requirement +3 dB follow the reported global defaults on p. 3658. A figure-specific override has not been established.
+- The [configuration](../../hotspot-satcom/statistical_final_ieee_defaults_config.json) is a grid template. [The actual point](python/inputs.json) uses one HU, 15 NHUs, 16 feeds and streams, 25 RIS subpanels, 100 W **total** power, normalized noise 1 and a 400 m large-scale ground path. Ground Rician factor 0 dB and NHU requirement +3 dB follow the reported global defaults on p. 3658. Table I also lists a −3 dB threshold and 20 dB terrestrial factor for LoS. The archived statistical scripts support that interpretation of Figure 10.
 - The [earlier group](https://github.com/zhengziyuan/wireless-paper-reproductions/tree/3c90ac18549e82651c3ee5ac411a60a0ae71056c/strict/validation/hotspot-native18-replay-20261017) used 20 dB ground and −3 dB NHU. It remains separate. Its selected designs and the current ones are not interchangeable.
 - The corrected vector quadratic transform (QT) uses all other streams as interference. The printed statistical scalar-cone replacement is problematic for full-rank covariance matrices. See the [model analysis](https://github.com/zhengziyuan/wireless-paper-reproductions/blob/3c90ac18549e82651c3ee5ac411a60a0ae71056c/strict/hotspot-satcom/STATISTICAL_ERRATUM.md). The correction is an implementation interpretation. We make no claim of a publisher-issued erratum.
 - The feed geometry, seed 3309957, starts 0…U, thresholds, BB step seeds and safety caps are disclosed numerical choices. The iteration ceilings are 200 for QT and AO, 100,000 for RGD. The signed relative stopping threshold is 10⁻⁴, the phase gradient threshold is 10⁻⁶, and the squared-modulus tolerance is 10⁻¹². Every executed start remains in the denominator.

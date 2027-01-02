@@ -19,7 +19,7 @@ HERE=Path(__file__).resolve().parent
 ORDER=(HOT,COOP,MA,ISAC,COMM,SENSE)
 SETS={
     HOT:('hotspot','卫星热点覆盖','Satellite hotspot coverage','README.md',
-         '主图采用 100 W 与 10 米半径热点的重建模型。图 3 的计时对应本次机器。图 10 先检查同时保护的可行性，另附不同波束几何、分时服务和失效概率上限。'),
+         '主图采用 100 W 与 10 米半径热点的重建模型。图 3 的计时对应本次机器。图 10 下表保留 +3 dB 和统一门限。请先看[表 I 的 LoS 参数（−3 dB、地面 20 dB）与三版对照](../../fig10/README.md)。'),
     COOP:('coop','多星多 RIS','Cooperative satellite links','propagation/REPORT.zh.md',
          '统一直达和反射路径的相位，RIS 到用户的末段采用球面波。图 4、5 使用已确认的六用户，其他图保留该布局作为重建假设。图 13 采用图注的 10/9 dB，另保留 10/10 dB 对照。'),
     MA:('ma','可移动天线','Two-timescale placement','GUIDE.zh.md',
