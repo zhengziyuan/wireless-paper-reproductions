@@ -15,6 +15,8 @@ Six wireless studies by Ziyuan Zheng and collaborators. [Results by figure](repl
 
 **多星多 RIS 图里的 Refined 是什么？** Original 是第一轮复算。Refined 是在同样的功率和干扰限制下，继续调反射相位、分配发射功率，有时再换个起点，最后留下的最好可行方案。两组数都从模型算出。旧图只用来对照。
 
+[继续优化后的图 4、5](angles/README.md)中，原来没通过角度检查的 12 项都已通过。72 项的最大变化只有约 $1.07\times10^{-11}$，曲线几乎完全重合。[下载两张图的完整计算包](https://github.com/zhengziyuan/wireless-paper-reproductions/raw/main/angles/checked45.zip) · [查看二阶推导](angles/METHOD.zh.md)
+
 [看 0.08 档的例子和运行方法](start/README.md) · [看图 4、5 的复算结果](replay/origins/coop/polish-figures/README.md) · [查六位用户的数值](start/scores.csv)
 
 <details>
@@ -43,7 +45,7 @@ Six wireless studies by Ziyuan Zheng and collaborators. [Results by figure](repl
 
 ## Recompute a result
 
-For cooperative Figures 4 and 5, [download the small solver](https://github.com/zhengziyuan/wireless-paper-reproductions/raw/main/start/fig45.zip) and follow [these steps](start/RUN.md#run-in-english). It starts from the geometry and includes no figures or saved solutions. **Original** denotes the first numerical solution. **Refined** allows further optimization and additional starts under the same physical constraints.
+For cooperative Figures 4 and 5, [download the small solver](https://github.com/zhengziyuan/wireless-paper-reproductions/raw/main/start/fig45.zip) and follow [these steps](start/RUN.md#run-in-english). It starts from the geometry and includes no figures or saved solutions. **Original** denotes the first numerical solution. **Refined** allows further optimization and additional starts under the same physical constraints. The [subsequent angle checks](angles/README.md#english) include an independent analytic curvature calculation and the final feasible control settings.
 
 **Try the solvers without downloading the full results.** Download the [source package with six examples · 749 KiB](https://github.com/zhengziyuan/wireless-paper-reproductions/raw/main/quickstart/six-examples.zip). Extract it, open `six-examples` and run the commands below with Python 3.12. [Package contents and expected outputs](quickstart/INSTRUCTIONS.md) · [Build this archive](quickstart/build.py)
 
