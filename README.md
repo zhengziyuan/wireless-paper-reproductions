@@ -2,6 +2,8 @@
 
 [中文导读](#中文导读) · [Versions · 版本对照](replay/VERSIONS.zh.md) · [Theory · 模型与推导](replay/THEORY.zh.md) · [75 simulation figures](replay/coverage/GALLERY.md) · [Parameters · 逐图参数](parameters/README.md) · [Recalculation records](replay/coverage/RECOMPUTED.zh.md) · [Issue register · 问题清单](replay/ISSUES.zh.md) · [Corrections and algorithms · 勘误与算法](replay/CORRECTIONS.zh.md) · [Run a check](#run-a-local-check) · [Test results](verification/README.md) · [MATLAB](replay/MATLAB.md) · [MIT](LICENSE) · [Citations](#license-and-citations)
 
+**Reading copies · 中文读本**　[14-page summary · 23 项原程序错误与改法](reading/Findings.pdf) · [Simulation atlas · 仿真图册](reading/Chartbook.pdf) · [Derivations · 模型推导](reading/Derivations.zh.pdf) · [Offline parameter viewer · 参数对照](https://github.com/zhengziyuan/wireless-paper-reproductions/raw/main/reading/Parameters.html) · [Guide and checksums](reading/README.md)
+
 Six papers by Ziyuan Zheng and collaborators. **Open a figure number in the [gallery](replay/coverage/GALLERY.md) for a recalculated chart and its numerical source.** Each study identifies the parameters used, what was recovered from prior programs, and what had to be reconstructed. The [parameter guide](parameters/README.md) connects 4,160 rows of settings to the plots, units and solver inputs. The [evidence index](replay/coverage/README.md) keeps the two paper tables and separate Python and MATLAB records.
 
 **Try the solvers without downloading the full results.** Download the [source package with six examples · 749 KiB](https://github.com/zhengziyuan/wireless-paper-reproductions/raw/main/quickstart/six-examples.zip). Extract it, open `six-examples` and run the commands below with Python 3.12. [Package contents and expected outputs](quickstart/INSTRUCTIONS.md) · [Build this archive](quickstart/build.py)
@@ -110,6 +112,8 @@ A successful replay checks the released data, constants and calculations. Full o
 Use `python -B replay/verify.py --files-only` to check file integrity with the standard library, or add `--paper two-timescale-ma` to the full verification command to focus the numerical checks. For selected checks across all six papers, use base MATLAB in the `replay` directory and run `r = verify_native();`. The [MATLAB guide](replay/MATLAB.md) lists the states, controls and limitations.
 
 ## 中文导读
+
+[14 页摘要](reading/Findings.pdf)每篇选一组对照，说明哪些改动影响结论。可在[仿真图册](reading/Chartbook.pdf)点页脚看数表，在[公式推导](reading/Derivations.zh.pdf)中查约束和优化条件。[离线参数对照](https://github.com/zhengziyuan/wireless-paper-reproductions/raw/main/reading/Parameters.html)含全部 75 个图号的主图，保存为 HTML 后即可本地查询和比较。
 
 **先跑一个小例子。** [下载六篇算例包 · 749 KiB](https://github.com/zhengziyuan/wireless-paper-reproductions/raw/main/quickstart/six-examples.zip)，解压进入 `six-examples`，按[中文说明](quickstart/INSTRUCTIONS.md)安装依赖。运行 `python -B replay/independent_examples.py --paper cooperative-satcom --output one-solve`，就能用 17 份代码、零预存数据求解多星图 4 的一个点。运行 `python -B report.py one-solve satellite.html` 在本地生成八组方法的图表，展开即可逐一检查六位用户。六个小例子用于核对计算方法。各图的完整预算和样本另列在逐图记录中。
 
