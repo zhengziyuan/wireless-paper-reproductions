@@ -11,6 +11,7 @@ Six wireless studies by Ziyuan Zheng and collaborators. [Results by figure](repl
 | 每张图怎么得到的 | [75 个仿真图号](replay/coverage/GALLERY.md) · [从输入开始的计算记录](replay/coverage/RECOMPUTED.zh.md) · [图册 PDF](reading/Chartbook.pdf) |
 | 原程序哪里有问题，怎么改 | [23 项原程序错误](reading/Findings.pdf) · [全部问题和限制](replay/ISSUES.zh.md) · [修改前后数值](replay/NUMBERS.zh.md) |
 | 模型、公式和参数 | [公式推导 PDF](reading/Derivations.zh.pdf) · [各图参数](parameters/README.md) · [旧版和改进版](replay/VERSIONS.zh.md) |
+| 自己改参数、重新算 | [六篇可调算例](variations/README.md) · [下载独立计算包，约 820 KiB](https://github.com/zhengziyuan/wireless-paper-reproductions/raw/main/variations/six-trials.zip) · [多星新增 11 档和感知修正](variations/MORE.zh.md) |
 | 自己跑一次 | [多星图 4、5 独立计算包](https://github.com/zhengziyuan/wireless-paper-reproductions/raw/main/start/fig45.zip) · [六篇小算例](quickstart/INSTRUCTIONS.md) · [核验结果](verification/README.md) |
 
 **多星多 RIS 图里的 Refined 是什么？** Original 是第一轮复算。Refined 是在同样的功率和干扰限制下，继续调反射相位、分配发射功率，有时再换个起点，最后留下的最好可行方案。两组数都从模型算出。旧图只用来对照。
@@ -44,6 +45,8 @@ Six wireless studies by Ziyuan Zheng and collaborators. [Results by figure](repl
 </details>
 
 ## Recompute a result
+
+**[Change a parameter in each of the six studies](variations/README.md#english).** The [standalone source package](https://github.com/zhengziyuan/wireless-paper-reproductions/raw/main/variations/six-trials.zip) contains code and initial data. It solves the selected settings, evaluates alternative controls and saves a detailed numerical record. [Examples and MATLAB checks](variations/RUN.md#english) · [Eleven additional interference limits and the sensing corrections](variations/MORE.zh.md).
 
 For cooperative Figures 4 and 5, [download the small solver](https://github.com/zhengziyuan/wireless-paper-reproductions/raw/main/start/fig45.zip) and follow [these steps](start/RUN.md#run-in-english). It starts from the geometry and includes no figures or saved solutions. **Original** denotes the first numerical solution. **Refined** allows further optimization and additional starts under the same physical constraints. The [subsequent angle checks](angles/README.md#english) include an independent analytic curvature calculation and the final feasible control settings.
 

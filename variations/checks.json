@@ -1,0 +1,301 @@
+{
+  "archive": {
+    "name": "six-trials.zip",
+    "sha256": "a5a1e0d653dac8a711aaa87b3c62685e056c6e998ad15dbefc764964636ed66e",
+    "bytes": 839188,
+    "files": 93,
+    "extensions": {
+      "py": 79,
+      "json": 7,
+      "csv": 1,
+      "txt": 1,
+      "m": 3,
+      "LICENSE": 1,
+      "md": 1
+    },
+    "saved_solutions": 0,
+    "old_charts": 0,
+    "inputs": "Geometry and other numerical inputs plus source, instructions, dependency pins and license.",
+    "tested_repack_identical": true
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.18.1",
+    "matlab": "9.13.0.2049777 (R2022b)",
+    "local_elapsed_seconds": {
+      "test": 31.844,
+      "demo": 245.427,
+      "proof": 39.17
+    },
+    "default_python_solve_seconds": 91.237,
+    "timings": "Local observations only. Test checks records. Demo includes new solutions and re-evaluation. Proof includes the three-point example and 11 midpoint trials."
+  },
+  "checked_solver_inputs": {
+    "study_records": 29,
+    "python_graphics_opens": 0,
+    "unlisted_release_inputs": 0,
+    "fields": [
+      "python_sources",
+      "numerical_inputs"
+    ],
+    "counts": {
+      "results/comm.json": [
+        11,
+        0
+      ],
+      "results/coop.json": [
+        19,
+        0
+      ],
+      "results/hotspot.json": [
+        16,
+        1
+      ],
+      "results/isac.json": [
+        17,
+        1
+      ],
+      "results/ma.json": [
+        16,
+        3
+      ],
+      "results/sense.json": [
+        13,
+        2
+      ],
+      "extra/sense.json": [
+        13,
+        2
+      ],
+      "scan/x015/at_target/coop.json": [
+        19,
+        0
+      ],
+      "scan/x015/neighbors/coop.json": [
+        19,
+        0
+      ],
+      "scan/x025/at_target/coop.json": [
+        19,
+        0
+      ],
+      "scan/x025/neighbors/coop.json": [
+        19,
+        0
+      ],
+      "scan/x035/at_target/coop.json": [
+        19,
+        0
+      ],
+      "scan/x035/neighbors/coop.json": [
+        19,
+        0
+      ],
+      "scan/x045/at_target/coop.json": [
+        19,
+        0
+      ],
+      "scan/x045/neighbors/coop.json": [
+        19,
+        0
+      ],
+      "scan/x055/at_target/coop.json": [
+        19,
+        0
+      ],
+      "scan/x055/neighbors/coop.json": [
+        19,
+        0
+      ],
+      "scan/x065/at_target/coop.json": [
+        19,
+        0
+      ],
+      "scan/x065/neighbors/coop.json": [
+        19,
+        0
+      ],
+      "scan/x075/at_target/coop.json": [
+        19,
+        0
+      ],
+      "scan/x075/neighbors/coop.json": [
+        19,
+        0
+      ],
+      "scan/x085/at_target/coop.json": [
+        19,
+        0
+      ],
+      "scan/x085/neighbors/coop.json": [
+        19,
+        0
+      ],
+      "scan/x095/at_target/coop.json": [
+        19,
+        0
+      ],
+      "scan/x095/neighbors/coop.json": [
+        19,
+        0
+      ],
+      "scan/x105/at_target/coop.json": [
+        19,
+        0
+      ],
+      "scan/x105/neighbors/coop.json": [
+        19,
+        0
+      ],
+      "scan/x115/at_target/coop.json": [
+        19,
+        0
+      ],
+      "scan/x115/neighbors/coop.json": [
+        19,
+        0
+      ]
+    },
+    "scope": "run.py numerical workers on the 29 listed output records. Supplementary phase corrections explicitly read the controls from their preceding stages."
+  },
+  "replay": {
+    "extracted_source_only": true,
+    "default_table_rows": 27,
+    "extra_table_rows": 10,
+    "default_files_byte_identical": 8,
+    "extra_files_byte_identical": 3,
+    "quick_example_identical_to_coop_control_file": true,
+    "midpoint_files_byte_identical": 67,
+    "sensing_comparison_and_terminal_files_byte_identical": 4,
+    "supplementary_plot_files_byte_identical": 3,
+    "verified_svg_vertices": 977,
+    "rejected_deliberate_changes": 65,
+    "report_sha256": "cfac7f9d93fd60d2b779b30ab6f80e38c6f0107e2925c00c7b4fac13c0a70edb",
+    "equality_scope": "Two executions in the same numerical environment. Exact solver trajectories may vary elsewhere."
+  },
+  "satellite": {
+    "new_limits": 11,
+    "starts": 198,
+    "matlab_controls": 220,
+    "reuse_wins": 2,
+    "within_resolution": 9,
+    "note": "First three direct starts shared. Phase objective calls omit beam retuning."
+  },
+  "sensing": {
+    "optimization_settings": 16,
+    "simultaneous_fixed_starts": 16,
+    "initial_robust_smoothing_stages_at_limit": 96,
+    "positive_after_first_newton": 3,
+    "positive_after_trust_region": 15,
+    "positive_after_terminal_check": 16,
+    "single_power_initially_at_limit_and_failed": 2,
+    "recovered_by_another_600_first_order_steps": 1,
+    "single_power_positive_before_fallback": 15,
+    "single_power_positive_after_fallback": 16,
+    "power_cases": "See power.json. The failed Newton trajectory is deliberately retained.",
+    "reference_records": [
+      6,
+      10,
+      16,
+      35
+    ],
+    "final_reference_segments": 76,
+    "numerical_scope": "Finite comparator set. Local checks at fixed stops. No global or hardware claim."
+  },
+  "software_checks": "Python used an isolated fresh copy for each solver. MATLAB separately evaluates saved controls, fields, constraints and selected derivative tests. The extra phase checks start from the saved numerical solutions of these Python runs.",
+  "outputs_sha256": {
+    "cross.json": "3d22eb3cabd3b5f3d82b4a577a7bdd62b4b4a316c255119d9625a0e63865de18",
+    "extra/index.json": "94ec5fa29c0847d2fe3ebfe231e9d12f39866fad7729fbd4f03838d2b703c65a",
+    "extra/scores.csv": "3f01f98317c75c1201b242af5372cb3a356d463f730eb1679c1e748068d6408c",
+    "extra/sense.json": "a21b8095b5e9f463382f0c8820cc6ea503507e37987ed33a962a818dd89534ae",
+    "figures/fixed-loss.csv": "bb7d81b5deeffac4d099aca67ecb716d280bbec66353bf8a7e36fb9477c37828",
+    "figures/fixed-loss.svg": "2115a70f44cd309b1da916cd1452a4e413941749cfa1347fd4d04d3a3231f33f",
+    "figures/midpoints.svg": "9e2321bddecf223a8ac37830824dab2f86d2322d7f47f4d7448114c60854cfae",
+    "matlab/cross.json": "3ccf74df1e7def9d5d910fb73d58c3a2af6668bcc048ff6e4ddb7c95dca31010",
+    "matlab/extra.json": "134fbdbc97c78e3471c248bb878062499c704d1652bef65f43d881813a85db56",
+    "matlab/power.json": "d6b77507ef0dbf91d3ed53ccafadd1600bdfebe838ec730680aca6f644481417",
+    "matlab/results.json": "43a541fb419c599c987b39f189455f0d4bf62223735fd64599f85ecdc1cd1cb8",
+    "matlab/scan.json": "e3383215db3d9de5d0fda2a21af9c077ec4017ed4b242f2b724af78c3fb7fb5b",
+    "matlab/tight.json": "e6adc11e80d58672e029a21a89faad8294ebce2c6b1fe22979abc1dad17e6eb6",
+    "power.json": "c713ff2bd73b08cd32152baf3cac9f7da3a6005ec87e935746c7b4a3b553aa2d",
+    "results/comm.json": "606e51eeddab88087d3844adc10b03c76b5bcc2cdb1239dd4290a0a986745c69",
+    "results/coop.json": "d222b30b9a80f5343bb7e3796cd8e0604f82c1e3c6566724a12e80b7036620b1",
+    "results/hotspot.json": "3d23d04989390293b8fad04fa16bd868c29bf096c442af5da60c56789e98d25a",
+    "results/index.json": "d95f3c2b8eb5115926b83f33ed1c4ef674398baa6e94a59a164d395965e9b108",
+    "results/isac.json": "2253e5a70428a7f6e1eb1b95e69c53f5588ab42906c79f7812c5dd9405235963",
+    "results/ma.json": "a921e3d446a86a91b54c0a0126d36b5b34d6c82d961c10485e3b87eace30477f",
+    "results/scores.csv": "5e77f070957d5660ff798828e6abfdbd2001694e2e5a6b6b6f32a8402a770a72",
+    "results/sense.json": "18d979b1686513e45dd4ea7784f98992118231b2ed437d30ff5c9f54307edb0b",
+    "results.html": "cfac7f9d93fd60d2b779b30ab6f80e38c6f0107e2925c00c7b4fac13c0a70edb",
+    "scan/midpoints.csv": "5b11cd6b97c7f1fa977f9b3aa20ee2f5398980cc39eaf46af7367121d805fe25",
+    "scan/x015/at_target/coop.json": "058ef0c8ab798c5668f1d435f1d45dc94db00747e9132a69287f4b6a9711bf7f",
+    "scan/x015/at_target/index.json": "3720df26663827192c22ab3c075c73bf431b499113743048a1afce80c64b5bf2",
+    "scan/x015/at_target/scores.csv": "ace45dd53c343937e7d8d92deb9465a9d1dcbdb9d8ca9493913f3f6da346adac",
+    "scan/x015/neighbors/coop.json": "d222b30b9a80f5343bb7e3796cd8e0604f82c1e3c6566724a12e80b7036620b1",
+    "scan/x015/neighbors/index.json": "57afcbb491bb0f7b7fd5d1cf7461429f762194fe9c61d6d94d431d05b604951a",
+    "scan/x015/neighbors/scores.csv": "8821b87d41b3422c41dcf3d8c1f33a8abfa3375d0a8f6183eb1823a0f1b06fcc",
+    "scan/x025/at_target/coop.json": "a9ce7388026bd20684687403dd04fb4feef8e48dcdb4b83b44ec53bf93f16385",
+    "scan/x025/at_target/index.json": "242af8dd77422adc75eea8b68d3560238a51cb4c51d22ff6014960aea1ea09d5",
+    "scan/x025/at_target/scores.csv": "093d3f3c59c3fd1bd3536493721fa9aa9201b8dd026353d39019ffb98bbe9132",
+    "scan/x025/neighbors/coop.json": "7f63962bd15afee542ccb8b9b3b8a27de34024bc57c4b3c895be28b61eed647e",
+    "scan/x025/neighbors/index.json": "03fa36731a3d755b2b49c69fb5ae698dd60430294e3d96ba60e69298c8f1fa75",
+    "scan/x025/neighbors/scores.csv": "dede83a0aee82d885dfea2121dd9bf957007c2ea68b97a6dced5ff546d296948",
+    "scan/x035/at_target/coop.json": "5438fe50f82b5352c3a28c1bdcd04e776424f94d74354185de6d481cbbd33859",
+    "scan/x035/at_target/index.json": "51f6484685969dd8e35aeb48df48813da8fd776ada4629e07951c00777bde9db",
+    "scan/x035/at_target/scores.csv": "c1dac681cf282393dc544cca9472c371000d7d2d01ac0190291913f8cda5f18d",
+    "scan/x035/neighbors/coop.json": "2a16860325ca7f3579f1ae9befcd2ef16f072f458b5227dff4c90e1ed049bdcb",
+    "scan/x035/neighbors/index.json": "fb2f7e61fd31b5cfd6dd759b752b3ee4015fb3cee4c0e1685165939fc1418fa6",
+    "scan/x035/neighbors/scores.csv": "0ca95a401210875aeca28d664116b9cb765a458ec1b59703fcfa825c28c9c9ac",
+    "scan/x045/at_target/coop.json": "b9ec199012702ed7082ac4b8dfe08f152cb5cb8f19b2cf9943ce69f10e3396d4",
+    "scan/x045/at_target/index.json": "f735c57a2f6a25b1ad92ef67739b37f768cc25106224c86cacbd27ff0b8b07c2",
+    "scan/x045/at_target/scores.csv": "a8b944fb6528a80b0d7d4becf9fabd32c5ec321e423b4d1688e248042a8085db",
+    "scan/x045/neighbors/coop.json": "629981d00e5a576a80af39d8422366e81022d4222c3d494737f7887563db9100",
+    "scan/x045/neighbors/index.json": "0844c71fdd627908d4d50349700ed26eb2d8caa68959b5dec3d7529ccac7dbbb",
+    "scan/x045/neighbors/scores.csv": "b19346cd6e6c857d24d33d205ac8ba935f22cc55b5799e29eefdeaf02f67b66b",
+    "scan/x055/at_target/coop.json": "aaeee2016ae1735f9ce60be2b59d94716adecc617c879afb762b7c4143f06cad",
+    "scan/x055/at_target/index.json": "3446285628bf00aa624ed2de0d066abc79a39eb30c446cfd1ece112c0b75d6ba",
+    "scan/x055/at_target/scores.csv": "6df7bb477017c5aceafb9a7b422d97bab3bf29aab802aa764f09ffa0e0fe6ee5",
+    "scan/x055/neighbors/coop.json": "2f00002bbbd283e397d1ca36262c8bd35d153dbb3bd558711aec91965dded0db",
+    "scan/x055/neighbors/index.json": "32e661a9a0eb46f70246296aec13babc648cbfdd6bc95a0e2af0835ede0871e5",
+    "scan/x055/neighbors/scores.csv": "cfc815117979bbb3b81e0550f0fbbdbe85c6c6733fbeb7b2ced195089d994456",
+    "scan/x065/at_target/coop.json": "8666016ded13ac5655989af8c866600bcf4c5dba1a5e325469ee29aa05b335cd",
+    "scan/x065/at_target/index.json": "a41b2bcadbc576c388b1270fccd7c9cb997b9359e51809aa2e86b88ff9abc613",
+    "scan/x065/at_target/scores.csv": "49c35f26a9b50e46caef47d3c2456771c213ed223eb7b1210d7fbfd1b5d306d3",
+    "scan/x065/neighbors/coop.json": "7d3ab21800d880ec893a591f4347685c478dd01d9d3962efe3226699a2fe642a",
+    "scan/x065/neighbors/index.json": "d9a2073927afd8aae1ce0fc39181d53f6059434f3e20e167c2b4e777e761701c",
+    "scan/x065/neighbors/scores.csv": "8419c110b054282b407a09ea01bda9fdbd256463f00b93746a657497c8f2a707",
+    "scan/x075/at_target/coop.json": "6f54d772fb548719c7fbae9861f35aa0f34b11a773a97ab16f30e9c355eb6a16",
+    "scan/x075/at_target/index.json": "68077f10076f19dda841984c79aaa6c35e806bbd6495e3a9aa95fdaa9607307f",
+    "scan/x075/at_target/scores.csv": "9f0facd7da6079f5656473f08e25060e21af6d9cfa3e7dd341200b2cdebf3bf6",
+    "scan/x075/neighbors/coop.json": "963371a1aa269cb4549108f8498216a8ed92bd4fff2781b06867d7601e94e132",
+    "scan/x075/neighbors/index.json": "ac51c55a18fb87cdbf693545ebe4a94866db73d761fe584524eebfa0dc4c2cb8",
+    "scan/x075/neighbors/scores.csv": "9ef16f053e7428e161bf27afec777498d0782332273893267ffe8a04599fab25",
+    "scan/x085/at_target/coop.json": "dce6bc27ed2ad6e04afaa98bd80ad408cdfdb71ea73e9867fc7cbd0e2bb70b8d",
+    "scan/x085/at_target/index.json": "aadadacb87d0fa25e9e60c435ae35fd585ded8ecfbbbf5ae05b9f78de2c42935",
+    "scan/x085/at_target/scores.csv": "bf068a11096349774f6762a15d2760fe83316a0a99bacaef81e74d8622ed1e38",
+    "scan/x085/neighbors/coop.json": "55b483799a7941490b47020bc083bfa3508324a3f4f7521dc30cdb6dc63364b3",
+    "scan/x085/neighbors/index.json": "8826b9216d7660be40d3c530f2c337c99c1a5f34b2628a9cadce076843865070",
+    "scan/x085/neighbors/scores.csv": "b5db672fc9946860c0603faf468903a163c181591e7c4c8df6f9fceffdf345c3",
+    "scan/x095/at_target/coop.json": "01c4e05cc7a13d5874b3e4f42f1f091503fa79a156eba7a66703ff8d9123107e",
+    "scan/x095/at_target/index.json": "59692c1dbe34bb906537612fad5ac69df21c0d3d73a47b32be710cb9bfdbd662",
+    "scan/x095/at_target/scores.csv": "4fc4399a05b843fc09bb96fd66b3cac8685b6b3dcd218466c9e5a94f8bf274f7",
+    "scan/x095/neighbors/coop.json": "cf54ccffcd497668bc465d2fa1e6edef0aa0e30123a7bca4292335b9f80bcf46",
+    "scan/x095/neighbors/index.json": "c5b94136b14179d6729d3a3126897d2e38cde2c2006608546684351e35ca1464",
+    "scan/x095/neighbors/scores.csv": "938cab00605659542531fc592fd32114d157b9f574c08016f87360e85fcd9b75",
+    "scan/x105/at_target/coop.json": "aa5ea9725e83fb4edafe25fa047c1aa6fa6ecd016eece9ab6ae38f52621737d9",
+    "scan/x105/at_target/index.json": "1308d3abea428e8960392faac6f7635f8a7dd5d6907b41c44c853cdcdace7de5",
+    "scan/x105/at_target/scores.csv": "6de4094727acdf4779c203e53451abc93e5060b72e358b50c4daec1e81db2c5b",
+    "scan/x105/neighbors/coop.json": "9707301cd15ba2a50d9825e1c90f36b220d0ef6e23bd22a4b9375b19c7acb22a",
+    "scan/x105/neighbors/index.json": "ba7777f1d868a0c8e1b20a88d5c39de472ebc16ef62edd1ea64b3a74443e930e",
+    "scan/x105/neighbors/scores.csv": "2b664b16f430fb7f9f9e089192b66e52c38add3061c3a6aa828f115f75e84285",
+    "scan/x115/at_target/coop.json": "a2d582546fb717b86af8da52a3f72af4a6d9d0287a0a9afd4c6597c21405ca7b",
+    "scan/x115/at_target/index.json": "972867dd3799cf8c8834000ca54e56456f15877121ab0fc49225442535f95573",
+    "scan/x115/at_target/scores.csv": "2deb2a22c3fee654db809499de9ae1b8c0d8c5a8cdcfd2319f5079158726704b",
+    "scan/x115/neighbors/coop.json": "c8797369e5a466bc0c9329c1bdf113f42763c76308d7222514515843956056b8",
+    "scan/x115/neighbors/index.json": "416ee228b14630f43d36358405b152ecf6046870b12f97b3258bd0e2d1d351ab",
+    "scan/x115/neighbors/scores.csv": "9a341247a422d45d2520d20e92d8f51694f390bbabb2b6135143831af5498a06",
+    "tight-extra.json": "f37820934dc9afe0536a4e5bae5ad4775256bfff934e2561804d7eb02f7b511b",
+    "tight-results.json": "a1769ccbfd3a1622ca0f798dd8a8bccd9fa869c1bed703d5b5c96826941ee832"
+  }
+}
